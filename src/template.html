@@ -85,7 +85,7 @@ svg.defs{position:absolute;width:0;height:0;overflow:hidden}
 .bg-blush{background-color:var(--blush);background-image:var(--grain),radial-gradient(ellipse at 20% 20%,rgba(251,243,228,.7),transparent 60%),radial-gradient(ellipse at 90% 90%,rgba(217,181,171,.55),transparent 60%)}
 .bg-burg{background-color:var(--burg);background-image:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(122,52,66,.75),transparent 70%),radial-gradient(ellipse 80% 60% at 50% 100%,rgba(69,23,31,.95),transparent 70%);color:var(--gold-l)}
 /* marble clouds: pre-rendered (was a live SVG feTurbulence filter, slow to rasterise on phones; tools: _tools/make-marble.mjs) */
-.marble{position:absolute;inset:-25% 0;background-image:url(assets/flow/marble.webp);background-size:cover;background-repeat:no-repeat;background-position:center;opacity:.75;pointer-events:none;z-index:0}
+.marble{position:absolute;inset:-25% 0;opacity:.75;pointer-events:none;z-index:0}
 
 /* ===== LAYOUT ===== */
 .sec{position:relative;padding:var(--sec) 20px;overflow:clip;isolation:isolate}
@@ -265,7 +265,7 @@ svg.defs{position:absolute;width:0;height:0;overflow:hidden}
 .hero-chhatri.l{left:1%;bottom:9%} .hero-chhatri.r{right:1%;bottom:9%}
 .hero-chhatri.r img{transform:scaleX(-1)}
 /* far layer: palace skyline across the bottom, faded into the sage */
-.palace{left:50%;bottom:-2%;width:max(130vw,900px);margin-left:calc(max(130vw,900px)/-2);opacity:.42;z-index:0}
+.palace{left:50%;bottom:-2%;width:max(130vw,900px);margin-left:calc(max(130vw,900px)/-2);opacity:.26;z-index:0;-webkit-mask-image:linear-gradient(to top,#000 30%,transparent 85%);mask-image:linear-gradient(to top,#000 30%,transparent 85%)}
 .palace img{width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 55%,transparent 96%);mask-image:linear-gradient(#000 55%,transparent 96%)}
 .footer .palace{opacity:.28;bottom:-4%}
 @media (min-width:960px){.hero .palace{opacity:.3}.hero .palace img{-webkit-mask-image:linear-gradient(rgba(0,0,0,.45),#000 50%,#000 60%,transparent 96%);mask-image:linear-gradient(rgba(0,0,0,.45),#000 50%,#000 60%,transparent 96%)}}
@@ -278,7 +278,7 @@ svg.defs{position:absolute;width:0;height:0;overflow:hidden}
 @media (min-width:1180px){.pillar-fg{display:block}}
 @media (max-width:600px){.hero-chhatri{opacity:.55;bottom:6%}}
 /* phones: lift the hero's top flower corners so they frame the blessing line instead of covering it */
-@media (max-width:600px){.hero .corner.tl,.hero .corner.tr{top:-58px}}
+@media (max-width:600px){.hero .corner.tl,.hero .corner.tr{top:-96px;width:110px}}
 @media (min-width:960px){
   .hero-grid{grid-template-columns:1fr 1.1fr;grid-template-areas:"top top" "frame text";column-gap:72px;align-items:center}
   .hero-top{grid-area:top} .hero-frame-par{grid-area:frame;justify-self:end} .hero-text{grid-area:text}
@@ -453,10 +453,13 @@ svg.defs{position:absolute;width:0;height:0;overflow:hidden}
 .ev-mata{--evc:var(--leaf);--wash:rgba(246,216,222,.7)}
 .ev-mehndi{--evc:var(--plum);--wash:rgba(250,240,225,.7)}
 .ev-sangeet{--evc:var(--gold-l);--evt:var(--gold-l);--wash:rgba(14,18,48,.5)}
+.ev-sangeet .ev-txt{padding-top:clamp(170px,30vh,300px)}
+.ev-sangeet .ev-t{text-shadow:0 2px 14px rgba(14,18,48,.9)}
 .ev-sangeet .ev-vl{color:var(--gold)}
 .ev-sangeet .ev-time{border-top-color:var(--gold)}
 .ev-carnival{--evc:var(--magenta);--wash:rgba(255,246,235,.7)}
-.ev-wedding{--evc:var(--plum);--wash:rgba(250,246,238,.7)}
+.ev-wedding{--evc:var(--plum);--wash:rgba(250,246,238,.92)}
+.ev-wedding .ev-venue,.ev-wedding .ev-extra{text-shadow:0 0 8px #FAF6EE,0 0 16px #FAF6EE,0 0 22px #FAF6EE}
 @media (min-aspect-ratio:1/1){
   .ev{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
   .ev-txt{grid-column:1;align-self:center;padding-top:clamp(120px,20vh,200px)}
@@ -696,7 +699,7 @@ html[lang="mr"] .f-bo{font-size:16px;line-height:1.7;max-width:560px;margin-left
 
 <!-- ===== 5.15 SCROLL PROGRESS ===== -->
 <div id="progress" aria-hidden="true"></div>
-<div id="progLotus" aria-hidden="true"><img src="assets/flow/lotus.webp" alt="" width="300" height="300" decoding="async"></div>
+<div id="progLotus" aria-hidden="true"><img width="300" height="212" src="assets/flow/lotus.webp" alt="" decoding="async"></div>
 
 <!-- ===== LANGUAGE TOGGLE ===== -->
 <nav class="lang" aria-label="Language / भाषा">
@@ -709,16 +712,16 @@ html[lang="mr"] .f-bo{font-size:16px;line-height:1.7;max-width:560px;margin-left
   <div class="gate-light"></div>
   <div class="door l" aria-hidden="true">
     <div class="door-scene">
-      <img class="door-bg" src="assets/flow/door.webp" alt="" width="900" height="1600" decoding="async" fetchpriority="high">
+      <img class="door-bg" width="900" height="1600" src="assets/flow/door.webp" alt="" decoding="async" fetchpriority="high">
     </div>
-    <img class="urn" src="assets/flow/urn.webp" alt="" width="525" height="700" decoding="async">
+    <img class="urn" width="423" height="700" src="assets/flow/urn.webp" alt="" decoding="async">
     <div class="door-frame"></div><div class="door-seam"></div>
   </div>
   <div class="door r" aria-hidden="true">
     <div class="door-scene">
-      <img class="door-bg" src="assets/flow/door.webp" alt="" width="900" height="1600" decoding="async" fetchpriority="high">
+      <img class="door-bg" width="900" height="1600" src="assets/flow/door.webp" alt="" decoding="async" fetchpriority="high">
     </div>
-    <img class="urn" src="assets/flow/urn.webp" alt="" width="525" height="700" decoding="async">
+    <img class="urn" width="423" height="700" src="assets/flow/urn.webp" alt="" decoding="async">
     <div class="door-frame"></div><div class="door-seam"></div>
   </div>
   <div class="gate-dust" id="gateDust" aria-hidden="true"></div>
@@ -726,12 +729,12 @@ html[lang="mr"] .f-bo{font-size:16px;line-height:1.7;max-width:560px;margin-left
     <div class="plaque">
       <div class="plaque-glow"></div>
       <div class="plaque-shadow"></div>
-      <img src="assets/flow/plaque.webp" alt="" width="900" height="600" decoding="async" fetchpriority="high">
+      <img width="900" height="366" src="assets/flow/plaque.webp" alt="" decoding="async" fetchpriority="high">
       <div class="plaque-shine"></div>
       <div class="plaque-text"><span class="en">Darshita<svg class="swas" aria-hidden="true"><use href="#swastika"/></svg>Rishabh</span></div>
       <div class="ring"></div>
     </div>
-    <img class="gate-couple" src="assets/flow/gate-couple.webp" alt="" width="900" height="1200" decoding="async">
+    <img class="gate-couple" width="724" height="900" src="assets/flow/gate-couple.webp" alt="" decoding="async">
     <div class="gate-cta">
       <p class="gate-loading" id="gateLoading">Opening the invitation…</p>
       <button class="btn" id="openBtn" type="button">Tap to Open</button>
@@ -752,7 +755,7 @@ html[lang="mr"] .f-bo{font-size:16px;line-height:1.7;max-width:560px;margin-left
   <div class="fl-clip done" id="flDone"><svg id="flightDone" xmlns="http://www.w3.org/2000/svg"><path id="pathDash" fill="none" stroke="#9C7A3C" stroke-opacity=".5" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="12 9"/></svg></div>
   <div id="planeHeart"><svg viewBox="0 0 12 11" width="12" height="11"><use href="#heart" width="12" height="11" style="color:#C98F86"/></svg></div>
   <!-- Hummingbird (as in the video); flies along the dotted path as you scroll -->
-  <div id="plane"><div class="flap"><img id="doveImg" src="assets/flow/hummingbird.webp" width="300" height="300" alt="" decoding="async"></div></div>
+  <div id="plane"><div class="flap"><img id="doveImg" width="245" height="300" src="assets/flow/hummingbird.webp" alt="" decoding="async"></div></div>
 </div>
 
 <main id="main">
@@ -760,11 +763,11 @@ html[lang="mr"] .f-bo{font-size:16px;line-height:1.7;max-width:560px;margin-left
 <!-- ===== 5.2 HERO ===== -->
 <section class="sec hero bg-ivory" id="hero" aria-label="Darshita and Rishabh">
   <div class="marble" data-speed="0.2"></div>
-  <div class="decor palace" data-speed="0.15" data-depth="0.25"><img src="assets/flow/palace.webp" alt="" width="1600" height="900" decoding="async"></div>
-  <div class="corner tl" data-speed="0.35" data-depth="0.8"><div class="spin"><img src="assets/flow/cluster-a.webp" alt="" width="720" height="720" loading="lazy" decoding="async"></div></div>
-  <div class="corner tr" data-speed="0.35" data-depth="0.8"><div class="spin"><img src="assets/flow/cluster-a.webp" alt="" width="720" height="720" loading="lazy" decoding="async"></div></div>
-  <div class="corner bl" data-speed="0.45" data-depth="1"><div class="spin"><img src="assets/flow/cluster-a.webp" alt="" width="720" height="720" loading="lazy" decoding="async"></div></div>
-  <div class="corner br" data-speed="0.45" data-depth="1"><div class="spin"><img src="assets/flow/cluster-a.webp" alt="" width="720" height="720" loading="lazy" decoding="async"></div></div>
+  <div class="decor palace" data-speed="0.15" data-depth="0.25"><img width="1600" height="1028" src="assets/flow/palace.webp" alt="" decoding="async"></div>
+  <div class="corner tl" data-speed="0.35" data-depth="0.8"><div class="spin"><img width="720" height="714" src="assets/flow/cluster-a.webp" alt="" loading="lazy" decoding="async"></div></div>
+  <div class="corner tr" data-speed="0.35" data-depth="0.8"><div class="spin"><img width="720" height="714" src="assets/flow/cluster-a.webp" alt="" loading="lazy" decoding="async"></div></div>
+  <div class="corner bl" data-speed="0.45" data-depth="1"><div class="spin"><img width="720" height="714" src="assets/flow/cluster-a.webp" alt="" loading="lazy" decoding="async"></div></div>
+  <div class="corner br" data-speed="0.45" data-depth="1"><div class="spin"><img width="720" height="714" src="assets/flow/cluster-a.webp" alt="" loading="lazy" decoding="async"></div></div>
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-top">
@@ -775,10 +778,10 @@ html[lang="mr"] .f-bo{font-size:16px;line-height:1.7;max-width:560px;margin-left
         <div class="hero-frame-stack" id="heroFrameStack">
           <div class="hero-frame-float">
             <figure class="arch-frame" id="archFrame" data-glitter="6">
-              <div class="arch-photo"><img src="assets/flow/swing.webp" width="900" height="1200" fetchpriority="high" alt="Illustration of a flower swing with Darshita and Rishabh seen from behind and a peacock beside them"><span class="mono" aria-hidden="true">D<i>R</i></span></div>
-              <img class="arch-img" src="assets/flow/archframe.webp" alt="" width="736" height="1000" fetchpriority="high" decoding="async">
-              <div class="arch-bloom a"><img src="assets/flow/cluster-b.webp" alt="" width="720" height="720" decoding="async"></div>
-              <div class="arch-bloom b"><img src="assets/flow/cluster-b.webp" alt="" width="720" height="720" decoding="async"></div>
+              <div class="arch-photo"><img width="781" height="900" src="assets/flow/swing.webp" fetchpriority="high" alt="Illustration of a flower swing with Darshita and Rishabh seen from behind and a peacock beside them"><span class="mono" aria-hidden="true">D<i>R</i></span></div>
+              <img class="arch-img" width="788" height="1400" src="assets/flow/archframe.webp" alt="" fetchpriority="high" decoding="async">
+              <div class="arch-bloom a"><img width="720" height="711" src="assets/flow/cluster-b.webp" alt="" decoding="async"></div>
+              <div class="arch-bloom b"><img width="720" height="711" src="assets/flow/cluster-b.webp" alt="" decoding="async"></div>
             </figure>
           </div>
         </div>
@@ -800,11 +803,11 @@ html[lang="mr"] .f-bo{font-size:16px;line-height:1.7;max-width:560px;margin-left
 
 <!-- ===== 5.3 THE INVITATION CARD ===== -->
 <section class="sec invite bg-ivory" id="invite" aria-labelledby="inviteTitle">
-  <div class="decor watermark" data-speed="0.15"><img src="assets/flow/mandala.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
-  <div class="decor pc tl" data-speed="0.6" data-depth="0.6"><div class="pc-in"><img src="assets/flow/peacock.webp" alt="" width="525" height="700" loading="lazy" decoding="async"><span class="sheen" style="--m:url(assets/flow/peacock.webp)"></span></div></div>
-  <div class="decor pc tr" data-speed="0.6" data-depth="0.6"><div class="pc-in"><img src="assets/flow/peacock.webp" alt="" width="525" height="700" loading="lazy" decoding="async"><span class="sheen" style="--m:url(assets/flow/peacock.webp)"></span></div></div>
-  <div class="decor pillar-fg l" data-speed="1.25" data-depth="1.3"><img src="assets/flow/pillar.webp" alt="" width="335" height="900" loading="lazy" decoding="async"></div>
-  <div class="decor pillar-fg r" data-speed="1.25" data-depth="1.3"><img src="assets/flow/pillar.webp" alt="" width="335" height="900" loading="lazy" decoding="async"></div>
+  <div class="decor watermark" data-speed="0.15"><img width="900" height="900" src="assets/flow/mandala.webp" alt="" loading="lazy" decoding="async"></div>
+  <div class="decor pc tl" data-speed="0.6" data-depth="0.6"><div class="pc-in"><img width="386" height="700" src="assets/flow/peacock.webp" alt="" loading="lazy" decoding="async"><span class="sheen" style="--m:url(assets/flow/peacock.webp)"></span></div></div>
+  <div class="decor pc tr" data-speed="0.6" data-depth="0.6"><div class="pc-in"><img width="386" height="700" src="assets/flow/peacock.webp" alt="" loading="lazy" decoding="async"><span class="sheen" style="--m:url(assets/flow/peacock.webp)"></span></div></div>
+  <div class="decor pillar-fg l" data-speed="1.25" data-depth="1.3"><img width="211" height="900" src="assets/flow/pillar.webp" alt="" loading="lazy" decoding="async"></div>
+  <div class="decor pillar-fg r" data-speed="1.25" data-depth="1.3"><img width="211" height="900" src="assets/flow/pillar.webp" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <header class="sec-head">
       <p class="eyebrow" data-reveal="fade">The Invitation</p>
@@ -817,9 +820,9 @@ html[lang="mr"] .f-bo{font-size:16px;line-height:1.7;max-width:560px;margin-left
         <div class="flip-inner" id="flipInner">
           <div class="face front" id="faceFront">
             <span class="hole a" aria-hidden="true"></span><span class="hole b" aria-hidden="true"></span>
-            <img class="wm a" src="assets/flow/cluster-a.webp" alt="" width="720" height="720" loading="lazy" decoding="async">
-            <img class="wm b" src="assets/flow/cluster-a.webp" alt="" width="720" height="720" loading="lazy" decoding="async">
-            <img class="ganesha" src="assets/flow/ganesha.webp" alt="" width="300" height="300" loading="lazy" decoding="async">
+            <img class="wm a" width="720" height="714" src="assets/flow/cluster-a.webp" alt="" loading="lazy" decoding="async">
+            <img class="wm b" width="720" height="714" src="assets/flow/cluster-a.webp" alt="" loading="lazy" decoding="async">
+            <img class="ganesha" width="233" height="300" src="assets/flow/ganesha.webp" alt="" loading="lazy" decoding="async">
             <p class="c-bless">|| Shree Ganeshay Namah ||</p>
             <p class="c-req">With the divine blessings of Lord Ganesha, we cordially invite you to grace the auspicious wedding ceremony of</p>
             <p class="c-name">Darshita</p>
@@ -832,8 +835,8 @@ html[lang="mr"] .f-bo{font-size:16px;line-height:1.7;max-width:560px;margin-left
           </div>
           <div class="face back" id="faceBack" aria-hidden="true">
             <span class="hole a" aria-hidden="true"></span><span class="hole b" aria-hidden="true"></span>
-            <img class="wm a" src="assets/flow/cluster-a.webp" alt="" width="720" height="720" loading="lazy" decoding="async">
-            <img class="wm b" src="assets/flow/cluster-a.webp" alt="" width="720" height="720" loading="lazy" decoding="async">
+            <img class="wm a" width="720" height="714" src="assets/flow/cluster-a.webp" alt="" loading="lazy" decoding="async">
+            <img class="wm b" width="720" height="714" src="assets/flow/cluster-a.webp" alt="" loading="lazy" decoding="async">
             <p class="b-title">Wedding Muhurat</p>
             <svg class="c-flourish" viewBox="0 0 200 30" aria-hidden="true"><use href="#flourish"/></svg>
             <div class="b-date">
@@ -850,8 +853,8 @@ html[lang="mr"] .f-bo{font-size:16px;line-height:1.7;max-width:560px;margin-left
           </div>
         </div>
       </div>
-      <div class="st-bloom r" aria-hidden="true"><img src="assets/flow/bloomcol.webp" alt="" width="338" height="600" loading="lazy" decoding="async"></div>
-      <div class="st-bloom bl" aria-hidden="true"><img src="assets/flow/cluster-b.webp" alt="" width="720" height="720" loading="lazy" decoding="async"></div>
+      <div class="st-bloom r" aria-hidden="true"><img width="163" height="600" src="assets/flow/bloomcol.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="st-bloom bl" aria-hidden="true"><img width="720" height="711" src="assets/flow/cluster-b.webp" alt="" loading="lazy" decoding="async"></div>
     </div>
     <div class="turn-row"><button class="btn" id="turnBtn" type="button" aria-controls="flip" aria-pressed="false"><svg aria-hidden="true"><use href="#i-rotate"/></svg><span id="turnTxt">Tap to turn</span></button></div>
   </div>
@@ -860,9 +863,9 @@ html[lang="mr"] .f-bo{font-size:16px;line-height:1.7;max-width:560px;margin-left
 
 <!-- ===== 5.4 THE COUPLE ===== -->
 <section class="sec couple bg-blush" id="couple" aria-labelledby="coupleTitle">
-  <div class="decor watermark" data-speed="0.12"><img src="assets/flow/mandala.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
-  <div class="corner tl" data-speed="0.3" data-depth="0.7"><div class="spin"><img src="assets/flow/cluster-a.webp" alt="" width="720" height="720" loading="lazy" decoding="async"></div></div>
-  <div class="corner br" data-speed="1.15" data-depth="1"><div class="spin"><img src="assets/flow/cluster-a.webp" alt="" width="720" height="720" loading="lazy" decoding="async"></div></div>
+  <div class="decor watermark" data-speed="0.12"><img width="900" height="900" src="assets/flow/mandala.webp" alt="" loading="lazy" decoding="async"></div>
+  <div class="corner tl" data-speed="0.3" data-depth="0.7"><div class="spin"><img width="720" height="714" src="assets/flow/cluster-a.webp" alt="" loading="lazy" decoding="async"></div></div>
+  <div class="corner br" data-speed="1.15" data-depth="1"><div class="spin"><img width="720" height="714" src="assets/flow/cluster-a.webp" alt="" loading="lazy" decoding="async"></div></div>
   <div class="wrap">
     <header class="sec-head">
       <p class="eyebrow" data-reveal="fade">The Couple</p>
@@ -872,17 +875,17 @@ html[lang="mr"] .f-bo{font-size:16px;line-height:1.7;max-width:560px;margin-left
     <div class="couple-grid">
       <article class="p-card bride" data-reveal="left">
         <div class="p-tilt" data-tilt>
-          <div class="p-arch"><span class="p-mandala" aria-hidden="true"><img src="assets/flow/mandala.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></span><img class="p-fig" src="assets/flow/p-darshita.webp" width="450" height="600" loading="lazy" decoding="async" alt="Illustrated portrait of Darshita"></div>
+          <div class="p-arch"><span class="p-mandala" aria-hidden="true"><img width="900" height="900" src="assets/flow/mandala.webp" alt="" loading="lazy" decoding="async"></span><img class="p-fig" width="450" height="600" src="assets/flow/p-darshita.webp" loading="lazy" decoding="async" alt="Illustrated portrait of Darshita"></div>
           <p class="eyebrow p-label">Bride</p>
           <h3 class="p-name">Darshita</h3>
           <p class="p-deg">(M.B.A)</p>
           <p class="p-par">D/O. Yogita &amp; Pramod Pipare</p>
         </div>
       </article>
-      <div class="heart-orb" data-reveal="scale" style="--d:.6s" aria-hidden="true"><img src="assets/flow/lotus.webp" alt="" width="300" height="300" loading="lazy" decoding="async"></div>
+      <div class="heart-orb" data-reveal="scale" style="--d:.6s" aria-hidden="true"><img width="300" height="212" src="assets/flow/lotus.webp" alt="" loading="lazy" decoding="async"></div>
       <article class="p-card groom" data-reveal="right" style="--d:.15s">
         <div class="p-tilt" data-tilt>
-          <div class="p-arch"><span class="p-mandala" aria-hidden="true"><img src="assets/flow/mandala.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></span><img class="p-fig" src="assets/flow/p-rishabh.webp" width="450" height="600" loading="lazy" decoding="async" alt="Illustrated portrait of Rishabh"></div>
+          <div class="p-arch"><span class="p-mandala" aria-hidden="true"><img width="900" height="900" src="assets/flow/mandala.webp" alt="" loading="lazy" decoding="async"></span><img class="p-fig" width="450" height="600" src="assets/flow/p-rishabh.webp" loading="lazy" decoding="async" alt="Illustrated portrait of Rishabh"></div>
           <p class="eyebrow p-label">Groom</p>
           <h3 class="p-name">Rishabh</h3>
           <p class="p-deg">(B.E)</p>
@@ -900,9 +903,9 @@ html[lang="mr"] .f-bo{font-size:16px;line-height:1.7;max-width:560px;margin-left
 <!-- ===== 5.5 COUNTDOWN ===== -->
 <section class="sec countdown bg-burg" id="countdown" aria-labelledby="cdTitle">
   <div class="foil t"></div><div class="foil b"></div>
-  <div class="decor hang l" data-speed="0.55" data-depth="0.7"><img src="assets/flow/basket.webp" alt="" width="450" height="600" loading="lazy" decoding="async"></div>
-  <div class="decor hang r" data-speed="0.55" data-depth="0.7"><img src="assets/flow/basket.webp" alt="" width="450" height="600" loading="lazy" decoding="async"></div>
-  <div class="decor watermark" data-speed="0.15"><img src="assets/flow/mandala.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
+  <div class="decor hang l" data-speed="0.55" data-depth="0.7"><img width="281" height="500" src="assets/flow/basket.webp" alt="" loading="lazy" decoding="async"></div>
+  <div class="decor hang r" data-speed="0.55" data-depth="0.7"><img width="281" height="500" src="assets/flow/basket.webp" alt="" loading="lazy" decoding="async"></div>
+  <div class="decor watermark" data-speed="0.15"><img width="900" height="900" src="assets/flow/mandala.webp" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap" data-glitter="6">
     <header class="sec-head">
       <p class="eyebrow" data-reveal="fade">Save the Date</p>
@@ -922,10 +925,10 @@ html[lang="mr"] .f-bo{font-size:16px;line-height:1.7;max-width:560px;margin-left
 <!-- ===== 5.6 VENUE DETAILS ===== -->
 <section class="sec venue bg-sage" id="venue" aria-labelledby="venueTitle">
   <div class="marble" data-speed="0.2"></div>
-  <div class="decor hero-chhatri l" data-speed="0.3" data-depth="0.5"><img src="assets/flow/chhatri.webp" alt="" width="525" height="700" loading="lazy" decoding="async"></div>
-  <div class="decor hero-chhatri r" data-speed="0.3" data-depth="0.5"><img src="assets/flow/chhatri.webp" alt="" width="525" height="700" loading="lazy" decoding="async"></div>
-  <div class="decor pc tl" data-speed="0.7" data-depth="0.6"><div class="pc-in"><img src="assets/flow/peacock.webp" alt="" width="525" height="700" loading="lazy" decoding="async"><span class="sheen" style="--m:url(assets/flow/peacock.webp)"></span></div></div>
-  <div class="decor pc tr" data-speed="0.7" data-depth="0.6"><div class="pc-in"><img src="assets/flow/peacock.webp" alt="" width="525" height="700" loading="lazy" decoding="async"><span class="sheen" style="--m:url(assets/flow/peacock.webp)"></span></div></div>
+  <div class="decor hero-chhatri l" data-speed="0.3" data-depth="0.5"><img width="424" height="700" src="assets/flow/chhatri.webp" alt="" loading="lazy" decoding="async"></div>
+  <div class="decor hero-chhatri r" data-speed="0.3" data-depth="0.5"><img width="424" height="700" src="assets/flow/chhatri.webp" alt="" loading="lazy" decoding="async"></div>
+  <div class="decor pc tl" data-speed="0.7" data-depth="0.6"><div class="pc-in"><img width="386" height="700" src="assets/flow/peacock.webp" alt="" loading="lazy" decoding="async"><span class="sheen" style="--m:url(assets/flow/peacock.webp)"></span></div></div>
+  <div class="decor pc tr" data-speed="0.7" data-depth="0.6"><div class="pc-in"><img width="386" height="700" src="assets/flow/peacock.webp" alt="" loading="lazy" decoding="async"><span class="sheen" style="--m:url(assets/flow/peacock.webp)"></span></div></div>
   <div class="wrap">
     <header class="sec-head">
       <p class="eyebrow" data-reveal="fade">Where to Find Us</p>
@@ -944,12 +947,12 @@ html[lang="mr"] .f-bo{font-size:16px;line-height:1.7;max-width:560px;margin-left
     <div class="mandaps">
       <div class="mandap" data-reveal="left">
         <span class="rod" aria-hidden="true"></span>
-        <span class="drape" aria-hidden="true"><img src="assets/flow/drape.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></span>
+        <span class="drape" aria-hidden="true"><img width="1200" height="200" src="assets/flow/drape.webp" alt="" loading="lazy" decoding="async"></span>
         <h4>Wedding Muhurat</h4><p>Margashi&#114;sha Krishna Paksha<br>Saptami, During Godhuli Muhurat<br>Wednesday, 30 December 2026<br>5:35 PM</p>
       </div>
       <div class="mandap" data-reveal="right" style="--d:.15s">
         <span class="rod" aria-hidden="true"></span>
-        <span class="drape" aria-hidden="true"><img src="assets/flow/drape.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></span>
+        <span class="drape" aria-hidden="true"><img width="1200" height="200" src="assets/flow/drape.webp" alt="" loading="lazy" decoding="async"></span>
         <h4>Wedding Venue</h4><p>Chhattarpur Farm,<br>Nagpur–Bhandara–Jabalpur<br>Outer Ring Road, Nagpur<br>Swaruchi Bhoj right after the wedding</p>
       </div>
     </div>
@@ -974,46 +977,46 @@ html[lang="mr"] .f-bo{font-size:16px;line-height:1.7;max-width:560px;margin-left
     </header>
   </div>
   <article class="ev ev-mata" id="ev-mata" aria-labelledby="evMataT">
-    <picture class="ev-bg"><source media="(min-aspect-ratio:1/1)" srcset="assets/flow/bg-mata-l.webp" width="1920" height="1080"><img src="assets/flow/bg-mata-p.webp" alt="" width="900" height="1600" loading="lazy" decoding="async"></picture>
-    <div class="ev-hang" aria-hidden="true"><img class="wide" src="assets/flow/toran.webp" alt="" width="1400" height="788" loading="lazy" decoding="async"></div>
+    <picture class="ev-bg"><img width="900" height="1600" src="assets/flow/bg-mata-p.webp" alt="" loading="lazy" decoding="async"></picture>
+    <div class="ev-hang" aria-hidden="true"><img class="wide" width="1400" height="501" src="assets/flow/toran.webp" alt="" loading="lazy" decoding="async"></div>
     <div class="ev-txt" data-reveal="up" data-glitter="5"><h3 class="ev-t" id="evMataT">Mata Pujan<br>&amp; Mandap Pujan</h3><p class="ev-day">Sunday</p><p class="ev-date"><b>27</b> DECEMBER<span>2026</span></p><p class="ev-time">3:30 PM</p><p class="ev-vl">Venue</p><p class="ev-venue">Our Residence,<br>Behind Shivaji Mahavidyalaya,<br>Ramanagar, Gadchiroli.</p><p class="ev-extra">Snehabhoj: from 6 PM onwards</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Shivaji+Mahavidyalaya%2C+Ramnagar%2C+Gadchiroli" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Directions</a></div>
-    <figure class="ev-fig" data-reveal="rise3d"><img src="assets/flow/durga.webp" alt="Illustration of Goddess Durga seated on a tiger" width="900" height="675" loading="lazy" decoding="async"></figure>
+    <figure class="ev-fig" data-reveal="rise3d"><img width="770" height="900" src="assets/flow/durga.webp" alt="Illustration of Goddess Durga seated on a tiger" loading="lazy" decoding="async"></figure>
   </article>
   <article class="ev ev-mehndi" id="ev-mehndi" aria-labelledby="evMehndiT">
-    <picture class="ev-bg"><source media="(min-aspect-ratio:1/1)" srcset="assets/flow/bg-mehndi-l.webp" width="1920" height="1080"><img src="assets/flow/bg-mehndi-p.webp" alt="" width="900" height="1600" loading="lazy" decoding="async"></picture>
-    <div class="ev-hang" aria-hidden="true"><img class="wide" src="assets/flow/drape.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"></div>
-    <div class="ev-hang" aria-hidden="true"><img class="sway " src="assets/flow/basket.webp" alt="" width="450" height="600" loading="lazy" decoding="async"><img class="sway " src="assets/flow/basket.webp" alt="" width="450" height="600" loading="lazy" decoding="async"></div>
+    <picture class="ev-bg"><img width="900" height="1600" src="assets/flow/bg-mehndi-p.webp" alt="" loading="lazy" decoding="async"></picture>
+    <div class="ev-hang" aria-hidden="true"><img class="wide" width="1200" height="200" src="assets/flow/drape.webp" alt="" loading="lazy" decoding="async"></div>
+    <div class="ev-hang" aria-hidden="true"><img class="sway " width="281" height="500" src="assets/flow/basket.webp" alt="" loading="lazy" decoding="async"><img class="sway " width="281" height="500" src="assets/flow/basket.webp" alt="" loading="lazy" decoding="async"></div>
     <div class="ev-txt" data-reveal="up" data-glitter="5"><h3 class="ev-t" id="evMehndiT">Mehndi</h3><p class="ev-sub">Tales Of Joy</p><p class="ev-day">Monday</p><p class="ev-date"><b>28</b> DECEMBER<span>2026</span></p><p class="ev-time">3:30 PM</p><p class="ev-vl">Venue</p><p class="ev-venue">Gadchiroli</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Shivaji+Mahavidyalaya%2C+Ramnagar%2C+Gadchiroli" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Directions</a></div>
-    <figure class="ev-fig" data-reveal="rise3d"><img src="assets/flow/couple-mehndi.webp" alt="Illustration of Darshita and Rishabh at the Mehndi" width="1000" height="750" loading="lazy" decoding="async"></figure>
+    <figure class="ev-fig" data-reveal="rise3d"><img width="1000" height="904" src="assets/flow/couple-mehndi.webp" alt="Illustration of Darshita and Rishabh at the Mehndi" loading="lazy" decoding="async"></figure>
   </article>
   <article class="ev ev-sangeet night" id="ev-sangeet" aria-labelledby="evSangeetT">
-    <picture class="ev-bg"><source media="(min-aspect-ratio:1/1)" srcset="assets/flow/bg-sangeet-l.webp" width="1920" height="1080"><img src="assets/flow/bg-sangeet-p.webp" alt="" width="900" height="1600" loading="lazy" decoding="async"></picture>
-    <div class="ev-hang" aria-hidden="true"><img class="sway tall" src="assets/flow/chandelier.webp" alt="" width="450" height="600" loading="lazy" decoding="async"><img class="sway tall" src="assets/flow/chandelier.webp" alt="" width="450" height="600" loading="lazy" decoding="async"><img class="sway tall" src="assets/flow/chandelier.webp" alt="" width="450" height="600" loading="lazy" decoding="async"></div>
+    <picture class="ev-bg"><img width="900" height="1600" src="assets/flow/bg-sangeet-p.webp" alt="" loading="lazy" decoding="async"></picture>
+    <div class="ev-hang" aria-hidden="true"><img class="sway tall" width="372" height="600" src="assets/flow/chandelier.webp" alt="" loading="lazy" decoding="async"><img class="sway tall" width="372" height="600" src="assets/flow/chandelier.webp" alt="" loading="lazy" decoding="async"><img class="sway tall" width="372" height="600" src="assets/flow/chandelier.webp" alt="" loading="lazy" decoding="async"></div>
     <div class="ev-txt" data-reveal="up" data-glitter="5"><h3 class="ev-t" id="evSangeetT">Sangeet &amp; Sufi night</h3><p class="ev-sub">A night woven with Raas, Rhythm &amp; Radiance.</p><p class="ev-day">Tuesday</p><p class="ev-date"><b>29</b> DECEMBER<span>2026</span></p><p class="ev-time">7:00 PM</p><p class="ev-vl">Venue</p><p class="ev-venue">Chhattarpur Farm, Nagpur</p><a class="btn" data-maps hidden target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Directions</a></div>
-    <figure class="ev-fig" data-reveal="rise3d"><img src="assets/flow/couple-sangeet.webp" alt="Illustration of Darshita and Rishabh at the Sangeet" width="900" height="1200" loading="lazy" decoding="async"></figure>
+    <figure class="ev-fig" data-reveal="rise3d"><img width="554" height="1000" src="assets/flow/couple-sangeet.webp" alt="Illustration of Darshita and Rishabh at the Sangeet" loading="lazy" decoding="async"></figure>
   </article>
   <article class="ev ev-carnival" id="ev-carnival" aria-labelledby="evCarnivalT">
-    <picture class="ev-bg"><source media="(min-aspect-ratio:1/1)" srcset="assets/flow/bg-carnival-l.webp" width="1920" height="1080"><img src="assets/flow/bg-carnival-p.webp" alt="" width="900" height="1600" loading="lazy" decoding="async"></picture>
-    <div class="ev-hang" aria-hidden="true"><img class="wide" src="assets/flow/drape-carnival.webp" alt="" width="1400" height="788" loading="lazy" decoding="async"></div>
+    <picture class="ev-bg"><img width="900" height="1600" src="assets/flow/bg-carnival-p.webp" alt="" loading="lazy" decoding="async"></picture>
+    <div class="ev-hang" aria-hidden="true"><img class="wide" width="1400" height="310" src="assets/flow/drape-carnival.webp" alt="" loading="lazy" decoding="async"></div>
     <div class="ev-txt" data-reveal="up" data-glitter="5"><h3 class="ev-t" id="evCarnivalT">Carnival</h3><p class="ev-sub">Sunshine, laughter, and the glow of love!</p><p class="ev-day">Wednesday</p><p class="ev-date"><b>30</b> December<span>2026</span></p><p class="ev-time">8:00 AM</p><p class="ev-vl">Venue</p><p class="ev-venue">Chhattarpur Farm, Nagpur</p><a class="btn" data-maps hidden target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Directions</a></div>
-    <figure class="ev-fig" data-reveal="rise3d"><img src="assets/flow/couple-carnival.webp" alt="Illustration of Darshita and Rishabh at the Carnival" width="900" height="1200" loading="lazy" decoding="async"></figure>
+    <figure class="ev-fig" data-reveal="rise3d"><img width="574" height="1000" src="assets/flow/couple-carnival.webp" alt="Illustration of Darshita and Rishabh at the Carnival" loading="lazy" decoding="async"></figure>
   </article>
   <article class="ev ev-wedding" id="ev-wedding" aria-labelledby="evWeddingT">
-    <picture class="ev-bg"><source media="(min-aspect-ratio:1/1)" srcset="assets/flow/bg-wedding-l.webp" width="1920" height="1080"><img src="assets/flow/bg-wedding-p.webp" alt="" width="900" height="1600" loading="lazy" decoding="async"></picture>
-    <div class="ev-hang" aria-hidden="true"><img class="sway tall" src="assets/flow/bloomcol.webp" alt="" width="338" height="600" loading="lazy" decoding="async"><img class="sway tall" src="assets/flow/bloomcol.webp" alt="" width="338" height="600" loading="lazy" decoding="async"></div>
+    <picture class="ev-bg"><source media="(min-aspect-ratio:1/1)" srcset="assets/flow/bg-wedding-l.webp" width="1920" height="1080"><img width="900" height="1600" src="assets/flow/bg-wedding-p.webp" alt="" loading="lazy" decoding="async"></picture>
+    <div class="ev-hang" aria-hidden="true"><img class="sway tall" width="163" height="600" src="assets/flow/bloomcol.webp" alt="" loading="lazy" decoding="async"><img class="sway tall" width="163" height="600" src="assets/flow/bloomcol.webp" alt="" loading="lazy" decoding="async"></div>
     <div class="ev-txt" data-reveal="up" data-glitter="5"><h3 class="ev-t" id="evWeddingT">Wedding</h3><p class="ev-sub">Tying the knot with love and blessings.</p><p class="ev-day">Wednesday</p><p class="ev-date"><b>30</b> DECEMBER<span>2026</span></p><p class="ev-time">5:35 PM</p><p class="ev-vl">Venue</p><p class="ev-venue">Chhattarpur Farm,<br>Nagpur–Bhandara–Jabalpur<br>Outer Ring Road,<br>Nagpur, Maharashtra</p><p class="ev-extra">Swaruchi Bhoj: right after the wedding</p><a class="btn" data-maps hidden target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Directions</a></div>
-    <figure class="ev-fig" data-reveal="rise3d"><img src="assets/flow/couple-wedding.webp" alt="Illustration of Darshita and Rishabh at the Wedding" width="900" height="1200" loading="lazy" decoding="async"></figure>
+    <figure class="ev-fig" data-reveal="rise3d"><img width="554" height="1000" src="assets/flow/couple-sangeet.webp" alt="Illustration of Darshita and Rishabh at the Wedding" loading="lazy" decoding="async"></figure>
   </article>
 </section>
 
 <!-- ===== 5.17 FAMILIES (closing gold arch of the video) ===== -->
 <section class="sec families bg-blush" id="families" aria-labelledby="famTitle">
-  <div class="decor watermark" data-speed="0.15"><img src="assets/flow/mandala.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
-  <div class="corner tl" data-speed="0.35" data-depth="0.7"><div class="spin"><img src="assets/flow/cluster-a.webp" alt="" width="720" height="720" loading="lazy" decoding="async"></div></div>
-  <div class="corner br" data-speed="1.15" data-depth="1"><div class="spin"><img src="assets/flow/cluster-a.webp" alt="" width="720" height="720" loading="lazy" decoding="async"></div></div>
+  <div class="decor watermark" data-speed="0.15"><img width="900" height="900" src="assets/flow/mandala.webp" alt="" loading="lazy" decoding="async"></div>
+  <div class="corner tl" data-speed="0.35" data-depth="0.7"><div class="spin"><img width="720" height="714" src="assets/flow/cluster-a.webp" alt="" loading="lazy" decoding="async"></div></div>
+  <div class="corner br" data-speed="1.15" data-depth="1"><div class="spin"><img width="720" height="714" src="assets/flow/cluster-a.webp" alt="" loading="lazy" decoding="async"></div></div>
   <div class="wrap">
     <div class="fam-arch" data-reveal="scale">
-      <img class="fam-frame" src="assets/flow/archframe.webp" alt="" width="736" height="1000" loading="lazy" decoding="async">
+      <img class="fam-frame" width="788" height="1400" src="assets/flow/archframe.webp" alt="" loading="lazy" decoding="async">
       <div class="fam-in">
         <p class="eyebrow">Families</p>
         <h2 class="title" id="famTitle">With Best Wishes and Blessings</h2>
@@ -1021,20 +1024,20 @@ html[lang="mr"] .f-bo{font-size:16px;line-height:1.7;max-width:560px;margin-left
       </div>
     </div>
     <div class="fam-grid">
-      <article class="fam" data-reveal="left"><img class="v-ico" src="assets/flow/lotus.webp" alt="" width="300" height="300" loading="lazy" decoding="async"><h3>The Pipare Family</h3><p>Smt. Jijabai Shankarrao Pipare<br>Mrs. Yogita &amp; Mr. Pramodrav Shankarrao Pipare<br>Mrs. Sunanda &amp; Mr. Anilrao Shankarrao Pipare<br>Er. Anurag Pramodrav Pipare (M.Tech.)<br>And The Entire Pipare family.</p></article>
-      <article class="fam" data-reveal="right" style="--d:.15s"><img class="v-ico" src="assets/flow/lotus.webp" alt="" width="300" height="300" loading="lazy" decoding="async"><h3>Eagerly Awaiting Your Presence</h3><p>Mrs. Mirabai &amp; Mr. Dnyaneshwarrao Damduji Gavhale<br>Mrs. Shobhatai &amp; Mr. Ashokrao Narayan Khobe<br>Smt. Shailatai Shankarrao Kunghadkar<br>Chi. Rushikesh, Chi. Lokesh, Chi. Ved&#97;nt<br>And the entire family welcomes you.</p></article>
+      <article class="fam" data-reveal="left"><img class="v-ico" width="300" height="212" src="assets/flow/lotus.webp" alt="" loading="lazy" decoding="async"><h3>The Pipare Family</h3><p>Smt. Jijabai Shankarrao Pipare<br>Mrs. Yogita &amp; Mr. Pramodrav Shankarrao Pipare<br>Mrs. Sunanda &amp; Mr. Anilrao Shankarrao Pipare<br>Er. Anurag Pramodrav Pipare (M.Tech.)<br>And The Entire Pipare family.</p></article>
+      <article class="fam" data-reveal="right" style="--d:.15s"><img class="v-ico" width="300" height="212" src="assets/flow/lotus.webp" alt="" loading="lazy" decoding="async"><h3>Eagerly Awaiting Your Presence</h3><p>Mrs. Mirabai &amp; Mr. Dnyaneshwarrao Damduji Gavhale<br>Mrs. Shobhatai &amp; Mr. Ashokrao Narayan Khobe<br>Smt. Shailatai Shankarrao Kunghadkar<br>Chi. Rushikesh, Chi. Lokesh, Chi. Ved&#97;nt<br>And the entire family welcomes you.</p></article>
     </div>
   </div>
 </section>
 
 <!-- ===== 5.9 FOOTER ===== -->
 <footer class="sec footer bg-ivory" id="footer">
-  <div class="decor watermark" data-speed="0.15"><img src="assets/flow/mandala.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
-  <div class="decor pc tl" data-speed="0.6"><div class="pc-in"><img src="assets/flow/peacock.webp" alt="" width="525" height="700" loading="lazy" decoding="async"><span class="sheen" style="--m:url(assets/flow/peacock.webp)"></span></div></div>
-  <div class="decor pc tr" data-speed="0.6"><div class="pc-in"><img src="assets/flow/peacock.webp" alt="" width="525" height="700" loading="lazy" decoding="async"><span class="sheen" style="--m:url(assets/flow/peacock.webp)"></span></div></div>
-  <div class="decor palace" data-speed="0.2" data-depth="0.25"><img src="assets/flow/palace.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+  <div class="decor watermark" data-speed="0.15"><img width="900" height="900" src="assets/flow/mandala.webp" alt="" loading="lazy" decoding="async"></div>
+  <div class="decor pc tl" data-speed="0.6"><div class="pc-in"><img width="386" height="700" src="assets/flow/peacock.webp" alt="" loading="lazy" decoding="async"><span class="sheen" style="--m:url(assets/flow/peacock.webp)"></span></div></div>
+  <div class="decor pc tr" data-speed="0.6"><div class="pc-in"><img width="386" height="700" src="assets/flow/peacock.webp" alt="" loading="lazy" decoding="async"><span class="sheen" style="--m:url(assets/flow/peacock.webp)"></span></div></div>
+  <div class="decor palace" data-speed="0.2" data-depth="0.25"><img width="1600" height="1028" src="assets/flow/palace.webp" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap" data-glitter="6">
-    <div class="f-couple" data-reveal="rise3d"><div class="bob"><img src="assets/flow/couple-wedding.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Illustration of Darshita and Rishabh standing together"></div></div>
+    <div class="f-couple" data-reveal="rise3d"><div class="bob"><img width="554" height="1000" src="assets/flow/couple-sangeet.webp" loading="lazy" decoding="async" alt="Illustration of Darshita and Rishabh standing together"></div></div>
     <p class="f-bo" data-reveal="fade">With Best Wishes and Blessings</p>
     <h2 class="f-names"><span class="mask" data-reveal-mask><span>Darshita <span class="amp">&amp;</span> Rishabh</span></span></h2>
     <p class="f-date" data-reveal="up">Wednesday · 30 December 2026 · 5:35 PM</p>
@@ -1127,7 +1130,7 @@ function buildArt() {
   const mq = $('#mqTrack');
   if (mq) {
     let html = '';
-    for (let i = 0; i < 10; i++) html += '<span class="mq-item">Shubh Vivah<img src="assets/flow/lotus.webp" alt="" width="300" height="300"></span>';
+    for (let i = 0; i < 10; i++) html += '<span class="mq-item">Shubh Vivah<img width="300" height="212" src="assets/flow/lotus.webp" alt=""></span>';
     mq.innerHTML = html + html;
   }
 }
@@ -1743,7 +1746,7 @@ $('#lanternBtn').addEventListener('click', e => {
   FX.burst(r.left + r.width / 2, r.top + r.height / 2, 10, false);
   for (let i = 0; i < 3; i++) {
     const d = document.createElement('div'); d.className = 'lantern';
-    d.innerHTML = '<img src="assets/flow/basket.webp" alt="" width="450" height="600">';
+    d.innerHTML = '<img width="281" height="500" src="assets/flow/basket.webp" alt="">';
     d.style.left = (innerWidth * (.25 + i * .25) - 27 + rand(-24, 24)) + 'px';
     layer.appendChild(d);
     if (RM || !d.animate) { d.style.bottom = '20%'; setTimeout(() => d.remove(), 2500); continue; }
