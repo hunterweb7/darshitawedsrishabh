@@ -1,0 +1,242 @@
+[
+ {
+  "id": "7887",
+  "row": "a",
+  "w": 1333,
+  "h": 2000,
+  "g": "pink",
+  "pose": "pink-look",
+  "en": "Vrishali and Vedant in a pink saree and paisley vest, smiling at each other",
+  "mr": "गुलाबी साडी व पैस्ली जाकीटात वृषाली व वेदांत एकमेकांकडे पाहून हसताना"
+ },
+ {
+  "id": "7893",
+  "row": "a",
+  "w": 1333,
+  "h": 2000,
+  "g": "arch",
+  "pose": "arch-ring",
+  "en": "Vrishali and Vedant exchanging rings in front of a floral arch",
+  "mr": "फुलांच्या कमानीसमोर अंगठ्या घालताना वृषाली व वेदांत"
+ },
+ {
+  "id": "7902",
+  "row": "a",
+  "w": 1333,
+  "h": 2000,
+  "g": "name",
+  "pose": "name-ring",
+  "en": "Vrishali and Vedant exchanging rings in front of their name backdrop",
+  "mr": "नावाच्या पार्श्वभूमीसमोर अंगठ्या घालताना वृषाली व वेदांत"
+ },
+ {
+  "id": "7890",
+  "row": "a",
+  "w": 1333,
+  "h": 2000,
+  "g": "detail",
+  "pose": "tray",
+  "en": "Two rings in boxes on a tray of pearls and white flowers, with pearl earrings above",
+  "mr": "मोती व पांढऱ्या फुलांच्या ताटात डब्यांतील दोन अंगठ्या, वर मोत्यांचे झुमके"
+ },
+ {
+  "id": "7885",
+  "row": "a",
+  "w": 1333,
+  "h": 2000,
+  "g": "pink",
+  "pose": "pink-stand",
+  "en": "Vrishali in a pink saree and Vedant in a paisley vest standing close together, facing the camera",
+  "mr": "गुलाबी साडीत वृषाली व पैस्ली जाकीटात वेदांत एकमेकांजवळ उभे, कॅमेऱ्याकडे पाहताना"
+ },
+ {
+  "id": "7892",
+  "row": "a",
+  "w": 2000,
+  "h": 1333,
+  "g": "arch",
+  "pose": "arch-ring",
+  "en": "Vrishali and Vedant exchanging rings in front of a floral arch",
+  "mr": "फुलांच्या कमानीसमोर अंगठ्या घालताना वृषाली व वेदांत"
+ },
+ {
+  "id": "7906",
+  "row": "a",
+  "w": 1333,
+  "h": 2000,
+  "g": "name",
+  "pose": "name-ring",
+  "en": "Vrishali and Vedant exchanging rings in front of their name backdrop",
+  "mr": "नावाच्या पार्श्वभूमीसमोर अंगठ्या घालताना वृषाली व वेदांत"
+ },
+ {
+  "id": "7929",
+  "row": "a",
+  "w": 1333,
+  "h": 2000,
+  "g": "hands",
+  "pose": "hand-bw",
+  "en": "Black and white close-up of their hands, with a ring and bangles",
+  "mr": "अंगठी व बांगड्यांसह त्यांच्या हातांचे कृष्णधवल जवळून छायाचित्र"
+ },
+ {
+  "id": "7888",
+  "row": "a",
+  "w": 1333,
+  "h": 2000,
+  "g": "pink",
+  "pose": "pink-hold",
+  "en": "Vrishali and Vedant holding hands, she in a pink saree and he in a paisley vest",
+  "mr": "गुलाबी साडीत वृषाली व पैस्ली जाकीटात वेदांत हातात हात घेऊन"
+ },
+ {
+  "id": "7894",
+  "row": "a",
+  "w": 2000,
+  "h": 1333,
+  "g": "arch",
+  "pose": "arch-ring",
+  "en": "Vrishali and Vedant exchanging rings in front of a floral arch",
+  "mr": "फुलांच्या कमानीसमोर अंगठ्या घालताना वृषाली व वेदांत"
+ },
+ {
+  "id": "7904",
+  "row": "a",
+  "w": 1333,
+  "h": 2000,
+  "g": "name",
+  "pose": "name-ring",
+  "en": "Vrishali and Vedant exchanging rings in front of their name backdrop",
+  "mr": "नावाच्या पार्श्वभूमीसमोर अंगठ्या घालताना वृषाली व वेदांत"
+ },
+ {
+  "id": "7910",
+  "row": "a",
+  "w": 1333,
+  "h": 2000,
+  "g": "hands",
+  "pose": "hand-bw",
+  "en": "Black and white close-up of their hands, with a ring and bangles",
+  "mr": "अंगठी व बांगड्यांसह त्यांच्या हातांचे कृष्णधवल जवळून छायाचित्र"
+ },
+ {
+  "id": "7920",
+  "row": "b",
+  "w": 1333,
+  "h": 2000,
+  "g": "curtain",
+  "pose": "cur-hold",
+  "en": "Vrishali and Vedant holding hands in front of a curtain",
+  "mr": "पडद्यासमोर हातात हात घेऊन वृषाली व वेदांत"
+ },
+ {
+  "id": "7891",
+  "row": "b",
+  "w": 1333,
+  "h": 2000,
+  "g": "arch",
+  "pose": "aisle",
+  "en": "Vrishali and Vedant walking down the aisle between guests as white balls fall around them",
+  "mr": "पाहुण्यांमधून चालत येणारे वृषाली व वेदांत, भोवती पांढरे गोळे पडत आहेत"
+ },
+ {
+  "id": "7924",
+  "row": "b",
+  "w": 1333,
+  "h": 2000,
+  "g": "solo",
+  "pose": "sofa-bw",
+  "en": "Black and white portrait of Vedant seated on a sofa with Vrishali beside him",
+  "mr": "सोफ्यावर बसलेले वेदांत व शेजारी वृषाली, कृष्णधवल छायाचित्र"
+ },
+ {
+  "id": "7911",
+  "row": "b",
+  "w": 1333,
+  "h": 2000,
+  "g": "name",
+  "pose": "name-laugh",
+  "en": "Vrishali and Vedant laughing together in front of their name backdrop",
+  "mr": "नावाच्या पार्श्वभूमीसमोर एकत्र हसताना वृषाली व वेदांत"
+ },
+ {
+  "id": "7923",
+  "row": "b",
+  "w": 1333,
+  "h": 2000,
+  "g": "curtain",
+  "pose": "cur-full",
+  "en": "Vrishali in a champagne lehenga and Vedant in a plum bandhgala standing side by side",
+  "mr": "शॅम्पेन लेहेंग्यात वृषाली व जांभळ्या बंदगळ्यात वेदांत शेजारी उभे"
+ },
+ {
+  "id": "7908",
+  "row": "b",
+  "w": 2000,
+  "h": 1333,
+  "g": "hands",
+  "pose": "hand-col",
+  "en": "Close-up of hands during the ring ceremony, her hand decorated with mehendi",
+  "mr": "अंगठी समारंभातील हातांचे जवळून छायाचित्र, तिच्या हातावर मेहंदी"
+ },
+ {
+  "id": "7915",
+  "row": "b",
+  "w": 1333,
+  "h": 2000,
+  "g": "twirl",
+  "pose": "twirl",
+  "en": "Vedant twirling Vrishali, her champagne lehenga swirling around her",
+  "mr": "वेदांत वृषालीला गिरकी देताना, तिचा शॅम्पेन लेहेंगा भोवती फिरत आहे"
+ },
+ {
+  "id": "7898",
+  "row": "b",
+  "w": 1333,
+  "h": 2000,
+  "g": "name",
+  "pose": "name-laugh",
+  "en": "Vrishali and Vedant laughing together in front of their name backdrop",
+  "mr": "नावाच्या पार्श्वभूमीसमोर एकत्र हसताना वृषाली व वेदांत"
+ },
+ {
+  "id": "7895",
+  "row": "b",
+  "w": 1333,
+  "h": 2000,
+  "g": "arch",
+  "pose": "arch-stand",
+  "en": "Vrishali and Vedant standing together in front of a floral arch",
+  "mr": "फुलांच्या कमानीसमोर एकत्र उभे वृषाली व वेदांत"
+ },
+ {
+  "id": "7909",
+  "row": "b",
+  "w": 1333,
+  "h": 2000,
+  "g": "hands",
+  "pose": "hand-col",
+  "en": "Close-up of hands during the ring ceremony, her hand decorated with mehendi",
+  "mr": "अंगठी समारंभातील हातांचे जवळून छायाचित्र, तिच्या हातावर मेहंदी"
+ },
+ {
+  "id": "7925",
+  "row": "b",
+  "w": 1333,
+  "h": 2000,
+  "g": "solo",
+  "pose": "window",
+  "en": "Vedant seated on a chair by a window with Vrishali standing behind him",
+  "mr": "खिडकीजवळ खुर्चीवर बसलेले वेदांत व मागे उभी वृषाली"
+ },
+ {
+  "id": "7901",
+  "row": "b",
+  "w": 1333,
+  "h": 2000,
+  "g": "name",
+  "pose": "name-ring",
+  "en": "Vrishali and Vedant exchanging rings in front of their name backdrop",
+  "mr": "नावाच्या पार्श्वभूमीसमोर अंगठ्या घालताना वृषाली व वेदांत"
+ }
+]
