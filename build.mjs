@@ -33,7 +33,7 @@ const fixPaths = (h) =>
 const ev = (id, ti, sub, day, date, time, vl, venue, extra) => `<h3 class="ev-t" id="${id}T">${ti}</h3>` + (sub ? `<p class="ev-sub">${sub}</p>` : "") + `<p class="ev-day">${day}</p><p class="ev-date">${date}</p><p class="ev-time">${time}</p><p class="ev-vl">${vl}</p><p class="ev-venue">${venue}</p>` + (extra ? `<p class="ev-extra">${extra}</p>` : "");
 const EN_DATE = (d, m, up) => `<b>${d}</b> ${up ? m.toUpperCase() : m}<span>2026</span>`;
 const BHOJ = "।।&nbsp;स्वरूचि भोज&nbsp;।। लग्नानंतर लगेच";
-const MUHURAT_MR = "मिति मार्गशिष कृ. ७,";
+const MUHURAT_MR = "मिति मार्गशि&#2352;्ष कृ. ७,";
 const MR = [
   // document
   ['<html lang="en">', '<html lang="mr">'],
