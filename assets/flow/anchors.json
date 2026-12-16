@@ -1,0 +1,177 @@
+{
+ "durga": {
+  "feet": 0.987,
+  "centreX": 0.48
+ },
+ "couple-mehndi": {
+  "feet": 0.986,
+  "centreX": 0.466,
+  "safeCropRight": 0.82,
+  "brideFaceX": 0.58
+ },
+ "couple-sangeet": {
+  "feet": 0.989,
+  "centreX": 0.435
+ },
+ "couple-carnival": {
+  "feet": 0.99,
+  "centreX": 0.54
+ },
+ "couple-wedding": {
+  "feet": 0.989,
+  "centreX": 0.46
+ },
+ "couple-godhuli": {
+  "feet": 0.989,
+  "centreX": 0.456
+ },
+ "p-darshita-full": {
+  "feet": 0.989,
+  "centreX": 0.509
+ },
+ "p-rishabh-full": {
+  "feet": 0.989,
+  "centreX": 0.499
+ },
+ "toran-field": {
+  "rope": [
+   [
+    0.06,
+    0.18
+   ],
+   [
+    0.94,
+    0.18
+   ]
+  ],
+  "lowestBead": 0.966,
+  "cordFade": 0.2
+ },
+ "drape-diag": {
+  "tie": [
+   0.97,
+   0.04
+  ],
+  "freeEnd": [
+   0,
+   0.453
+  ],
+  "lowestSag": 0.974
+ },
+ "basket-a": {
+  "origin": [
+   0.5,
+   0
+  ]
+ },
+ "basket-b": {
+  "origin": [
+   0.5,
+   0
+  ]
+ },
+ "swag-magenta": {
+  "origin": [
+   0.5,
+   0
+  ]
+ },
+ "swag-teal": {
+  "origin": [
+   0.5,
+   0
+  ]
+ },
+ "swag-marigold": {
+  "origin": [
+   0.5,
+   0
+  ]
+ },
+ "bloomcol": {
+  "origin": [
+   0.5,
+   0
+  ]
+ },
+ "chandelier-a": {
+  "origin": [
+   0.5,
+   0
+  ],
+  "bodyBottom": 0.989,
+  "crown": [
+   0.5,
+   0.31
+  ]
+ },
+ "chandelier-b": {
+  "origin": [
+   0.5,
+   0
+  ],
+  "bodyBottom": 0.989,
+  "crown": [
+   0.5,
+   0.41
+  ],
+  "chainFade": 0.25
+ },
+ "canopy": {
+  "origin": [
+   1,
+   0
+  ],
+  "leftEnd": 0.01
+ },
+ "umbrella": {
+  "canopyRect": [
+   0.02,
+   0,
+   0.96,
+   0.48
+  ],
+  "poleFoot": [
+   0.68,
+   0.989
+  ]
+ },
+ "blossom-tree": {
+  "trunkBase": [
+   0.498,
+   0.98
+  ],
+  "crownTop": 0.019
+ },
+ "blossom-branch": {
+  "origin": [
+   1,
+   0.5
+  ],
+  "perch": [
+   0.34,
+   0.58
+  ]
+ },
+ "lantern-tree": {
+  "lanterns": []
+ },
+ "butterfly-a": {
+  "body": [
+   0.5,
+   0.5
+  ]
+ },
+ "butterfly-b": {
+  "body": [
+   0.5,
+   0.5
+  ]
+ },
+ "diya": {
+  "wick": [
+   0.71,
+   0.32
+  ]
+ }
+}
