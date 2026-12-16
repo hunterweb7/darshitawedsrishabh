@@ -214,7 +214,8 @@
    1,
    0
   ],
-  "leftEnd": 0.01
+  "leftEnd": 0.011,
+ "topInset": 0.024
  },
  "umbrella": {
   "canopyRect": [
