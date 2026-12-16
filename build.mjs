@@ -15,12 +15,28 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, ex
 
 const SITE = (process.env.SITE_URL || "https://darshitawedsrishabh.pages.dev").replace(/\/+$/, "");
 const OUT = new URL("./dist/", import.meta.url);
-const T = readFileSync(new URL("./src/template.html", import.meta.url), "utf8");
+// anchors.json -> CSS custom properties (--ax-<asset>-<key> for scalars, --ax-<asset>-<key>-<i>-x/-y for points); the template holds :root{/*@ANCHORS*/}
+const anchorCss = () => {
+  const A = JSON.parse(readFileSync(new URL("./assets/flow/anchors.json", import.meta.url), "utf8")), out = [];
+  const f = (n) => String(n).replace(/^(-?)0\./, "$1.");
+  for (const [a, props] of Object.entries(A)) for (const [k, v] of Object.entries(props)) {
+    const base = `--ax-${a}-${k}`;
+    if (typeof v === "number") out.push(`${base}:${f(v)}`);
+    else if (v.length === 2 && v.every((x) => typeof x === "number")) out.push(`${base}-0-x:${f(v[0])}`, `${base}-0-y:${f(v[1])}`);   // a single point
+    else if (v.every(Array.isArray)) v.forEach((p, i) => out.push(`${base}-${i}-x:${f(p[0])}`, `${base}-${i}-y:${f(p[1])}`));   // a list of points
+    else v.forEach((x, i) => out.push(`${base}-${i}:${f(x)}`));   // a list of numbers (e.g. a rectangle)
+  }
+  return out.join(";") + ";";
+};
+const T0 = readFileSync(new URL("./src/template.html", import.meta.url), "utf8");
+if (T0.split("/*@ANCHORS*/").length !== 2) { console.error("template must contain /*@ANCHORS*/ exactly once"); process.exit(1); }
+const T = T0.replace("/*@ANCHORS*/", () => anchorCss());
 const S = '<svg class="swas" aria-hidden="true"><use href="#swastika"/></svg>';
 
 // Assets live in the site root; pages live one folder down.
 const fixPaths = (h) =>
-  h.replace(/(src|href|srcset)="(assets\/)/g, '$1="../$2')
+  h.replace(/(src|href)="(assets\/)/g, '$1="../$2')
+   .replace(/srcset="([^"]*)"/g, (m, v) => 'srcset="' + v.replace(/(^|,\s*)assets\//g, "$1../assets/") + '"')   // every URL in a srcset, not only the first
    .replace(/url\((assets\/)/g, 'url(../$1')
    .replace(/'(assets\/)/g, "'../$1");
 
@@ -29,11 +45,67 @@ const fixPaths = (h) =>
    Transcript: .agents/tasks/darshitawedsrishabh-main-2026-12-14/plan.md section 1 (kept out of git).
    Pairs marked [T] are written by the agent (labels, alt texts, button text); the final report lists them.
 ------------------------------------------------------------------------ */
-// one event scene's text block, written on one line so the English and Marathi versions are single unique snippets
-const ev = (id, ti, sub, day, date, time, vl, venue, extra) => `<h3 class="ev-t" id="${id}T">${ti}</h3>` + (sub ? `<p class="ev-sub">${sub}</p>` : "") + `<p class="ev-day">${day}</p><p class="ev-date">${date}</p><p class="ev-time">${time}</p><p class="ev-vl">${vl}</p><p class="ev-venue">${venue}</p>` + (extra ? `<p class="ev-extra">${extra}</p>` : "");
-const EN_DATE = (d, m, up) => `<b>${d}</b> ${up ? m.toUpperCase() : m}<span>2026</span>`;
+// GEN-BEGIN (the template is generated against these helpers while it is edited; they stay in sync with src/template.html)
+// Sun-dial arm angle for a time (same numbers as CORE.dialAngle in the template): 8:00 -60, 15:30 +25, 17:35 +88, from 18:30 a crescent at +40
+const dialAngle = (hm) => {
+  const [h, m] = hm.split(":").map(Number), t = h + m / 60;
+  if (t >= 18.5) return 40;
+  const k = [[6, -90], [8, -60], [15.5, 25], [17 + 35 / 60, 88], [18, 90]];
+  if (t <= 6) return -90;
+  for (let i = 1; i < k.length; i++) if (t <= k[i][0]) return Math.round(k[i - 1][1] + (k[i][1] - k[i - 1][1]) * (t - k[i - 1][0]) / (k[i][0] - k[i - 1][0]));
+  return 90;
+};
+const dialSvg = (hm) => '<svg class="dial" viewBox="0 0 44 24" aria-hidden="true"><path class="arcl" d="M3 22A19 19 0 0 1 41 22M1 22H43"/><g class="arm" style="transform:rotate(' + dialAngle(hm) + 'deg)">' +
+  (+hm.slice(0, 2) + +hm.slice(3) / 60 >= 18.5 ? '<path class="moon" d="M20.5 -1.5a4.6 4.6 0 1 0 2 8.6a3.7 3.7 0 0 1-2-8.6Z"/>' : '<circle class="sundot" cx="22" cy="3" r="3.2"/>') + "</g></svg>";
+// one event's text field (UX 3.6-3.7), written on one line so the English and Marathi versions are single unique snippets.
+// EN passes EN_DATE(...) as `date`; MR passes its printed date line as `date` (a caption) and the Devanagari numeral as `num`.
+const ev = (id, ti, sub, day, date, time, vl, venue, extra, dt, stack, num) => {
+  const en = typeof date === "object";
+  return `<time class="stamp${stack ? " stamp--stack" : ""}" datetime="${dt}"><b class="num"${en ? "" : ' aria-hidden="true"'}>${en ? date.num : num}</b><span class="dm"><i>${day}</i>${en ? " " + date.my : `<span class="cap">${date}</span>`}</span></time>` +
+    `<h3 class="ev-t" id="${id}T">${ti}</h3>` + (sub ? `<p class="ev-sub">${sub}</p>` : "") +
+    `<p class="ev-time">${dialSvg(dt.slice(11, 16))}<span class="tv">${time}</span></p><p class="ev-vl">${vl}</p><p class="ev-venue">${venue}</p>` + (extra ? `<p class="ev-extra">${extra}</p>` : "");
+};
+// the month is no longer upper-cased (the `up` flag of the old call sites is kept so every EN argument stays as it was)
+const EN_DATE = (d, m, _up) => ({ num: d, my: `${m} 2026` });
 const BHOJ = "।।&nbsp;स्वरूचि भोज&nbsp;।। लग्नानंतर लगेच";
 const MUHURAT_MR = "मिति मार्गशि&#2352;्ष कृ. ७,";
+// The five events: EN and MR arguments are the card text exactly as before (id, title, sub, day, date, time, venue label, venue, extra); the last arguments are the ISO time, the stack flag and the MR numeral.
+const EVENTS = {
+  mata: {
+    en: ["evMata", "Mata Pujan<br>&amp; Mandap Pujan", "", "Sunday", EN_DATE(27, "December", true), "3:30 PM", "Venue", "Our Residence,<br>Behind Shivaji Mahavidyalaya,<br>Ramanagar, Gadchiroli.", "Snehabhoj: from 6 PM onwards", "2026-12-27T15:30+05:30", true],
+    mr: ["evMata", "।।&nbsp;मातापुजन/<wbr>मंडपपुजन&nbsp;।।", "", "रविवार", "दि. २७/१२/२०२६ ला", "दुपारी ३.३० वाजता गडचिरोली मुक्कामी", "स्थळ :", "आमचे राहते घरी, शिवाजी महाविद्यालयाच्या मागे,<br>रामनगर, गडचिरोली", "स्नेहभोज : सायंकाळी 6 ते आपल्या आगमनापर्यंत", "2026-12-27T15:30+05:30", true, "२७"],   // "स्थळ :" and the Snehabhoj line: agent's wording where the main card has no label (Snehabhoj is from the separate Mata Pujan card); <wbr> after "/" is markup
+  },
+  mehndi: {
+    en: ["evMehndi", "Mehndi", "Tales Of Joy", "Monday", EN_DATE(28, "December", true), "3:30 PM", "Venue", "Gadchiroli", "", "2026-12-28T15:30+05:30", true],
+    mr: ["evMehndi", "।।&nbsp;मेहंदी&nbsp;।।", "", "सोमवार", "दि. २८/१२/२०२६ ला", "दुपारी ३.३० वाजता", "स्थळ :", "गडचिरोली मुक्कामी", "", "2026-12-28T15:30+05:30", true, "२८"],   // "स्थळ :" [T]
+  },
+  sangeet: {
+    en: ["evSangeet", "Sangeet &amp; Sufi night", "A night woven with Raas, Rhythm &amp; Radiance.", "Tuesday", EN_DATE(29, "December", true), "7:00 PM", "Venue", "Chhattarpur Farm, Nagpur", "", "2026-12-29T19:00+05:30", false],
+    mr: ["evSangeet", "।।&nbsp;संगित कार्यक्रम&nbsp;।।", "", "मंगळवार", "दि. २९/१२/२०२६ ला", "सायं. ७.०० वाजता.", "स्थळ:", "छत्तरपुर फार्म, नागपूर.", "", "2026-12-29T19:00+05:30", false, "२९"],
+  },
+  carnival: {
+    en: ["evCarnival", "Carnival", "Sunshine, laughter, and the glow of love!", "Wednesday", EN_DATE(30, "December", false), "8:00 AM", "Venue", "Chhattarpur Farm, Nagpur", "", "2026-12-30T08:00+05:30", false],
+    mr: ["evCarnival", "।।&nbsp;हळदी (Carniwal) कार्यक्रम&nbsp;।।", "", "बुधवार", "दि. ३०/१२/२०२६ ला", "सकाळी ८.०० वाजता.", "स्थळ:", "छत्तरपुर फार्म, नागपूर.", "", "2026-12-30T08:00+05:30", false, "३०"],
+  },
+  wedding: {
+    en: ["evWedding", "Wedding", "Tying the knot with love and blessings.", "Wednesday", EN_DATE(30, "December", true), "5:35 PM", "Venue", "Chhattarpur Farm,<br>Nagpur–Bhandara–Jabalpur<br>Outer Ring Road,<br>Nagpur, Maharashtra", "Swaruchi Bhoj: right after the wedding", "2026-12-30T17:35+05:30", false],
+    mr: ["evWedding", "।।&nbsp;विवाह मुहूर्त&nbsp;।।", MUHURAT_MR, "बुधवार", "दि. ३०/१२/२०२६ ला", "सायं. ५.३५ वा. (गोरज मुहूर्तावर)", "।।&nbsp;विवाह स्थळ&nbsp;।।", "छत्तरपुर फार्म,<br>नागपूर-भंडारा<br>जबलपुर आउटर रिंग रोड,<br>नागपूर.", BHOJ, "2026-12-30T17:35+05:30", false, "३०"],
+  },
+};
+const evPair = (k) => [ev(...EVENTS[k].en), ev(...EVENTS[k].mr)];
+// Families: each person is one block; a name breaks only after "&" (EN) / "व" (MR)
+const famLine = (l) => { const m = l.match(/^(.*? (?:&amp;|व)) (.+)$/); return '<span class="pr">' + (m ? `<span class="u">${m[1]}</span> <span class="u">${m[2]}</span>` : `<span class="u">${l}</span>`) + "</span>"; };
+const fam = (lines) => lines.map(famLine).join("");
+const FAM1 = {
+  en: ["Smt. Jijabai Shankarrao Pipare", "Mrs. Yogita &amp; Mr. Pramodrav Shankarrao Pipare", "Mrs. Sunanda &amp; Mr. Anilrao Shankarrao Pipare", "Er. Anurag Pramodrav Pipare (M.Tech.)", "And The Entire Pipare family."],
+  mr: ["श्रीमती जिजाबाई शंकरराव पिपरे", "सौ. योगिता व श्री. प्रमोदराव शंकरराव पिपरे", "सौ. सुनंदा व श्री. अनिलराव शंकरराव पिपरे", "चि. अनुराग प्रमोदराव पिपरे (M.Tech.)", "आणि समस्त पिपरे परिवार"],
+};
+const FAM2 = {
+  en: ["Mrs. Mirabai &amp; Mr. Dnyaneshwarrao Damduji Gavhale", "Mrs. Shobhatai &amp; Mr. Ashokrao Narayan Khobe", "Smt. Shailatai Shankarrao Kunghadkar", "Chi. Rushikesh, Chi. Lokesh, Chi. Ved&#97;nt", "And the entire family welcomes you."],
+  mr: ["सौ. मिराबाई व श्री. ज्ञानेश्वरराव दमडुजी गव्हाळे", "सौ. शोभाताई व श्री. अशोकराव नारायण खोबे", "श्रीमती शैलाताई शंकरराव कुनघाडकर", "चि. ऋषीकेश, चि. लोकेश, चि. वेदां&#2340;", "आणि समस्त आप्त परिवार", "आपले सहर्ष स्वागत करीत आहोत."],
+};
+// GEN-END
+
 const MR = [
   // document
   ['<html lang="en">', '<html lang="mr">'],
@@ -42,104 +114,90 @@ const MR = [
   ['<meta property="og:title" content="Darshita &amp; Rishabh · Wedding Invitation">', '<meta property="og:title" content="दर्शिता 卐 रिषभ · शुभविवाह">'],
   ['<meta property="og:description" content="Wednesday, 30 December 2026 · 5:35 PM · Chhattarpur Farm, Nagpur">', '<meta property="og:description" content="बुधवार दि. ३०/१२/२०२६ ला · सायं. ५.३५ वा. (गोरज मुहूर्तावर) · छत्तरपुर फार्म, नागपूर">'],
 
+  // navigation: bar, rail, index sheet
+  ['aria-label="Chapters"', 'aria-label="अनुक्रमणिका"', 'all'],   // [T]
+  ['<h2>Chapters</h2>', '<h2>अनुक्रमणिका</h2>'],   // [T]
+  ['<button type="button" class="close" id="sheetClose">Close</button>', '<button type="button" class="close" id="sheetClose">बंद करा</button>'],   // [T]
+  ['<span id="barLabel">Darshita &amp; Rishabh</span>', '<span id="barLabel">दर्शिता · रिषभ</span>'],   // [T] names only
+  ['<b class="w">Letter</b>', '<b class="w">निमंत्रण</b>', 'all'],   // [T] (existing word)
+  ['<div class="city">Gadchiroli</div>', '<div class="city">गडचिरोली</div>'],
+  ['<div class="city">Nagpur</div>', '<div class="city">नागपूर</div>'],
+  ['<b>27</b><span>Sun · Mata Pujan</span>', '<b>२७</b><span>रविवार · मातापुजन</span>', 'all'],   // [T] words from the event pairs
+  ['<b>28</b><span>Mon · Mehndi</span>', '<b>२८</b><span>सोमवार · मेहंदी</span>', 'all'],   // [T]
+  ['<b>29</b><span>Tue · Sangeet</span>', '<b>२९</b><span>मंगळवार · संगित</span>', 'all'],   // [T]
+  ['<b>30</b><span>Wed · Carnival · Wedding</span>', '<b>३०</b><span>बुधवार · हळदी · विवाह</span>', 'all'],   // [T]
+  ['<b class="w">Venue</b>', '<b class="w">स्थळ</b>', 'all'],   // [T] card label word
+  ['<b class="w">RSVP</b>', '<b class="w">संपर्क</b>', 'all'],   // [T] (existing word)
+  ['<span class="lb-on">Music on</span><span class="lb-off">Music off</span>', '<span class="lb-on">संगीत सुरू</span><span class="lb-off">संगीत बंद</span>'],   // [T]
+  ['data-bar="Darshita &amp; Rishabh"', 'data-bar="दर्शिता · रिषभ"'],   // [T]
+  ['data-bar="Letter"', 'data-bar="निमंत्रण"'],   // [T]
+  ['data-bar="Countdown"', 'data-bar="उलटी गणती"'],   // [T] (existing pair words)
+  ['data-bar="Wedding Events"', 'data-bar="वैवाहिक कार्यक्रम"'],   // [T] (the eventsTitle words without the marks)
+  ['data-bar="27 · Mata Pujan"', 'data-bar="२७ · मातापुजन"'],   // [T]
+  ['data-bar="28 · Mehndi"', 'data-bar="२८ · मेहंदी"'],   // [T]
+  ['data-bar="29 · Sangeet"', 'data-bar="२९ · संगित"'],   // [T]
+  ['data-bar="30 · Carnival"', 'data-bar="३० · हळदी"'],   // [T]
+  ['data-bar="30 · Wedding"', 'data-bar="३० · विवाह"'],   // [T]
+  ['data-bar="Venue"', 'data-bar="स्थळ"'],   // [T]
+  ['data-bar="Families"', 'data-bar="कुटुंबीय"'],   // [T] (existing word)
+  ['data-bar="RSVP"', 'data-bar="संपर्क"'],   // [T] (existing word)
+
   // gate
   ['aria-label="Wedding invitation of Darshita and Rishabh. Press Tap to Open."', 'aria-label="दर्शिता व रिषभ यांचे शुभविवाह निमंत्रण. उघडण्यासाठी टॅप करा."'],   // [T]
-  [`<div class="plaque-text"><span class="en">Darshita${S}Rishabh</span></div>`, `<div class="plaque-text"><span class="mr">दर्शिता${S}दामोधर उर्फ रिषभ</span></div>`],
   ['Opening the invitation…', 'निमंत्रण उघडत आहे…'],   // [T]
-  ['<button class="btn" id="openBtn" type="button">Tap to Open</button>', '<button class="btn" id="openBtn" type="button">उघडण्यासाठी टॅप करा</button>'],   // [T]
+  ['<span class="ot">Tap to Open</span>', '<span class="ot">उघडण्यासाठी टॅप करा</span>'],   // [T]
 
   // hero
   ['aria-label="Darshita and Rishabh">', 'aria-label="चि.सौ.कां. दर्शिता व चि. दामोधर उर्फ रिषभ">', 'all'],   // [T]
-  ['<p class="bless" data-h style="--d:.2s">|| Shree Ganeshay Namah ||</p>', '<p class="bless" data-h style="--d:.2s">।।&nbsp;श्री गणेशाय नमः&nbsp;।।</p>'],
-  ['<p class="bless2" data-h style="--d:.35s">|| Jai Gurudev ||</p>', '<p class="bless2" data-h style="--d:.35s">।।&nbsp;जय गुरूदेव&nbsp;।।</p>'],
+  ['<p class="bless">|| Shree Ganeshay Namah ||</p>', '<p class="bless">।।&nbsp;श्री गणेशाय नमः&nbsp;।।</p>'],
+  ['<p class="bless2">|| Jai Gurudev ||</p>', '<p class="bless2">।।&nbsp;जय गुरूदेव&nbsp;।।</p>'],
   ['<span class="nm n1" aria-hidden="true">Darshita</span>', '<span class="nm n1" aria-hidden="true">दर्शिता</span>'],
   ['<span class="nm with" aria-hidden="true">&amp;</span>', `<span class="nm with" aria-hidden="true">${S}</span>`],
   ['<span class="nm n2" aria-hidden="true">Rishabh</span>', '<span class="nm n2" aria-hidden="true">रिषभ</span>'],
-  ['<p class="hero-sub" data-h style="--d:2.3s">Wedding Invitation</p>', '<p class="hero-sub" data-h style="--d:2.3s">शुभविवाह</p>'],
-  ['<p class="hero-date" data-h style="--d:2.5s"><span>Wednesday</span><i aria-hidden="true"></i><span>30 December 2026</span><i aria-hidden="true"></i><span>5:35 PM</span></p>', '<p class="hero-date" data-h style="--d:2.5s"><span>बुधवार दि. ३०/१२/२०२६ ला</span><i aria-hidden="true"></i><span>सायं. ५.३५ वा. (गोरज मुहूर्तावर)</span></p>'],
-  ['<svg aria-hidden="true"><use href="#i-cal"/></svg>Save the Date</a>', '<svg aria-hidden="true"><use href="#i-cal"/></svg>दिनांक लक्षात ठेवा</a>'],   // [T]
+  ['<p class="hero-sub">Wedding Invitation</p>', '<p class="hero-sub">शुभविवाह</p>'],
+  ['<p class="hero-date"><span>Wednesday · 30 December 2026 · 5:35 PM</span><i>During Godhuli Muhurat</i></p>', '<p class="hero-date"><span>बुधवार दि. ३०/१२/२०२६ ला</span><i>सायं. ५.३५ वा. (गोरज मुहूर्तावर)</i></p>'],   // new EN line (the old three-part line is replaced); MR is the card's two lines
   ['aria-label="Scroll to the invitation card"', 'aria-label="निमंत्रण पत्रिकेकडे जा"'],   // [T]
-  ['alt="Illustration of a flower swing with Darshita and Rishabh seen from behind and a peacock beside them"', 'alt="फुलांच्या झोपाळ्यावर बसलेले दर्शिता व रिषभ आणि शेजारी मोर यांचे चित्र"'],   // [T]
+  ['<i>scroll</i>', '<i>खाली जा</i>'],   // new EN, [T]
+  ['alt="Illustration of Darshita and Rishabh standing together"', 'alt="दर्शिता व रिषभ यांचे चित्र"'],   // [T]
 
-  // invitation card
-  ['<p class="eyebrow" data-reveal="fade">The Invitation</p>', '<p class="eyebrow" data-reveal="fade">निमंत्रण</p>'],   // [T]
-  ['<span>Wedding Ceremony</span></span></h2>', '<span>शुभविवाह</span></span></h2>'],
-  ['<p class="sub" data-reveal="up" style="--d:.3s">Wednesday · 30 December 2026</p>', '<p class="sub" data-reveal="up" style="--d:.3s">बुधवार दि. ३०/१२/२०२६ ला</p>'],
-  ['<span class="arch-names">Darshita<br>Rishabh</span>', '<span class="arch-names">दर्शिता<br>रिषभ</span>'],
+  // letter
+  ['<h2 class="sr" id="inviteH">Invitation</h2>', '<h2 class="sr" id="inviteH">निमंत्रण</h2>'],   // new EN, [T]
   ['<p class="c-bless">|| Shree Ganeshay Namah ||</p>', '<p class="c-bless">।।&nbsp;श्री गणेशाय नमः&nbsp;।।</p>'],
   ['<p class="c-req">With the divine blessings of Lord Ganesha, we cordially invite you to grace the auspicious wedding ceremony of</p>', '<p class="c-req">सस्नेह निमंत्रण</p>'],
-  ['<p class="c-name">Darshita</p>', '<p class="c-name">चि.सौ.कां. दर्शिता (M.B.A)</p>'],
-  ['<p class="c-par">D/O. Yogita &amp; Pramod Pipare</p>', '<p class="c-par">सौ. योगिता व श्री. प्रमोदराव शंकरराव पिपरे यांची कन्या</p>'],
-  ['<p class="c-with">WITH</p>', `<p class="c-with">${S}</p>`],
-  ['<p class="c-name">Rishabh</p>', '<p class="c-name">चि. दामोधर उर्फ रिषभ (B.E)</p>'],
-  ['<p class="c-par">S/o. Vaishali &amp; Padmakar Kohale</p>', '<p class="c-par">सौ.वैशाली व श्री. पद्माकर केशवराव कोहळे यांचे द्वितीय चिरंजीव</p>'],
-  ['<p class="c-bo">With Best Wishes and Blessings</p>', '<p class="c-bo">पिपरे परिवारातर्फे सस्नेह निमंत्रण</p>'],
-  ['<p class="b-title">Wedding Muhurat</p>', '<p class="b-title">।।&nbsp;विवाह मुहूर्त&nbsp;।।</p>'],
-  ['<span class="b-side">Wednesday</span>', '<span class="b-side">बुधवार</span>'],
-  ['<span class="b-main"><span>December</span><b>30</b><span>2026</span></span>', '<span class="b-main"><span>डिसेंबर</span><b>३०</b><span>२०२६</span></span>'],
-  ['<span class="b-side">5:35 PM</span>', '<span class="b-side">सायं. ५.३५ वा.</span>'],
-  ['<p class="b-vl">Venue</p>', '<p class="b-vl">।।&nbsp;विवाह स्थळ&nbsp;।।</p>'],
-  ['<p class="b-venue">Chhattarpur Farm</p>', '<p class="b-venue">छत्तरपुर फार्म,</p>'],
-  ['<p class="b-addr">Nagpur–Bhandara–Jabalpur Outer Ring Road, Nagpur, Maharashtra</p>', '<p class="b-addr">नागपूर-भंडारा जबलपुर आउटर रिंग रोड, नागपूर.</p>'],
-  ['<p class="b-rl">Margashi&#114;sha Krishna Paksha Saptami, During Godhuli Muhurat</p>', `<p class="b-rl">${MUHURAT_MR} (गोरज मुहूर्तावर)</p>`],
-  ['<p class="b-reg">Swaruchi Bhoj: right after the wedding</p>', `<p class="b-reg">${BHOJ}</p>`],
-  ['<span id="turnTxt">Tap to turn</span>', '<span id="turnTxt">पत्रिका उलटा</span>'],   // [T]
-
-  // couple
-  ['<p class="eyebrow" data-reveal="fade">The Couple</p>', '<p class="eyebrow" data-reveal="fade">वधू-वर</p>'],   // [T]
-  ['<span>Bride &amp; Groom</span></span></h2>', '<span>।।&nbsp;वधू&nbsp;।। ।।&nbsp;वर&nbsp;।।</span></span></h2>'],
-  ['<p class="sub" data-reveal="up" style="--d:.3s">Darshita &amp; Rishabh</p>', `<p class="sub" data-reveal="up" style="--d:.3s">दर्शिता${S}रिषभ</p>`],
-  ['alt="Illustrated portrait of Darshita"', 'alt="दर्शिता यांचे चित्र"'],   // [T]
-  ['alt="Illustrated portrait of Rishabh"', 'alt="रिषभ यांचे चित्र"'],   // [T]
-  ['<p class="eyebrow p-label">Bride</p>', '<p class="eyebrow p-label">।।&nbsp;वधू&nbsp;।।</p>'],
-  ['<h3 class="p-name">Darshita</h3>', '<h3 class="p-name">चि.सौ.कां. दर्शिता</h3>'],
+  ['<h3 class="c-name">Darshita</h3><p class="p-deg">(M.B.A)</p>', '<h3 class="c-name">चि.सौ.कां. दर्शिता (M.B.A)</h3>'],
   ['<p class="p-par">D/O. Yogita &amp; Pramod Pipare</p>', '<p class="p-par">सौ. योगिता व श्री. प्रमोदराव शंकरराव पिपरे यांची कन्या<br>रा. ता.जि. गडचिरोली</p>'],
-  ['<p class="eyebrow p-label">Groom</p>', '<p class="eyebrow p-label">।।&nbsp;वर&nbsp;।।</p>'],
-  ['<h3 class="p-name">Rishabh</h3>', '<h3 class="p-name">चि. दामोधर उर्फ रिषभ</h3>'],
+  ['alt="Illustrated portrait of Darshita"', 'alt="दर्शिता यांचे चित्र"'],   // [T]
+  ['<figcaption class="p-label">Bride</figcaption>', '<figcaption class="p-label">।।&nbsp;वधू&nbsp;।।</figcaption>'],
+  ['<p class="c-with">WITH</p>', `<p class="c-with">${S}</p>`],
+  ['<h3 class="c-name">Rishabh</h3><p class="p-deg">(B.E)</p>', '<h3 class="c-name">चि. दामोधर उर्फ रिषभ (B.E)</h3>'],
   ['<p class="p-par">S/o. Vaishali &amp; Padmakar Kohale</p>', '<p class="p-par">सौ.वैशाली व श्री. पद्माकर केशवराव कोहळे यांचे द्वितीय चिरंजीव<br>मु. जुनी म्हाडा कॉलनी, वर्धा, ता.जि. वर्धा.</p>'],
-  ['<p class="poem" data-reveal="up"></p>', '<p class="poem" data-reveal="up">वाट नवी स्वप्न नवे, स्वप्नांना साथ प्रेमाची, जिवनाचा वाटेवरती<br>साथ मिळावी सुख दुखा:ची, अखंड राहो जोडी दर्शिता आणि रिषभ<br>ऋणानूबंध यांच्या संसाराची, यासाठी गरज आहे<br>आपल्या आशिर्वादाची, म्हणून लग्न कार्याला यावे<br>ही विनंती ‘पिपरे’ परिवाराची....!</p>'],
-
-  // marquee
-  ["html += '<span class=\"mq-item\">Shubh Vivah<img", "html += '<span class=\"mq-item\">शुभविवाह<img"],
+  ['alt="Illustrated portrait of Rishabh"', 'alt="रिषभ यांचे चित्र"'],   // [T]
+  ['<figcaption class="p-label">Groom</figcaption>', '<figcaption class="p-label">।।&nbsp;वर&nbsp;।।</figcaption>'],
+  ['<p class="poem"></p>', '<p class="poem">वाट नवी स्वप्न नवे, स्वप्नांना साथ प्रेमाची, जिवनाचा वाटेवरती<br>साथ मिळावी सुख दुखा:ची, अखंड राहो जोडी दर्शिता आणि रिषभ<br>ऋणानूबंध यांच्या संसाराची, यासाठी गरज आहे<br>आपल्या आशिर्वादाची, म्हणून लग्न कार्याला यावे<br>ही विनंती ‘पिपरे’ परिवाराची....!</p>'],
+  ['<p class="c-bo">With Best Wishes and Blessings</p>', '<p class="c-bo">पिपरे परिवारातर्फे सस्नेह निमंत्रण</p>'],
 
   // countdown
-  ['<p class="eyebrow" data-reveal="fade">Save the Date</p>', '<p class="eyebrow" data-reveal="fade">विवाह मुहूर्त</p>'],   // [T]
-  ['<span>Counting Down</span></span></h2>', '<span>उलटी गणती</span></span></h2>'],   // [T]
-  ['<span class="cd-lab">Days</span>', '<span class="cd-lab">दिवस</span>'],
+  ['<h2 class="sr" id="cdH">Countdown</h2>', '<h2 class="sr" id="cdH">उलटी गणती</h2>'],   // [T]
+  ['data-today="Today"', 'data-today="आज"'],   // new EN, [T]
+  ['Just Married<span class="sun"', 'शुभविवाह संपन्न<span class="sun"'],   // [T]
+  ['<p class="cd-u" id="cdU">days until the Godhuli hour</p>', '<p class="cd-u" id="cdU">गोरज मुहूर्तापर्यंत दिवस</p>'],   // new EN, [T]
   ['<span class="cd-lab">Hours</span>', '<span class="cd-lab">तास</span>'],
   ['<span class="cd-lab">Minutes</span>', '<span class="cd-lab">मिनिटे</span>'],
   ['<span class="cd-lab">Seconds</span>', '<span class="cd-lab">सेकंद</span>'],
-  ['<p class="cd-done" id="cdDone" hidden>Just Married</p>', '<p class="cd-done" id="cdDone" hidden>शुभविवाह संपन्न</p>'],   // [T]
-  ['<p class="cd-sub" data-reveal="up" style="--d:.4s">30 December 2026 · 5:35 PM IST</p>', '<p class="cd-sub" data-reveal="up" style="--d:.4s">बुधवार दि. ३०/१२/२०२६ ला सायं. ५.३५ वा.</p>'],
+  ["CD_TPL: '{d} days and {h} hours until the wedding'", "CD_TPL: 'विवाहाला {d} दिवस {h} तास बाकी'"],   // new EN, [T] (hidden sentence, updated once a minute)
+  ['<p class="cd-sub">30 December 2026 · 5:35 PM IST</p>', '<p class="cd-sub">बुधवार दि. ३०/१२/२०२६ ला सायं. ५.३५ वा.</p>'],
+  ['<p class="cd-muh">Margashi&#114;sha Krishna Paksha Saptami, During Godhuli Muhurat</p>', `<p class="cd-muh">${MUHURAT_MR} (गोरज मुहूर्तावर)</p>`],
+  ['<svg aria-hidden="true"><use href="#i-cal"/></svg>Add to Calendar</button>', '<svg aria-hidden="true"><use href="#i-cal"/></svg>कॅलेंडरमध्ये जोडा</button>', 'all'],   // [T]
 
-  // venue
-  ['<p class="eyebrow" data-reveal="fade">Where to Find Us</p>', '<p class="eyebrow" data-reveal="fade">पत्ता</p>'],   // [T]
-  ['<span>Venue Details</span></span></h2>', '<span>।।&nbsp;विवाह स्थळ&nbsp;।।</span></span></h2>'],
-  ['<p class="sub" data-reveal="up" style="--d:.3s">Chhattarpur Farm, Nagpur</p>', '<p class="sub" data-reveal="up" style="--d:.3s">छत्तरपुर फार्म, नागपूर.</p>'],
-  ['<p class="v-lab">Date</p><p class="v-val">30 December 2026</p><p class="v-small">Wednesday</p>', '<p class="v-lab">दिनांक</p><p class="v-val">दि. ३०/१२/२०२६</p><p class="v-small">बुधवार</p>'],   // label [T]
-  ['<p class="v-lab">Time</p><p class="v-val">5:35 PM</p><p class="v-small">IST</p>', '<p class="v-lab">वेळ</p><p class="v-val">सायं. ५.३५ वा.</p><p class="v-small">(गोरज मुहूर्तावर)</p>'],
-  ['<p class="v-lab">Venue</p><p class="v-val">Chhattarpur Farm</p><p class="v-small">Nagpur–Bhandara–Jabalpur Outer Ring Road, Nagpur</p>', '<p class="v-lab">विवाह स्थळ</p><p class="v-val">छत्तरपुर फार्म,</p><p class="v-small">नागपूर-भंडारा जबलपुर आउटर रिंग रोड, नागपूर.</p>'],
-  ['<svg aria-hidden="true"><use href="#i-cal"/></svg>Add to Calendar</button>', '<svg aria-hidden="true"><use href="#i-cal"/></svg>कॅलेंडरमध्ये जोडा</button>'],   // [T]
-  ['<svg aria-hidden="true"><use href="#i-pin"/></svg>Get Directions</a>', '<svg aria-hidden="true"><use href="#i-pin"/></svg>मार्ग पहा</a>'],   // [T]
-  ['<h4>Wedding Muhurat</h4><p>Margashi&#114;sha Krishna Paksha<br>Saptami, During Godhuli Muhurat<br>Wednesday, 30 December 2026<br>5:35 PM</p>', `<h4>।।&nbsp;विवाह मुहूर्त&nbsp;।।</h4><p>${MUHURAT_MR}<br>बुधवार दि. ३०/१२/२०२६ ला<br>सायं. ५.३५ वा. (गोरज मुहूर्तावर)</p>`],
-  ['<h4>Wedding Venue</h4><p>Chhattarpur Farm,<br>Nagpur–Bhandara–Jabalpur<br>Outer Ring Road, Nagpur<br>Swaruchi Bhoj right after the wedding</p>', '<h4>।।&nbsp;विवाह स्थळ&nbsp;।।</h4><p>छत्तरपुर फार्म,<br>नागपूर-भंडारा<br>जबलपुर आउटर रिंग रोड,<br>नागपूर.<br>स्वरूचि भोज लग्नानंतर लगेच</p>'],
-  ['&amp;hl=en&amp;output=embed" title="Google Maps: Chhattarpur Farm, Nagpur"', '&amp;hl=mr&amp;output=embed" title="Google नकाशा: छत्तरपुर फार्म, नागपूर"'],   // [T]
-  ['<span class="map-label">Chhattarpur Farm</span><span class="map-addr">Nagpur–Bhandara–Jabalpur Outer Ring Road, Nagpur</span>', '<span class="map-label">छत्तरपुर फार्म,</span><span class="map-addr">नागपूर-भंडारा जबलपुर आउटर रिंग रोड, नागपूर.</span>'],
-  ['<svg aria-hidden="true"><use href="#i-pin"/></svg>Open in Google Maps</a>', '<svg aria-hidden="true"><use href="#i-pin"/></svg>Google Maps मध्ये उघडा</a>'],   // [T]
-
-  // events
-  ['<p class="eyebrow" data-reveal="fade">Programme</p>', '<p class="eyebrow" data-reveal="fade">कार्यक्रम</p>'],   // [T]
-  ['<span>Wedding Events</span></span></h2>', '<span>।।&nbsp;वैवाहिक कार्यक्रम&nbsp;।।</span></span></h2>'],
-  [ev("evMata", "Mata Pujan<br>&amp; Mandap Pujan", "", "Sunday", EN_DATE(27, "December", true), "3:30 PM", "Venue", "Our Residence,<br>Behind Shivaji Mahavidyalaya,<br>Ramanagar, Gadchiroli.", "Snehabhoj: from 6 PM onwards"),
-   ev("evMata", "।।&nbsp;मातापुजन/मंडपपुजन&nbsp;।।", "", "रविवार", "दि. २७/१२/२०२६ ला", "दुपारी ३.३० वाजता गडचिरोली मुक्कामी", "स्थळ :", "आमचे राहते घरी, शिवाजी महाविद्यालयाच्या मागे,<br>रामनगर, गडचिरोली", "स्नेहभोज : सायंकाळी 6 ते आपल्या आगमनापर्यंत")],   // "स्थळ :" and the English-side Snehabhoj line are the agent's wording where the main card has no label; the Snehabhoj Marathi is from the separate Mata Pujan card
-  [ev("evMehndi", "Mehndi", "Tales Of Joy", "Monday", EN_DATE(28, "December", true), "3:30 PM", "Venue", "Gadchiroli", ""),
-   ev("evMehndi", "।।&nbsp;मेहंदी&nbsp;।।", "", "सोमवार", "दि. २८/१२/२०२६ ला", "दुपारी ३.३० वाजता", "स्थळ :", "गडचिरोली मुक्कामी", "")],   // "स्थळ :" [T]
-  [ev("evSangeet", "Sangeet &amp; Sufi night", "A night woven with Raas, Rhythm &amp; Radiance.", "Tuesday", EN_DATE(29, "December", true), "7:00 PM", "Venue", "Chhattarpur Farm, Nagpur", ""),
-   ev("evSangeet", "।।&nbsp;संगित कार्यक्रम&nbsp;।।", "", "मंगळवार", "दि. २९/१२/२०२६ ला", "सायं. ७.०० वाजता.", "स्थळ:", "छत्तरपुर फार्म, नागपूर.", "")],
-  [ev("evCarnival", "Carnival", "Sunshine, laughter, and the glow of love!", "Wednesday", EN_DATE(30, "December", false), "8:00 AM", "Venue", "Chhattarpur Farm, Nagpur", ""),
-   ev("evCarnival", "।।&nbsp;हळदी (Carniwal) कार्यक्रम&nbsp;।।", "", "बुधवार", "दि. ३०/१२/२०२६ ला", "सकाळी ८.०० वाजता.", "स्थळ:", "छत्तरपुर फार्म, नागपूर.", "")],
-  [ev("evWedding", "Wedding", "Tying the knot with love and blessings.", "Wednesday", EN_DATE(30, "December", true), "5:35 PM", "Venue", "Chhattarpur Farm,<br>Nagpur–Bhandara–Jabalpur<br>Outer Ring Road,<br>Nagpur, Maharashtra", "Swaruchi Bhoj: right after the wedding"),
-   ev("evWedding", "।।&nbsp;विवाह मुहूर्त&nbsp;।।", MUHURAT_MR, "बुधवार", "दि. ३०/१२/२०२६ ला", "सायं. ५.३५ वा. (गोरज मुहूर्तावर)", "।।&nbsp;विवाह स्थळ&nbsp;।।", "छत्तरपुर फार्म,<br>नागपूर-भंडारा<br>जबलपुर आउटर रिंग रोड,<br>नागपूर.", BHOJ)],
+  // events lead and the five events
+  ['<h2 class="ev-h2" id="eventsTitle">Wedding Events</h2>', '<h2 class="ev-h2" id="eventsTitle">।।&nbsp;वैवाहिक कार्यक्रम&nbsp;।।</h2>'],
+  ['<a href="#ev-mata"><b>27</b><span>Sunday</span></a>', '<a href="#ev-mata"><b>२७</b><span>रविवार</span></a>'],   // [T] numerals and weekday words from the event pairs
+  ['<a href="#ev-mehndi"><b>28</b><span>Monday</span></a>', '<a href="#ev-mehndi"><b>२८</b><span>सोमवार</span></a>'],
+  ['<a href="#ev-sangeet"><b>29</b><span>Tuesday</span></a>', '<a href="#ev-sangeet"><b>२९</b><span>मंगळवार</span></a>'],
+  ['<a href="#ev-carnival"><b>30</b><span>Wednesday</span></a>', '<a href="#ev-carnival"><b>३०</b><span>बुधवार</span></a>'],
+  ['<div class="c1">Gadchiroli</div>', '<div class="c1">गडचिरोली</div>'],
+  ['<div class="c2">Nagpur</div>', '<div class="c2">नागपूर</div>'],
+  ...["mata", "mehndi", "sangeet", "carnival", "wedding"].map(evPair),
   ['<svg aria-hidden="true"><use href="#i-pin"/></svg>Directions</a>', '<svg aria-hidden="true"><use href="#i-pin"/></svg>मार्ग पहा</a>', 'all'],   // [T]
   ['alt="Illustration of Goddess Durga seated on a tiger"', 'alt="वाघावर विराजमान दुर्गा देवीचे चित्र"'],   // [T]
   ['alt="Illustration of Darshita and Rishabh at the Mehndi"', 'alt="मेहंदी समारंभातील दर्शिता व रिषभ यांचे चित्र"'],   // [T]
@@ -147,25 +205,36 @@ const MR = [
   ['alt="Illustration of Darshita and Rishabh at the Carnival"', 'alt="हळदी कार्यक्रमातील दर्शिता व रिषभ यांचे चित्र"'],   // [T]
   ['alt="Illustration of Darshita and Rishabh at the Wedding"', 'alt="विवाह समारंभातील दर्शिता व रिषभ यांचे चित्र"'],   // [T]
 
-  // families
-  ['<p class="eyebrow">Families</p>', '<p class="eyebrow">कुटुंबीय</p>'],   // [T]
-  ['<h2 class="title" id="famTitle">With Best Wishes and Blessings</h2>', '<h2 class="title" id="famTitle">।।&nbsp;आपले कृपाभिलाषी&nbsp;।।</h2>'],
-  ['<p class="fam-muh">Wedding Muhurat:<br>Margashi&#114;sha Krishna Paksha<br>Saptami, During Godhuli Muhurat</p>', `<p class="fam-muh">।।&nbsp;विवाह मुहूर्त&nbsp;।।<br>${MUHURAT_MR}<br>सायं. ५.३५ वा. (गोरज मुहूर्तावर)</p>`],
-  ['<h3>The Pipare Family</h3><p>Smt. Jijabai Shankarrao Pipare<br>Mrs. Yogita &amp; Mr. Pramodrav Shankarrao Pipare<br>Mrs. Sunanda &amp; Mr. Anilrao Shankarrao Pipare<br>Er. Anurag Pramodrav Pipare (M.Tech.)<br>And The Entire Pipare family.</p>', '<h3>पिपरे परिवार</h3><p>श्रीमती जिजाबाई शंकरराव पिपरे<br>सौ. योगिता व श्री. प्रमोदराव शंकरराव पिपरे<br>सौ. सुनंदा व श्री. अनिलराव शंकरराव पिपरे<br>चि. अनुराग प्रमोदराव पिपरे (M.Tech.)<br>आणि समस्त पिपरे परिवार</p>'],   // heading and the joining "व" are [T]
-  ['<h3>Eagerly Awaiting Your Presence</h3><p>Mrs. Mirabai &amp; Mr. Dnyaneshwarrao Damduji Gavhale<br>Mrs. Shobhatai &amp; Mr. Ashokrao Narayan Khobe<br>Smt. Shailatai Shankarrao Kunghadkar<br>Chi. Rushikesh, Chi. Lokesh, Chi. Ved&#97;nt<br>And the entire family welcomes you.</p>', '<h3>।।&nbsp;स्वागतोत्सुक&nbsp;।।</h3><p>सौ. मिराबाई व श्री. ज्ञानेश्वरराव दमडुजी गव्हाळे<br>सौ. शोभाताई व श्री. अशोकराव नारायण खोबे<br>श्रीमती शैलाताई शंकरराव कुनघाडकर<br>चि. ऋषीकेश, चि. लोकेश, चि. वेदां&#2340;<br>आणि समस्त आप्त परिवार<br>आपले सहर्ष स्वागत करीत आहोत.</p>'],
+  // venue (the heading words change to स्थळ only: approval decision 7)
+  ['<h2 class="folio" id="venueTitle">Venue Details</h2>', '<h2 class="folio" id="venueTitle">स्थळ</h2>'],   // [T] replaces ।।&nbsp;विवाह स्थळ&nbsp;।।
+  ['<h3 class="v-place">Gadchiroli</h3>', '<h3 class="v-place">गडचिरोली</h3>'],
+  ['<h3 class="v-place">Nagpur</h3>', '<h3 class="v-place">नागपूर</h3>'],
+  ['<p class="v-line"><span>Mata Pujan &amp; Mandap Pujan · 27 December</span><span>Our Residence, Behind Shivaji Mahavidyalaya, Ramanagar, Gadchiroli.</span></p>', '<p class="v-line"><span>मातापुजन/मंडपपुजन · दि. २७/१२/२०२६ ला</span><span>आमचे राहते घरी, शिवाजी महाविद्यालयाच्या मागे, रामनगर, गडचिरोली</span></p>'],   // new EN (title · date)
+  ['<p class="v-line"><span>Mehndi · 28 December</span><span>Gadchiroli</span></p>', '<p class="v-line"><span>मेहंदी · दि. २८/१२/२०२६ ला</span><span>गडचिरोली मुक्कामी</span></p>'],   // new EN
+  ['<p class="v-line"><span>Sangeet &amp; Sufi night · 29 December</span></p>', '<p class="v-line"><span>संगित कार्यक्रम · दि. २९/१२/२०२६ ला</span></p>'],   // new EN
+  ['<p class="v-line"><span>Carnival · 30 December</span></p>', '<p class="v-line"><span>हळदी (Carniwal) कार्यक्रम · दि. ३०/१२/२०२६ ला</span></p>'],   // new EN
+  ['<p class="v-line"><span>Wedding · 30 December</span></p>', '<p class="v-line"><span>विवाह मुहूर्त · दि. ३०/१२/२०२६ ला</span></p>'],   // new EN
+  ['<p class="v-addr">Chhattarpur Farm, Nagpur–Bhandara–Jabalpur Outer Ring Road, Nagpur, Maharashtra</p>', '<p class="v-addr">छत्तरपुर फार्म, नागपूर-भंडारा जबलपुर आउटर रिंग रोड, नागपूर.</p>'],   // new EN (the card's venue lines on one line)
+  ['&amp;hl=en&amp;output=embed" title="Google Maps: Chhattarpur Farm, Nagpur"', '&amp;hl=mr&amp;output=embed" title="Google नकाशा: छत्तरपुर फार्म, नागपूर"'],   // [T]
+  ['<span class="map-label">Chhattarpur Farm</span><span class="map-addr">Nagpur–Bhandara–Jabalpur Outer Ring Road, Nagpur</span>', '<span class="map-label">छत्तरपुर फार्म,</span><span class="map-addr">नागपूर-भंडारा जबलपुर आउटर रिंग रोड, नागपूर.</span>'],
+  ['<svg aria-hidden="true"><use href="#i-pin"/></svg>Open in Google Maps</a>', '<svg aria-hidden="true"><use href="#i-pin"/></svg>Google Maps मध्ये उघडा</a>'],   // [T]
 
-  // footer
-  ['alt="Illustration of Darshita and Rishabh standing together"', 'alt="दर्शिता व रिषभ यांचे चित्र"'],   // [T]
-  ['<p class="f-bo" data-reveal="fade">With Best Wishes and Blessings</p>', '<p class="f-bo" data-reveal="fade">पिपरे परिवारातर्फे सस्नेह निमंत्रण</p>'],
+  // families
+  ['<h2 class="folio" id="famTitle">With Best Wishes and Blessings</h2>', '<h2 class="folio" id="famTitle">।।&nbsp;आपले कृपाभिलाषी&nbsp;।।</h2>'],
+  [`<h3>The Pipare Family</h3><p>${fam(FAM1.en)}</p>`, `<h3>पिपरे परिवार</h3><p>${fam(FAM1.mr)}</p>`],   // heading and the joining "व" are [T]
+  [`<h3>Eagerly Awaiting Your Presence</h3><p>${fam(FAM2.en)}</p>`, `<h3>।।&nbsp;स्वागतोत्सुक&nbsp;।।</h3><p>${fam(FAM2.mr)}</p>`],
+
+  // closing
+  ['<p class="f-bo">With Best Wishes and Blessings</p>', '<p class="f-bo">पिपरे परिवारातर्फे सस्नेह निमंत्रण</p>'],
   ['<span>Darshita <span class="amp">&amp;</span> Rishabh</span>', `<span>दर्शिता <span class="amp">${S}</span> रिषभ</span>`],
-  ['<p class="f-date" data-reveal="up">Wednesday · 30 December 2026 · 5:35 PM</p>', '<p class="f-date" data-reveal="up">बुधवार दि. ३०/१२/२०२६ ला · सायं. ५.३५ वा. (गोरज मुहूर्तावर)</p>'],
-  ['<p class="f-venue" data-reveal="up" style="--d:.1s">Chhattarpur Farm<br>Nagpur–Bhandara–Jabalpur Outer Ring Road, Nagpur</p>', '<p class="f-venue" data-reveal="up" style="--d:.1s">छत्तरपुर फार्म,<br>नागपूर-भंडारा जबलपुर आउटर रिंग रोड, नागपूर.</p>'],
-  ['<p class="f-reg" data-reveal="up" style="--d:.2s">With Regards: The Pipare Family</p>', '<p class="f-reg" data-reveal="up" style="--d:.2s">ही विनंती ‘पिपरे’ परिवाराची....!</p>'],
+  ['<p class="f-date">Wednesday · 30 December 2026 · 5:35 PM</p>', '<p class="f-date">बुधवार दि. ३०/१२/२०२६ ला · सायं. ५.३५ वा. (गोरज मुहूर्तावर)</p>'],
+  ['<p class="f-venue">Chhattarpur Farm<br>Nagpur–Bhandara–Jabalpur Outer Ring Road, Nagpur</p>', '<p class="f-venue">छत्तरपुर फार्म,<br>नागपूर-भंडारा जबलपुर आउटर रिंग रोड, नागपूर.</p>'],
   ['https://wa.me/919422153833?text=Hi%2C%20I%20will%20attend%20the%20wedding%20of%20Darshita%20and%20Rishabh.', 'https://wa.me/919422153833?text=' + encodeURIComponent('नमस्कार, मी दर्शिता व रिषभ यांच्या शुभविवाहाला उपस्थित राहीन.')],   // [T]
   ['<svg aria-hidden="true"><use href="#i-chat"/></svg>RSVP on WhatsApp</a>', '<svg aria-hidden="true"><use href="#i-chat"/></svg>व्हॉट्सॲपवर कळवा</a>'],   // [T]
-  ['<svg aria-hidden="true"><use href="#i-lantern"/></svg>Release a Wish Lantern</button>', '<svg aria-hidden="true"><use href="#i-lantern"/></svg>शुभेच्छा आकाशकंदील सोडा</button>'],   // [T]
-  ['<p class="f-rsvp" data-reveal="fade">RSVP: 9422153833 (Shri Pramod Shankarrao Pipare)</p>', '<p class="f-rsvp" data-reveal="fade">संपर्क: ९४२२१५३८३३ (श्री. प्रमोद शंकरराव पिपरे)</p>'],   // "संपर्क:" [T]
-  ['<p class="f-close" data-reveal="scale">Darshita &amp; Rishabh</p>', `<p class="f-close" data-reveal="scale">दर्शिता${S}रिषभ</p>`],
+  ['<p class="f-rsvp">RSVP: 9422153833 (Shri Pramod Shankarrao Pipare)</p>', '<p class="f-rsvp">संपर्क: ९४२२१५३८३३ (श्री. प्रमोद शंकरराव पिपरे)</p>'],   // "संपर्क:" [T]
+  ['data-status="A diya is floating on the pool"', 'data-status="तलावावर दिवा तरंगत आहे"'],   // new EN, [T]
+  ['>Float a diya</button>', '>शुभेच्छा दिवा सोडा</button>'],   // new EN, [T]
+  ['<p class="f-reg">With Regards: The Pipare Family</p>', '<p class="f-reg">ही विनंती ‘पिपरे’ परिवाराची....!</p>'],
 
   // designer's credit and music button (agent-written Marathi, same as the first site)
   ['aria-label="Website credit"', 'aria-label="वेबसाइट निर्मिती"'],
@@ -222,9 +291,9 @@ ${ALT}
 <meta property="og:locale" content="${locale}">
 ${OG_IMG(img)}
 `;
-// Inline favicon (burgundy disc, gold D&R) so browsers don't request a missing /favicon.ico.
-const ICON = '<link rel="icon" href="data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#5A1F2B" stroke="#C8A97A" stroke-width="2"/><text x="32" y="42" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="26" fill="#EADBB8">D&amp;R</text></svg>') + '">';
-const THEME_TAG = '<meta name="theme-color" content="#5A1F2B">';
+// Inline favicon (paper disc, foil ring, ink D·R) so browsers don't request a missing /favicon.ico.
+const ICON = '<link rel="icon" href="data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#FBF7EF" stroke="#B8893B" stroke-width="3"/><text x="32" y="42" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="26" fill="#22302A">D·R</text></svg>') + '">';
+const THEME_TAG = '<meta name="theme-color" content="#FBF7EF">';
 const THEME = ICON + "\n" + THEME_TAG;
 const addMeta = (h, m) => {
   if (h.split(THEME_TAG).length !== 2) { console.error("theme-color meta must appear exactly once"); process.exit(1); }
@@ -242,7 +311,7 @@ writeFileSync(new URL("./ma/index.html", OUT), addMeta(mr, meta("/ma/", "mr_IN",
 mkdirSync(new URL("./assets/flow/", OUT), { recursive: true });
 const FLOW = new URL("./assets/flow/", import.meta.url);
 for (const f of existsSync(FLOW) ? readdirSync(FLOW) : []) {
-  if (f.endsWith(".webp")) cpSync(new URL(f, FLOW), new URL("./assets/flow/" + f, OUT));
+  if (f.endsWith(".webp") || f.endsWith(".avif")) cpSync(new URL(f, FLOW), new URL("./assets/flow/" + f, OUT));
 }
 mkdirSync(new URL("./assets/audio/", OUT), { recursive: true });
 // the file named in both <audio> tags of the template (the video's own track)
