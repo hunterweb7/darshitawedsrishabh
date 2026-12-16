@@ -207,6 +207,8 @@ const MR = [
 
   // venue (the heading words change to स्थळ only: approval decision 7)
   ['<h2 class="folio" id="venueTitle">Venue Details</h2>', '<h2 class="folio" id="venueTitle">स्थळ</h2>'],   // [T] replaces ।।&nbsp;विवाह स्थळ&nbsp;।।
+  ['<figcaption>27 · 28</figcaption>', '<figcaption>२७ · २८</figcaption>'],   // [T] the day numerals in Devanagari digits
+  ['<figcaption>29 · 30</figcaption>', '<figcaption>२९ · ३०</figcaption>'],   // [T]
   ['<h3 class="v-place">Gadchiroli</h3>', '<h3 class="v-place">गडचिरोली</h3>'],
   ['<h3 class="v-place">Nagpur</h3>', '<h3 class="v-place">नागपूर</h3>'],
   ['<p class="v-line"><span>Mata Pujan &amp; Mandap Pujan · 27 December</span><span>Our Residence, Behind Shivaji Mahavidyalaya, Ramanagar, Gadchiroli.</span></p>', '<p class="v-line"><span>मातापुजन/मंडपपुजन · दि. २७/१२/२०२६ ला</span><span>आमचे राहते घरी, शिवाजी महाविद्यालयाच्या मागे, रामनगर, गडचिरोली</span></p>'],   // new EN (title · date)
