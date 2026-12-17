@@ -196,3 +196,197 @@ html.lowfx .cx-rays,html.lowfx .cx-cloud:nth-child(n+3){display:none}
 #venue,#families{position:relative}
 #venue>*:not(.cx-fx):not(.cx-amb),#families>*:not(.cx-fx){position:relative;z-index:1}
 .cx-box{min-width:0}
+
+/* ===================================================================================
+   SCENES: each event is a layered painted place, like the video: hanging decor along the top,
+   the invitation text in the open sky, and the setting standing below it (far to near).
+   =================================================================================== */
+.sc{position:relative;overflow:clip;isolation:isolate;display:flex;flex-direction:column;padding-top:var(--tp,132px);--ink2:#2F4A2F;--hd:#8E3B63;--ac:#B0306A}
+.sc .sky{position:absolute;inset:0;z-index:-2;background:var(--skyg)}
+.sc .top{position:absolute;left:0;right:0;top:0;z-index:5;pointer-events:none;height:0}
+.sc .card{position:relative;z-index:6;width:min(100% - 2 * var(--g),600px);margin:0 auto;text-align:center;color:var(--ink2);padding:6px 0 0}
+.sc .glow{position:absolute;left:-12%;right:-12%;top:-30px;bottom:-40px;z-index:-1;background:radial-gradient(closest-side,var(--glowc,rgba(255,250,240,.8)),rgba(255,250,240,0));pointer-events:none}
+.sc .stage{position:relative;z-index:3;height:var(--sth,min(150vw,720px));margin-top:var(--stm,-30px);pointer-events:none}
+.sc .stage .fig,.sc .stage .ly{position:absolute;max-width:none;height:auto}
+.sc .stage .fig img{display:block;width:100%;height:auto;position:static;max-width:none}
+.sc .floor{position:absolute;left:-20%;right:-20%;bottom:0;height:var(--fh,34%)}
+/* the text block, set like the card in the video */
+.sc .stamp{display:flex;flex-direction:column;align-items:center;gap:0;order:2}
+.sc .card{display:flex;flex-direction:column;align-items:center}
+.sc .card>*{max-width:100%}
+.sc .ev-t{order:0;margin:0;font-size:clamp(38px,11vw,62px);line-height:1.08;color:var(--hd);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+html[lang=mr] .sc .ev-t{font-size:clamp(28px,8vw,44px);line-height:1.35}
+.sc .ev-sub{order:1;margin-top:6px;font-size:17px;max-width:24em}
+.sc .stamp::before,.sc .stamp::after{content:"";display:block;width:min(56vw,240px);height:1.5px;margin:14px auto;background:linear-gradient(90deg,rgba(184,137,59,0),#C9A050 30%,#F3DFA2 50%,#C9A050 70%,rgba(184,137,59,0))}
+.sc .stamp .dm{order:-1;display:flex;flex-direction:column;align-items:center;font-size:18px}
+.sc .stamp .dm i{font-family:var(--f-disp);font-size:28px;color:var(--hd);line-height:1.1}
+html[lang=mr] .sc .stamp .dm i{font-family:var(--f-body);font-size:24px}
+.sc .stamp .num{font-size:clamp(64px,17vw,96px);line-height:1;color:var(--ink2)}
+.sc .ev-time{order:3;justify-content:center;margin-top:2px;font-size:22px}
+.sc .ev-time .tv{flex:0 1 auto}
+.sc .ev-vl{order:4;margin-top:10px;font-size:18px;font-style:normal;color:var(--ac)}
+.sc .ev-venue{order:5;font-size:18px;line-height:1.4}
+.sc .ev-extra{order:6;font-size:16px;font-style:italic}
+.sc .ev-acts{order:7;margin-top:6px}
+.sc .card>.btn{order:8;margin-top:8px}
+.sc .ta{color:var(--hd)}
+@media (min-width:1024px){
+  .sc{--tp:150px}
+  .sc .stage{--sth:min(78vh,760px)}
+  .sc .ev-t{font-size:clamp(56px,4.6vw,78px)}
+  html[lang=mr] .sc .ev-t{font-size:48px}
+}
+/* --- Mata Pujan: a dusk-pink terrace with Durga, garlands and wisteria --- */
+.sc-mata{--skyg:linear-gradient(#ECE9E4 0,#F1E2DA 30%,#F4CFC6 62%,#F2BDB5 100%);--hd:#8E3B63;--ac:#9C2F5E}
+.sc-mata .wis{top:0;width:min(34vw,320px)}
+.sc-mata .wis.l{left:-2%}.sc-mata .wis.r{right:-2%;scale:-1 1}
+.sc-mata .f-pink{--fh:26%;background:repeating-linear-gradient(45deg,rgba(255,255,255,.12) 0 2px,transparent 2px 14px),repeating-linear-gradient(-45deg,rgba(255,255,255,.12) 0 2px,transparent 2px 14px),linear-gradient(#E9B9B6,#DDA2A2)}
+.sc-mata .hedge{left:-6%;width:112%;bottom:30%}
+.sc-mata .bal{left:-2%;width:104%;bottom:21%}
+.sc-mata .topi{bottom:16%;width:min(12vw,96px)}
+.sc-mata .topi.l{left:3%}.sc-mata .topi.r{right:3%}
+.sc-mata .f-durga{left:50%;bottom:4%;width:min(82vw,560px);translate:-50% 0}
+.sc-mata .shrub{bottom:-4%;width:min(40vw,360px)}
+.sc-mata .shrub.l{left:-8%}.sc-mata .shrub.r{right:-8%;scale:-1 1}
+/* --- Mehndi: lavender jaali walls, a tiled terrace, hanging baskets, flower beds --- */
+.sc-mehndi{--skyg:linear-gradient(#C9DCE8 0,#E8E4E0 32%,#F7E6CF 62%,#F6DAB8 100%);--hd:#7B1FA2;--ac:#7B1FA2}
+.sc-mehndi .drape{top:0;left:-2%;width:104%}
+.sc-mehndi .bk{top:calc(var(--by,10) * 1px);width:min(15vw,120px);transform-origin:50% 0}
+.sc-mehndi .b1{left:4%;--by:38}.sc-mehndi .b2{left:24%;--by:64}.sc-mehndi .b3{right:24%;--by:58}.sc-mehndi .b4{right:4%;--by:40}
+.sc-mehndi .f-terrace{--fh:30%;background:repeating-linear-gradient(90deg,rgba(232,196,90,.9) 0 2px,transparent 2px 70px),repeating-linear-gradient(0deg,rgba(232,196,90,.7) 0 2px,transparent 2px 46px),linear-gradient(#8E3B2B,#6E2A1E);transform-origin:50% 100%;transform:perspective(300px) rotateX(38deg)}
+.sc-mehndi .wall{bottom:28%;width:min(34vw,300px)}
+.sc-mehndi .wall.l{left:2%}.sc-mehndi .wall.r{right:2%}
+.sc-mehndi .tt{bottom:52%;width:min(40vw,380px)}
+.sc-mehndi .tt.l{left:-14%}.sc-mehndi .tt.r{right:-14%;scale:-1 1}
+.sc-mehndi .beds{left:-4%;width:108%;bottom:20%}
+.sc-mehndi .f-cm{left:50%;bottom:8%;width:min(90vw,620px);translate:-50% 0}
+.sc-mehndi .beds-f{bottom:-6%;width:min(58vw,560px)}
+.sc-mehndi .beds-f.l{left:-16%}.sc-mehndi .beds-f.r{right:-16%;scale:-1 1}
+/* --- Sangeet & Sufi night: canopy and chandeliers, glowing arches, piano, fairy-light hedge --- */
+.sc-sangeet{--skyg:radial-gradient(70% 40% at 50% 62%,rgba(255,214,140,.18),rgba(255,214,140,0) 70%),linear-gradient(#070B22 0,#0E1333 45%,#171836 75%,#211C36 100%);--hd:#F0CD6F;--ink2:#FBF4E4;--ac:#F0CD6F;--glowc:rgba(10,14,40,.75)}
+.sc-sangeet .card{color:#FBF4E4}
+.sc-sangeet .ev-t{text-shadow:0 0 18px rgba(240,205,111,.45)}
+.sc-sangeet .ta{color:#F0CD6F}
+.sc-sangeet .canopy{top:-2%;left:-4%;width:108%}
+.sc-sangeet .ch{top:calc(var(--cy,40) * 1px);transform-origin:50% 0}
+.sc-sangeet .c1{left:3%;width:min(26vw,220px);--cy:70}.sc-sangeet .c2{left:28%;width:min(18vw,150px);--cy:34}.sc-sangeet .c3{right:28%;width:min(18vw,150px);--cy:44}.sc-sangeet .c4{right:3%;width:min(26vw,220px);--cy:80}
+.sc-sangeet .f-night{--fh:26%;background:linear-gradient(rgba(60,46,70,0),#2C2436 30%,#231D2E)}
+.sc-sangeet .arches{left:50%;bottom:20%;width:min(132vw,1320px);translate:-50% 0}
+.sc-sangeet .lan{bottom:10%;width:min(5vw,46px)}
+.sc-sangeet .l1{left:6%}.sc-sangeet .l2{left:17%;bottom:14%;width:min(4vw,36px)}.sc-sangeet .r1{right:6%}.sc-sangeet .r2{right:17%;bottom:14%;width:min(4vw,36px)}
+.sc-sangeet .piano{right:2%;bottom:13%;width:min(36vw,340px)}
+.sc-sangeet .f-cs{left:50%;bottom:4%;width:min(54vw,360px);translate:-56% 0}
+.sc-sangeet .hedge-f{left:-6%;width:112%;bottom:-5%}
+/* --- Carnival: twisted drapes, lantern trees, a pink lounge by a lotus pond --- */
+.sc-carnival{--skyg:linear-gradient(#F7D3E4 0,#FBE3EC 40%,#FDEFE9 100%);--hd:#C2185B;--ac:#C2185B}
+.sc-carnival .sw{left:-2%;width:104%;top:0}
+.sc-carnival .s2{top:14px}.sc-carnival .s3{top:22px}
+.sc-carnival .tt{bottom:42%;width:min(38vw,360px)}
+.sc-carnival .tt.l{left:-12%}.sc-carnival .tt.r{right:-12%;scale:-1 1}
+.sc-carnival .lounge{left:50%;bottom:16%;width:min(118vw,1040px);translate:-50% 0}
+.sc-carnival .umb{right:4%;bottom:30%;width:min(20vw,170px)}
+.sc-carnival .f-cc{left:50%;bottom:9%;width:min(48vw,330px);translate:-30% 0}
+.sc-carnival .pond{position:absolute;left:0;right:0;bottom:0;height:16%;overflow:hidden;background:linear-gradient(#5FD3C9,#2FB5B0)}
+.sc-carnival .pool{left:-10%;width:120%;bottom:-20%}
+/* --- Wedding: the palace of the video beyond a lotus courtyard at the Godhuli hour --- */
+.sc-wedding{--skyg:linear-gradient(#B9D3EA 0,#D9D2E6 30%,#EFCFE0 55%,#F6C6D1 100%);--hd:#8E24AA;--ac:#AD1A6E}
+.sc-wedding .hills{left:-4%;width:108%;bottom:50%}
+.sc-wedding .palace{left:50%;bottom:30%;width:min(140vw,1500px);translate:-50% 0}
+.sc-wedding .bg{bottom:22%;width:min(36vw,380px)}
+.sc-wedding .bg.l{left:-12%}.sc-wedding .bg.r{right:-12%;scale:-1 1}
+.sc-wedding .court{left:50%;bottom:-2%;width:max(118%,640px);translate:-50% 0}
+.sc-wedding .f-cw{left:50%;bottom:6%;width:min(50vw,340px);translate:-50% 0}
+.sc-wedding .bf{width:30px}.sc-wedding .b1{left:12%;bottom:24%}.sc-wedding .b2{right:14%;bottom:34%}
+@media (min-width:1024px){
+  .sc-mata .f-durga{width:min(40vw,560px)}
+  .sc-mehndi .f-cm{width:min(48vw,640px)}
+  .sc-sangeet .f-cs{width:min(26vw,360px)}
+  .sc-carnival .f-cc{width:min(22vw,330px)}
+  .sc-wedding .f-cw{width:min(22vw,330px)}
+  .sc-mehndi .wall{width:min(18vw,300px)}.sc-mehndi .wall.l{left:10%}.sc-mehndi .wall.r{right:10%}
+  .sc-mehndi .tt{bottom:46%}.sc-mehndi .tt.l{left:-2%}.sc-mehndi .tt.r{right:-2%}
+  .sc-carnival .tt.l{left:0}.sc-carnival .tt.r{right:0}
+  .sc-wedding .bg.l{left:-2%}.sc-wedding .bg.r{right:-2%}
+  .sc-mata .topi.l{left:12%}.sc-mata .topi.r{right:12%}
+  .sc-mehndi .b1{left:10%}.sc-mehndi .b4{right:10%}
+}
+/* living decor */
+html.mo .sc.cx-on .wis{transform-origin:0 0;animation:cx-leaf 6s ease-in-out infinite alternate}
+html.mo .sc.cx-on .bk{animation:cx-sway 4.4s ease-in-out infinite alternate}
+html.mo .sc.cx-on .bk.b2,html.mo .sc.cx-on .bk.b4{animation-duration:5.2s;animation-delay:-1.8s}
+html.mo .sc.cx-on .drape,html.mo .sc.cx-on .sw{animation:cx-swag 6.4s ease-in-out infinite alternate;transform-origin:50% 0}
+html.mo .sc.cx-on .sw.s2{animation-duration:7.2s;animation-delay:-2s}html.mo .sc.cx-on .sw.s3{animation-duration:5.6s;animation-delay:-3s}
+html.mo .sc.cx-on .canopy{transform-origin:50% 0;animation:cx-leaf 7s ease-in-out infinite alternate}
+html.mo .sc.cx-on .ch{animation:cx-sway 5.4s ease-in-out infinite alternate}
+html.mo .sc.cx-on .ch.c2,html.mo .sc.cx-on .ch.c4{animation-duration:4.6s;animation-delay:-1.5s}
+html.mo .sc.cx-on .tt,html.mo .sc.cx-on .bg,html.mo .sc.cx-on .topi{transform-origin:50% 100%;animation:cx-leaf 6.4s ease-in-out infinite alternate}
+html.mo .sc.cx-on .umb{transform-origin:50% 100%;animation:cx-umb 5s ease-in-out infinite alternate}
+html.mo .sc.cx-on .shrub,html.mo .sc.cx-on .beds-f,html.mo .sc.cx-on .hedge-f{transform-origin:50% 100%;animation:cx-leaf 5.4s ease-in-out infinite alternate}
+html.mo .sc.cx-on .bf{animation:cx-wing 260ms ease-in-out infinite alternate}
+html.mo .sc.cx-on .lan{animation:cx-lamp 2.4s ease-in-out infinite alternate}
+html.mo .sc.cx-on .arches{animation:cx-lamp 4.2s ease-in-out infinite alternate}
+@keyframes cx-lamp{from{opacity:.86}to{opacity:1}}
+.sc .cx-gar{z-index:5}
+
+/* ---------- no more line-drawn buildings: the painted palace stands in the hero, the letter has no line arches ---------- */
+#hero .skyline,#hero .floorline,#hero .arc,#hero .parch{display:none!important}
+#hero .cx-palace{opacity:.95;-webkit-mask-image:none;mask-image:none;bottom:19.8%}
+#invite .arch-top,#invite .arcade-hairline{display:none}
+#venue .emb svg{display:none}
+#venue .emb{position:relative}
+#venue .emb::before{content:"";display:block;width:100%;aspect-ratio:var(--ea);background:var(--ei) center bottom/contain no-repeat}
+#venue .e1{--ea:600/600;--ei:url(assets/flow/chhatri-300.webp)}
+#venue .e2{--ea:900/420;--ei:url(assets/flow/palace-w-900.webp)}
+
+/* ---------- THE COUNTDOWN: a turning gold medallion and three rings ---------- */
+#countdown.cx-grand{background:radial-gradient(70% 60% at 50% 40%,#1C5A57 0,#0F3B3A 55%,#0A2A29 100%);color:#FBF4E4;display:block;padding:72px var(--g) 64px;text-align:center}
+#countdown.cx-grand .cd-row,#countdown.cx-grand .cd-hms{display:none!important}
+#countdown.cx-grand .cd-txt{position:relative;z-index:4;margin-top:18px}
+#countdown.cx-grand .cd-u{font-family:var(--f-disp);font-style:italic;font-size:22px;color:#F0CD6F}
+#countdown.cx-grand .cd-sub,#countdown.cx-grand .cd-muh{color:#E9E1CF}
+.cx-cd{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;gap:26px}
+.cx-med{position:relative;width:min(78vw,400px);aspect-ratio:1}
+.cx-med img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 30px rgba(0,0,0,.4))}
+.cx-med .halo2{position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,140,.38),rgba(255,214,140,0));}
+.cx-med .core{position:absolute;inset:27%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF7E2,#F6E4BE 55%,#E9CC8C);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px rgba(184,137,59,.7),inset 0 0 22px rgba(160,110,30,.35)}
+.cx-med .d{font-family:var(--f-disp);font-size:clamp(58px,18vw,96px);line-height:1;color:#5A3A0E;font-variant-numeric:lining-nums tabular-nums}
+.cx-med .dl{font-family:var(--f-disp);font-style:italic;font-size:15px;color:#7A5418;margin-top:2px}
+html[lang=mr] .cx-med .dl{font-family:var(--f-body);font-style:normal}
+.cx-med svg.prog{position:absolute;inset:3%;width:94%;height:94%;rotate:-90deg}
+.cx-rings{display:flex;gap:clamp(14px,5vw,40px);justify-content:center}
+.cx-ring{position:relative;width:clamp(86px,25vw,132px);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cx-ring svg{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg;overflow:visible}
+.cx-ring .tr{fill:rgba(255,255,255,.04);stroke:rgba(240,205,111,.22);stroke-width:2}
+.cx-ring .pr,.cx-med .pr{fill:none;stroke:url(#cxGold);stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset 600ms cubic-bezier(.4,0,.2,1)}
+.cx-ring .dots{fill:none;stroke:rgba(240,205,111,.55);stroke-width:1;stroke-dasharray:1 6}
+.cx-ring b{font-family:var(--f-disp);font-weight:400;font-size:clamp(30px,9vw,46px);line-height:1;color:#FBF4E4;font-variant-numeric:lining-nums tabular-nums}
+.cx-ring span{font-size:14px;font-style:italic;color:#F0CD6F;margin-top:4px}
+#countdown.cx-grand .btn{background:#F0CD6F;color:#2A1C05}
+html.mo .cx-on .cx-med img{animation:cx-spin 140s linear infinite}
+html.mo .cx-on .cx-med .halo2{animation:cx-breathe 4s ease-in-out infinite alternate}
+html.mo .cx-on .cx-ring .dots{transform-origin:50% 50%;animation:cx-spin 40s linear infinite}
+html.mo .cx-on .cx-ring:nth-child(2) .dots{animation-duration:30s;animation-direction:reverse}
+.sc .cx-fx{z-index:7}
+.sc .cx-fx.back{z-index:-1}
+.sc .cx-amb{z-index:-1}
+#countdown.cx-grand .cx-fx{z-index:3}
+html.mo .cx-ring b.cx-tick{animation:cx-tick 600ms ease-out}
+
+.sc .top .ly{position:absolute;height:auto;max-width:none}
+.sc-mata{--tp:250px}.sc-mata .cx-gar{padding:0 26%}.sc-mata .cx-gar img{width:15px}.sc-mata .cx-gar img:nth-child(odd){width:12px}
+.sc-mata .wis{width:min(42vw,380px)}
+.sc-mehndi{--tp:190px}.sc-sangeet{--tp:170px}.sc-carnival{--tp:150px}
+.sc-wedding .f-cw{width:min(44vw,300px)}
+@media (min-width:1024px){.sc-mata .cx-gar{padding:0 30%}.sc-mata .cx-gar img{width:20px}.sc-mata{--tp:300px}}
+
+.sc-mehndi{--tp:280px}
+.sc-sangeet,.sc-carnival{--stm:-130px}
+.sc-wedding{--stm:-90px}
+@media (max-width:699px){.sc-sangeet .c2,.sc-sangeet .c3{display:none}}
+
+@media (max-width:699px){.sc-sangeet{--tp:250px}.sc-sangeet .c1,.sc-sangeet .c4{width:21vw;--cy:46}}
+
+@media (min-width:1024px){.sc,.sc-sangeet,.sc-carnival,.sc-wedding{--stm:10px}.sc-wedding .stage,.sc-sangeet .stage{--sth:min(84vh,820px)}}
+#countdown.cx-grand .cd-txt{display:flex;flex-direction:column;align-items:center;max-width:640px;margin-left:auto;margin-right:auto}
+#countdown.cx-grand .cd-txt>*{grid-column:auto;text-align:center}
+

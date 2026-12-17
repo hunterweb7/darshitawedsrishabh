@@ -220,7 +220,7 @@
   // CARNIVAL: morning light, floating coloured lights, birds
   scene($('#ev-carnival'), { fx: ['orbs', 'confetti'], amb(a, s) { sun(a, '12%', '16%'); clouds(a, 3, [8, 30]); every(s, () => flock(a, { y: [.1, .35], bw: [14, 22], max: 6, dur: [14, 20], o: .55, c: '#3B3340' }), 4, 10); } });
   // WEDDING: the Godhuli hour: rose petals, low warm sun, homing birds, garlands
-  const wed = $('#ev-wedding'); if (wed) garlands(wed, innerWidth < 700 ? 6 : 11, innerWidth < 700 ? '20px' : '28px');
+  const wed = $('#ev-wedding');
   scene(wed, { fx: ['rose', 'motes'], amb(a, s) { sun(a, '78%', '30%'); clouds(a, 2, [8, 22], true); every(s, () => flock(a, { y: [.05, .25], bw: [12, 20], max: 7, dur: [16, 24], o: .6, c: '#3A2A2A' }), 3, 9); every(s, () => butterfly(a, pick(['butterfly-a', 'butterfly-b']), [.05, .95, .45, .9]), 3, 9); } });
   scene($('#venue'), { fx: ['dust'], amb(a, s) { clouds(a, 2, [2, 12]); every(s, () => flock(a, { y: [.02, .14], bw: [10, 16], max: 5, dur: [16, 24], o: .4, c: '#4A3A30' }), 6, 14); } });
   scene($('#families'), { fx: ['gold'] });
@@ -233,17 +233,26 @@
     ['#hero .cx-palace', -.14], ['#hero .skyline', -.1], ['#hero .branch', .16], ['#hero .urn', .05], ['#hero .cx-amb', -.22],
     ['#invite .gan', -.05],
     ['.cx-vista .hills', -.26], ['.cx-vista .pal', -.14], ['.cx-vista .chh', -.1], ['.cx-vista .pk', .05], ['.cx-vista .cl.a', .2], ['.cx-vista .cl.b', .15], ['.cx-vista .cx-amb', -.3],
-    ['#ev-mata .a-toran', .05], ['#ev-mata .cx-gar', .09], ['#ev-mata .cx-amb', -.22],
-    ['#ev-mehndi .a-wall', -.05], ['#ev-mehndi .a-drape', .07], ['#ev-mehndi .a-basket', .12],
-    ['#ev-sangeet .stars', -.22], ['#ev-sangeet .a-canopy', .07], ['#ev-sangeet .cx-fx.back', -.18], ['#ev-sangeet .cx-amb', -.25],
-    ['#ev-carnival .a-swag.sm', .04], ['#ev-carnival .a-swag.st', .07], ['#ev-carnival .a-swag.sg', .1], ['#ev-carnival .cx-amb', -.22],
-    ['#ev-wedding .a-bloom', .1], ['#ev-wedding .a-bfly', .16], ['#ev-wedding .cx-gar', .07], ['#ev-wedding .cx-amb', -.2],
     ['#footer .spray', .1], ['#venue .cx-amb', -.25], ['#venue .emb', -.06]
   ];
   const plx = [];
-  DEPTH.forEach(([sel, d]) => $$(sel).forEach((el) => { const host = el.closest('#hero, .cx-vista, section, article, footer, #invite') || el.parentElement; plx.push({ el, d, host, x: 0, y: 0 }); }));
+  // every scene layer carries its own depth (data-d) next to the list above
+  $$('.sc [data-d]').forEach((el) => plx.push({ el, d: parseFloat(el.dataset.d), host: el.closest('article'), x: 0, y: 0 }));
+  $$('.sc .cx-amb').forEach((el) => plx.push({ el, d: -.24, host: el.closest('article'), x: 0, y: 0 }));
+  DEPTH.forEach(([sel, d]) => $$(sel).forEach((el) => { const host = el.closest('#hero, .cx-vista, article, section, footer, #invite') || el.parentElement; plx.push({ el, d, host, x: 0, y: 0 }); }));
   let mx = 0, my = 0, tmx = 0, tmy = 0;
   if (FINE) addEventListener('pointermove', (e) => { tmx = e.clientX / innerWidth * 2 - 1; tmy = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  // phones: tilting the phone moves the layers (iOS asks permission inside the Tap to Open tap)
+  let GYRO = false, b0 = null;
+  const onTilt = (e) => { if (e.gamma == null) return; if (b0 == null) b0 = e.beta; GYRO = true; tmx = Math.max(-1, Math.min(1, e.gamma / 22)); tmy = Math.max(-1, Math.min(1, (e.beta - b0) / 22)); kick(); };
+  if (!FINE && 'DeviceOrientationEvent' in window) {
+    const listen = () => addEventListener('deviceorientation', onTilt, { passive: true });
+    if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+      const ask = () => { DeviceOrientationEvent.requestPermission().then((s) => { if (s === 'granted') listen(); }).catch(() => {}); removeEventListener('click', ask, true); };
+      addEventListener('click', ask, true);
+    } else listen();
+    setInterval(() => { b0 = null; }, 20000);   // re-centre slowly so holding the phone differently does not leave the scene off-centre
+  }
 
   /* =================== VISIBILITY + THE LOOP =================== */
   const io = new IntersectionObserver((es) => es.forEach((en) => { const s = en.target.__cx; if (!s) return; s.on = en.isIntersecting; en.target.classList.toggle('cx-on', s.on); (s.cfg.cls || []).forEach(() => {}); if (s.on) { s.timers.forEach((t) => { if (!t.next) t.next = performance.now() + rnd(t.a * 300, t.a * 1000); }); kick(); } }), { rootMargin: '10% 0px' });
@@ -271,8 +280,8 @@
       const s = p.host && (p.host.__cx || (p.host.closest('#hero') && hero.__cx)); if (s && !s.on) continue;
       let r = rects.get(p.host); if (!r) { r = p.host.getBoundingClientRect(); rects.set(p.host, r); }
       const isHero = p.host === hero, off = isHero ? Math.max(-vh, Math.min(0, r.top)) : Math.max(-vh, Math.min(vh, r.top + r.height / 2 - vh / 2));
-      const y = off * p.d + (FINE ? -my * p.d * 60 : 0), x = FINE ? -mx * p.d * 90 : 0;
-      if (Math.abs(y - p.y) > .2 || Math.abs(x - p.x) > .2) { p.y = y; p.x = x; p.el.style.translate = x.toFixed(1) + 'px ' + y.toFixed(1) + 'px'; }
+      const live = FINE || GYRO, y = off * p.d + (live ? -my * p.d * 60 : 0), x = live ? -mx * p.d * 110 : 0;
+      if (Math.abs(y - p.y) > .2 || Math.abs(x - p.x) > .2) { p.y = y; p.x = x; if (p.bx == null) { const t = (getComputedStyle(p.el).translate || 'none').split(' '); p.bx = t[0] === 'none' ? '0px' : t[0]; p.by = t[1] || '0px'; } p.el.style.translate = 'calc(' + p.bx + ' + ' + x.toFixed(1) + 'px) calc(' + p.by + ' + ' + y.toFixed(1) + 'px)'; }
     }
     if (any) raf = requestAnimationFrame(loop);
   }
@@ -352,6 +361,29 @@
   setInterval(() => loving.forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) glint(el); }), 8000);
   // the countdown seconds catch the light as they change
   const ss = $('#cdSs'); if (ss) new MutationObserver(() => { ss.classList.remove('cx-tick'); void ss.offsetWidth; ss.classList.add('cx-tick'); }).observe(ss, { childList: true, characterData: true, subtree: true });
+
+  /* =================== THE COUNTDOWN: a turning gold medallion holds the days, three rings run the hours, minutes and seconds =================== */
+  const cd = $('#countdown');
+  const TARGET = Date.UTC(2026, 11, 30, 12, 5, 0);   // 30 Dec 2026, 5:35 PM IST, the same moment as CONFIG.TARGET
+  if (cd && TARGET - Date.now() > 0) {
+    const lab = $$('#cdHms .cd-lab').map((e) => e.textContent.trim());
+    const dl = MR ? 'दिवस' : 'Days';
+    const ring = (k, i) => '<div class="cx-ring" data-k="' + k + '"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="dots" cx="50" cy="50" r="49"/><circle class="tr" cx="50" cy="50" r="42"/><circle class="pr" cx="50" cy="50" r="42" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><b>00</b><span>' + (lab[i] || '') + '</span></div>';
+    cd.classList.add('cx-grand');
+    cd.insertAdjacentHTML('afterbegin', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="cxGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C2"/><stop offset=".5" stop-color="#E7B95A"/><stop offset="1" stop-color="#B8893B"/></linearGradient></defs></svg>' +
+      '<div class="cx-cd" aria-hidden="true"><div class="cx-med"><div class="halo2"></div>' + pic('medallion', [400, 800], 'min(78vw,400px)', '', 800, 800).replace(' loading="lazy"', '') +
+      '<svg class="prog" viewBox="0 0 100 100"><circle class="pr" cx="50" cy="50" r="48" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><div class="core"><b class="d">0</b><span class="dl">' + dl + '</span></div></div>' +
+      '<div class="cx-rings">' + ring('h', 0) + ring('m', 1) + ring('s', 2) + '</div></div>');
+    const D = $('.cx-med .d', cd), DP = $('.cx-med .pr', cd), R = $$('.cx-ring', cd).map((r) => ({ b: $('b', r), p: $('.pr', r) }));
+    const pad = (n) => String(n).padStart(2, '0');
+    const loc = (s) => MR ? s.replace(/\d/g, (d) => '०१२३४५६७८९'[d]) : s;
+    const tick = () => {
+      const ms = Math.max(0, TARGET - Date.now()), s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+      D.textContent = loc(String(d)); DP.style.strokeDashoffset = (100 - Math.min(100, (60 - Math.min(60, d)) / 60 * 100)).toFixed(2);
+      [[h, 24], [m, 60], [sec, 60]].forEach(([v, n], i) => { const t = loc(pad(v)); if (R[i].b.textContent !== t) { R[i].b.textContent = t; R[i].b.classList.remove('cx-tick'); void R[i].b.offsetWidth; R[i].b.classList.add('cx-tick'); } R[i].p.style.strokeDashoffset = (100 - v / n * 100).toFixed(2); });
+    };
+    tick(); setInterval(tick, 1000);
+  }
 
   kick();
 })();
