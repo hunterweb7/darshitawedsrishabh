@@ -569,3 +569,102 @@ html.mo .cx-split.cx-done.cx-glint:is(#hero .nm,#invite .c-name) :is(.cx-ch,.cx-
 #invite .c-name{overflow:visible}
 
 @media (max-width:370px){#hero .hero-date{font-size:14px;letter-spacing:0;padding:8px 12px}}
+
+/* ===================================================================================
+   MATA PUJAN: garlands across the whole top, big wisteria, the goddess closer to the text
+   =================================================================================== */
+.sc-mata{--tp:236px;--stm:-70px}
+.sc-mata .cx-gar{padding:0 1%!important}
+.sc-mata .cx-gar img{width:var(--gw)!important}
+.sc-mata .cx-gar img:nth-child(odd){width:calc(var(--gw) * .8)!important;margin-top:-8%}
+.sc-mata .cx-gar img:nth-child(3n){margin-top:-18%}
+.sc-mata .wis{width:min(54vw,420px)!important;top:-10px}
+.sc-mata .sky::after{content:"";position:absolute;left:50%;top:34%;width:120vw;max-width:1100px;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,240,214,.9),rgba(255,226,200,.35) 45%,rgba(255,226,200,0) 70%)}
+.sc-mata .card .glow{display:none}
+@media (min-width:1024px){.sc-mata{--tp:260px}.sc-mata .wis{width:min(30vw,440px)!important}}
+/* soft joins between the scenes */
+.sc+.sc::before{content:"";position:absolute;left:0;right:0;top:0;height:90px;z-index:-1;background:linear-gradient(rgba(251,247,239,.7),rgba(251,247,239,0))}
+
+/* ===================================================================================
+   VENUE: two painted venue cards and a framed map (no line drawings, no road)
+   =================================================================================== */
+#venue{position:relative;padding:72px var(--g) 80px!important;background:radial-gradient(80% 40% at 50% 0,#F3E2CF,rgba(243,226,207,0) 70%),linear-gradient(#F8EEE2,#FBF7EF)}
+#venue .vrow{display:none!important}
+#venue .folio{justify-content:center;text-align:center;font-size:clamp(46px,12vw,72px)!important;color:#8E3B63;flex-direction:column;gap:6px}
+#venue .folio::after{flex:none;width:min(60vw,280px);height:1.5px;background:linear-gradient(90deg,rgba(184,137,59,0),#C9A050 30%,#F3DFA2 50%,#C9A050 70%,rgba(184,137,59,0))}
+#venue .stops{display:grid!important;gap:28px;margin-top:34px}
+#venue .stop{position:relative;margin:0!important;padding:0 20px 26px;text-align:center;background:linear-gradient(#FFFAF0,#F8EDDB);border-radius:180px 180px 18px 18px;box-shadow:0 0 0 1.5px #C9A050,0 0 0 6px #FFFAF0,0 0 0 7px rgba(184,137,59,.6),0 16px 40px rgba(110,70,20,.16)}
+#venue .v-art{position:relative;height:210px;margin:0 -20px 4px;overflow:visible}
+#venue .v-art .ly{position:absolute;max-width:none;height:auto}
+#venue .v-art .va{left:50%;bottom:0;width:130px;translate:-50% 0}
+#venue .v-art .va.wide{width:min(86%,420px);bottom:6px}
+#venue .v-art .vf{bottom:-20px;width:110px}
+#venue .v-art .vf.l{left:-18px}#venue .v-art .vf.r{right:-18px;scale:-1 1}
+#venue .stop h3{font-size:clamp(46px,12vw,64px)!important;color:#8A5A12}
+#venue .v-line{font-size:17px}#venue .v-line span:first-child{font-family:var(--f-caps);font-size:14px;letter-spacing:.06em;color:#8E3B63}
+html[lang=mr] #venue .v-line span:first-child{font-family:var(--f-body);letter-spacing:0;font-size:16px}
+#venue .v-addr{font-size:17px}
+#venue .stop .ta{margin-top:12px;padding:0 18px;border-radius:999px;background:#8E3B63;color:#FFF7EA}
+#venue .stop .ta svg{stroke:#FFF7EA}
+#venue .map-card{margin:0!important;padding:14px;background:#FFFAF0;border-radius:18px;box-shadow:0 0 0 1.5px #C9A050,0 14px 36px rgba(110,70,20,.14)}
+#venue .map-frame{border-radius:12px;overflow:hidden}
+#venue .map-frame i{display:none}
+#venue .map-cap{text-align:center}
+@media (min-width:1024px){#venue .stops{grid-template-columns:1fr 1fr;max-width:1040px;margin-left:auto;margin-right:auto}#venue .map-card{grid-column:1/-1}#venue .stops .stop+.stop{margin-left:0!important}#venue .v-art{height:240px}}
+
+/* ===================================================================================
+   FAMILIES: two ornamented cards
+   =================================================================================== */
+#families{position:relative;padding:72px var(--g) 90px!important;background:linear-gradient(#FBF7EF,#F6E7D6)}
+#families .folio{justify-content:center;text-align:center;font-size:clamp(40px,10.5vw,64px)!important;color:#8E3B63;flex-direction:column;gap:6px}
+#families .folio::after{flex:none;width:min(60vw,280px);height:1.5px;background:linear-gradient(90deg,rgba(184,137,59,0),#C9A050 30%,#F3DFA2 50%,#C9A050 70%,rgba(184,137,59,0))}
+#families .fams{display:grid!important;gap:28px!important;margin-top:30px;max-width:1040px;margin-left:auto;margin-right:auto}
+#families .notch{display:none}
+#families .fam{position:relative;padding:64px 22px 30px;text-align:center;background:linear-gradient(#FFFAF0,#F8EDDB);border-radius:18px;box-shadow:0 0 0 1.5px #C9A050,0 0 0 6px #FFFAF0,0 0 0 7px rgba(184,137,59,.55),0 16px 40px rgba(110,70,20,.14)}
+#families .f-deco{position:absolute;inset:0;pointer-events:none;overflow:visible}
+#families .f-deco .ly{position:absolute;top:-16px;width:110px;max-width:none;height:auto}
+#families .f-deco .l{left:-14px}#families .f-deco .r{right:-14px;scale:-1 1}
+#families .fam h3{font-family:var(--f-script)!important;font-style:normal!important;font-size:38px!important;color:#8A5A12;position:relative}
+html[lang=mr] #families .fam h3{font-family:var(--f-body)!important;font-size:26px!important}
+#families .fam p{font-size:18px;line-height:1.85;position:relative}
+#families .fam .pr{display:block}
+@media (min-width:1024px){#families .fams{grid-template-columns:1fr 1fr}}
+
+/* ===================================================================================
+   CLOSING: the palace at the Godhuli hour, the names in gold, then the diya pool
+   =================================================================================== */
+#footer .s-fc{display:none}
+#footer .band1{position:relative;overflow:clip;min-height:min(150vw,900px);padding:90px var(--g) 0!important;text-align:center;background:linear-gradient(#F6C8C2 0,#EEB5B7 30%,#C88BA5 62%,#7E5A88 100%);display:flex;flex-direction:column;align-items:center}
+#footer .band1>*:not(.f-scene){position:relative;z-index:2}
+#footer .f-scene{position:absolute;inset:0;z-index:0;pointer-events:none}
+#footer .f-scene .ly{position:absolute;max-width:none;height:auto}
+#footer .fs-hills{left:-5%;width:110%;bottom:20%;opacity:.7;filter:saturate(.7) brightness(.85)}
+#footer .fs-pal{left:50%;bottom:-2%;width:170vw;translate:-50% 0;filter:drop-shadow(0 -10px 30px rgba(255,210,150,.35))}
+#footer .fs-bg{bottom:-4%;width:42vw}
+#footer .fs-bg.l{left:-16%}#footer .fs-bg.r{right:-16%;scale:-1 1}
+#footer .fs-wis{top:-10px;width:44vw}
+#footer .fs-wis.l{left:-6%}#footer .fs-wis.r{right:-6%;scale:-1 1}
+#footer .f-bo{font-family:var(--f-caps);font-style:normal;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:#7A3A55}
+html[lang=mr] #footer .f-bo{font-family:var(--f-body);letter-spacing:0;font-size:17px;text-transform:none}
+#footer .f-names{font-size:clamp(58px,16vw,110px)!important;line-height:1.05;margin-top:6px}
+#footer .f-names>span,#footer .f-names .cx-w,#footer .f-names .cx-ch{background:var(--gold-txt);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 1px 1px rgba(90,40,10,.35))}
+#footer .f-names :is(.cx-w,.cx-ch){padding:.18em .28em .22em;margin:-.18em -.28em -.22em}
+#footer .f-names .amp{-webkit-text-fill-color:#B0306A;font-size:.55em}
+#footer .info{display:flex!important;flex-direction:column;align-items:center;gap:14px;margin-top:16px;padding:18px 22px;border-radius:18px;background:rgba(255,250,240,.82);box-shadow:0 0 0 1px rgba(184,137,59,.6),0 10px 30px rgba(80,30,40,.18);max-width:560px}
+#footer .f-date{font-family:var(--f-caps);font-size:15px;letter-spacing:.06em;color:#7A3A55}
+html[lang=mr] #footer .f-date{font-family:var(--f-body);letter-spacing:0}
+#footer .f-venue,#footer .f-rsvp{font-size:17px}
+#footer #waBtn{border-radius:999px;background:#1F7A4D}
+#footer .band1::after{content:"";flex:1;min-height:min(70vw,420px)}
+#footer .band2{display:none}
+#footer .band3 .dark{text-align:center;display:flex;flex-direction:column;align-items:center}
+#footer .credit{text-align:center;display:flex;flex-direction:column;align-items:center}
+@media (min-width:1024px){#footer .band1{min-height:min(118vh,1000px);padding-top:110px!important}#footer .fs-pal{width:96vw}#footer .fs-bg{width:20vw}#footer .fs-bg.l{left:-2%}#footer .fs-bg.r{right:-2%}#footer .fs-wis{width:22vw}#footer .band1::after{min-height:min(40vw,460px)}}
+html.mo #footer.cx-on .fs-bg{transform-origin:50% 100%;animation:cx-leaf 6.4s ease-in-out infinite alternate}
+html.mo #footer.cx-on .fs-wis{transform-origin:50% 0;animation:cx-leaf 6s ease-in-out infinite alternate}
+#venue .map-card{width:100%!important;max-width:none!important}
+#venue .stop{min-width:0}
+#families .fam h3{margin-top:30px}
+
+@media (min-width:1024px){#venue .stops{grid-template-columns:1fr 1fr!important;grid-template-areas:none!important;width:auto!important}#venue .stops>*{grid-area:auto!important;width:auto!important;margin:0!important;max-width:none!important}#venue .stops>.map-card{grid-column:1/-1!important}#venue .map-frame{aspect-ratio:21/9!important}}
+

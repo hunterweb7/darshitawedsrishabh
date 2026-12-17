@@ -211,7 +211,7 @@
   const V = scene(vista, { fx: ['blossom', 'motes'], amb(a, s) { sun(a, '50%', '8%'); clouds(a, 3, [2, 18]); every(s, () => flock(a, { y: [.05, .22], bw: [10, 18], max: 7, dur: [14, 22], o: .5, c: '#4A3A30' }), 3, 8); every(s, () => hummingbird(a, [[.7, .55], [.18, .6], [.5, .35]]), 2, 12); every(s, () => butterfly(a, 'butterfly-a', [.1, .9, .5, .9]), 2, 9); } });
   scene($('#countdown'), { fx: ['embers'] });
   // MATA PUJAN: a dusk-pink terrace, marigold petals, garlands
-  const mata = $('#ev-mata'); if (mata) garlands(mata, innerWidth < 700 ? 7 : 13, innerWidth < 700 ? '20px' : '28px');
+  const mata = $('#ev-mata'); if (mata) garlands(mata, innerWidth < 700 ? 11 : 19, innerWidth < 700 ? '17px' : '24px');
   scene(mata, { fx: ['marigold', 'motes'], amb(a, s) { sun(a, '86%', '12%'); clouds(a, 2, [6, 20]); every(s, () => flock(a, { y: [.06, .2], bw: [12, 18], max: 5, dur: [15, 22], o: .5, c: '#5A3A40' }), 5, 12); } });
   // MEHNDI: leaves and butterflies among the jaali
   scene($('#ev-mehndi'), { fx: ['leaves', 'motes'], amb(a, s) { clouds(a, 2, [4, 16]); every(s, () => butterfly(a, pick(['butterfly-a', 'butterfly-b']), [.05, .95, .2, .85]), 1, 6); } });
@@ -232,7 +232,7 @@
   const DEPTH = [
     ['#hero .cx-amb', -.22], ['#hero .cpl', .03], ['#hero h1', -.18], ['#hero .hero-date', -.14],
     ['.cx-vista .hills', -.26], ['.cx-vista .pal', -.14], ['.cx-vista .chh', -.1], ['.cx-vista .pk', .05], ['.cx-vista .cl.a', .2], ['.cx-vista .cl.b', .15], ['.cx-vista .cx-amb', -.3],
-    ['#footer .spray', .1], ['#venue .cx-amb', -.25], ['#venue .emb', -.06]
+    ['#venue .cx-amb', -.25], ['#footer .fs-pal', -.08], ['#footer .fs-hills', -.14], ['#footer .fs-bg', .05], ['#footer .fs-wis', .08], ['#venue .va', -.05], ['#families .f-deco', .04]
   ];
   const plx = [];
   // every scene layer carries its own depth (data-d) next to the list above
@@ -360,6 +360,13 @@
   setInterval(() => loving.forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) glint(el); }), 8000);
   // the countdown seconds catch the light as they change
   const ss = $('#cdSs'); if (ss) new MutationObserver(() => { ss.classList.remove('cx-tick'); void ss.offsetWidth; ss.classList.add('cx-tick'); }).observe(ss, { childList: true, characterData: true, subtree: true });
+
+  /* =================== THE LAST PAGES: painted places on the venue cards, the palace at dusk behind the closing names =================== */
+  { const st = $$('#venue .stop');
+    if (st[0]) st[0].insertAdjacentHTML('afterbegin', '<div class="v-art" aria-hidden="true">' + pic('chhatri', [300, 600], '220px', 'ly va', 600, 991) + pic('cluster-b', [300, 640], '140px', 'ly vf l', 640, 632) + pic('cluster-b', [300, 640], '140px', 'ly vf r', 640, 632) + '</div>');
+    if (st[1]) st[1].insertAdjacentHTML('afterbegin', '<div class="v-art" aria-hidden="true">' + pic('palace-w', [900, 1800], '(min-width:1024px) 480px, 90vw', 'ly va wide', 1800, 681) + pic('cluster-b', [300, 640], '140px', 'ly vf l', 640, 632) + pic('cluster-b', [300, 640], '140px', 'ly vf r', 640, 632) + '</div>'); }
+  { const fm = $$('#families .fam'); fm.forEach((x) => x.insertAdjacentHTML('afterbegin', '<div class="f-deco" aria-hidden="true">' + pic('wisteria', [400, 800], '180px', 'ly fw l', 800, 904) + pic('wisteria', [400, 800], '180px', 'ly fw r', 800, 904) + '</div>')); }
+  { const b1 = $('#footer .band1'); if (b1) b1.insertAdjacentHTML('afterbegin', '<div class="f-scene" aria-hidden="true">' + pic('hills', [1000, 2000], '110vw', 'ly fs-hills', 2000, 369) + pic('palace-w', [900, 1800, 2700], '(min-width:1024px) 90vw, 170vw', 'ly fs-pal', 2700, 1021) + pic('bougain', [300, 600], '(min-width:1024px) 20vw, 42vw', 'ly fs-bg l', 600, 1040) + pic('bougain', [300, 600], '(min-width:1024px) 20vw, 42vw', 'ly fs-bg r', 600, 1040) + pic('wisteria', [400, 800], '(min-width:1024px) 22vw, 44vw', 'ly fs-wis l', 800, 904) + pic('wisteria', [400, 800], '(min-width:1024px) 22vw, 44vw', 'ly fs-wis r', 800, 904) + '</div>'); }
 
   /* =================== INTROS: each scene builds itself once, the first time it comes into view =================== */
   const introIO = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { introIO.unobserve(en.target); en.target.classList.add('cx-intro'); } }), { rootMargin: '0px 0px -22% 0px' });
