@@ -390,3 +390,182 @@ html.mo .cx-ring b.cx-tick{animation:cx-tick 600ms ease-out}
 #countdown.cx-grand .cd-txt{display:flex;flex-direction:column;align-items:center;max-width:640px;margin-left:auto;margin-right:auto}
 #countdown.cx-grand .cd-txt>*{grid-column:auto;text-align:center}
 
+
+/* ===================================================================================
+   TYPE: Great Vibes (names and titles, as in the video), Cormorant Garamond (text), Cinzel (small caps).
+   Devanagari falls through to Tiro Devanagari Marathi glyph by glyph.
+   =================================================================================== */
+:root{--f-disp:"Cormorant Garamond","Tiro Devanagari Marathi",Georgia,serif;--f-body:"Cormorant Garamond","Tiro Devanagari Marathi",Georgia,serif;--f-script:"Great Vibes","Tiro Devanagari Marathi",cursive;--f-caps:"Cinzel","Tiro Devanagari Marathi",serif;--gold-txt:linear-gradient(100deg,#8A5A12 0,#C9932E 28%,#F2D488 46%,#B97F22 62%,#7A4C0E 100%)}
+html[lang=mr]{--f-disp:"Tiro Devanagari Marathi",serif;--f-body:"Tiro Devanagari Marathi",serif;--f-script:"Tiro Devanagari Marathi",serif;--f-caps:"Tiro Devanagari Marathi",serif}
+body{font-size:18px;font-weight:500;letter-spacing:.005em}
+html[lang=mr] body{font-size:17px;font-weight:400}
+.sc .ev-t,#invite .c-name,.f-names,#venue .folio,#families .folio,.ev-h2,.v-place{font-family:var(--f-script)!important;font-style:normal!important;font-weight:400!important;letter-spacing:0}
+html[lang=mr] :is(.sc .ev-t,#invite .c-name,.f-names,#venue .folio,#families .folio,.ev-h2,.v-place){font-family:var(--f-body)!important;font-weight:400!important}
+.sc .stamp .dm i{font-family:var(--f-script);font-style:normal;font-size:34px}
+html[lang=mr] .sc .stamp .dm i{font-family:var(--f-body);font-size:24px}
+.sc .stamp .num,.cx-med .d,.cx-ring b{font-family:var(--f-caps);font-weight:500}
+.sc .stamp .dm{font-family:var(--f-caps);font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+html[lang=mr] .sc .stamp .dm{letter-spacing:0;text-transform:none;font-size:16px}
+.sc .stamp .num{font-size:clamp(56px,15vw,84px)}
+.sc .ev-t{font-size:clamp(44px,12.5vw,72px)!important;line-height:1.15!important}
+html[lang=mr] .sc .ev-t{font-size:clamp(28px,8vw,42px)!important}
+.sc .ev-vl{font-family:var(--f-caps);font-size:14px;letter-spacing:.18em;text-transform:uppercase}
+html[lang=mr] .sc .ev-vl{letter-spacing:0;font-size:16px;text-transform:none}
+.sc .ev-time{font-family:var(--f-caps);font-size:20px;letter-spacing:.06em}
+html[lang=mr] .sc .ev-time{font-family:var(--f-body);letter-spacing:0;font-size:19px}
+.sc .ev-sub{font-style:italic;font-size:19px}
+.sc .ev-venue{font-size:19px;font-weight:600}
+.cx-med .dl,.cx-ring span{font-family:var(--f-caps);font-style:normal;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+html[lang=mr] :is(.cx-med .dl,.cx-ring span){letter-spacing:0;font-size:14px;text-transform:none}
+#countdown.cx-grand .cd-u{font-family:var(--f-script);font-style:normal;font-size:34px}
+html[lang=mr] #countdown.cx-grand .cd-u{font-family:var(--f-body);font-size:24px}
+.cx-flour{display:none}
+
+/* ===================================================================================
+   PAGE 1, THE HERO: the palace garden of the video, the names written in gold above it.
+   No pass-through pin: the hero is one screen whose layers part as it scrolls away.
+   =================================================================================== */
+html.mo #hero{height:var(--sh)!important}
+html.mo #hero .stage{position:absolute!important;inset:0!important;height:auto!important}
+#hero{--sh:max(100svh,660px);background:linear-gradient(#F9E9D6 0,#F6DCC6 34%,#F1CDB8 60%,#EDC6B0 100%)}
+#hero .tree,#hero .urn,#hero .branch,#hero .cx-palace,#hero .cue{display:none!important}
+#hero .hx{position:absolute;inset:0;z-index:1;pointer-events:none}
+#hero .hx .ly{position:absolute;max-width:none;height:auto}
+#hero .h-hills{left:-10%;width:120%;bottom:31%;opacity:.85}
+#hero .h-pal{left:50%;bottom:23%;width:190vw;translate:-50% 0}
+#hero .h-chh{bottom:20%;width:30vw}
+#hero .h-chh.l{left:-6%}#hero .h-chh.r{right:-6%;scale:-1 1}
+#hero .h-bg{bottom:4%;width:50vw}
+#hero .h-bg.l{left:-22%}#hero .h-bg.r{right:-22%;scale:-1 1}
+#hero .h-hedge{left:-15%;width:130%;bottom:5%}
+#hero .h-pk{right:4%;bottom:9%;width:22vw;z-index:2}
+#hero .h-wis{top:-2%;width:44vw}
+#hero .h-wis.l{left:-6%}#hero .h-wis.r{right:-6%;scale:-1 1}
+#hero .cpl{left:50%!important;translate:-50% 0;bottom:4%!important;height:47%!important;z-index:2}
+#hero .petals{bottom:0!important;left:-5%!important;width:110%!important;z-index:3}
+#hero .bl{top:calc(env(safe-area-inset-top) + 22px);z-index:4;font-family:var(--f-caps);font-size:14px;letter-spacing:.06em;color:#6E4A1A}
+html[lang=mr] #hero .bl{font-family:var(--f-body);letter-spacing:0;font-size:15px}
+#hero .hero-sub{top:calc(env(safe-area-inset-top) + 76px);z-index:4;font-family:var(--f-caps);font-style:normal;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:#8A5A12}
+html[lang=mr] #hero .hero-sub{font-family:var(--f-body);letter-spacing:.05em;font-size:18px}
+#hero h1{top:calc(env(safe-area-inset-top) + 102px);left:4%;right:4%;text-align:center;font-family:var(--f-script)!important;font-style:normal!important;font-size:clamp(58px,17vw,84px)!important;line-height:1!important;z-index:4;white-space:normal!important}
+html[lang=mr] #hero h1{font-family:var(--f-body)!important;font-size:clamp(46px,13vw,64px)!important;line-height:1.2!important}
+#hero h1 .nm{display:block!important;text-align:center!important}
+#hero h1 .n1,#hero h1 .n2,#hero h1 .n1 .cx-ch,#hero h1 .n2 .cx-ch,#hero h1 .n1 .cx-w,#hero h1 .n2 .cx-w{background:var(--gold-txt);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 2px rgba(120,70,10,.25))}
+#hero h1 .with{font-family:var(--f-script);font-size:.5em!important;color:#B0306A!important;margin:-2px 0 2px!important}
+#hero .hero-date{bottom:auto!important;top:calc(env(safe-area-inset-top) + 102px + 2.15 * clamp(58px,17vw,84px) + 26px);left:50%;right:auto;translate:-50% 0;z-index:4;padding:8px 18px;border-radius:999px;background:rgba(255,250,240,.78);box-shadow:0 0 0 1px rgba(184,137,59,.5),0 6px 20px rgba(120,70,10,.12);font-family:var(--f-caps);font-size:14px;letter-spacing:.04em;white-space:nowrap}
+html[lang=mr] #hero .hero-date{top:calc(env(safe-area-inset-top) + 102px + 2.6 * clamp(46px,13vw,64px) + 26px);font-family:var(--f-body);letter-spacing:0;font-size:15px}
+#hero .hero-date i{font-family:var(--f-body);letter-spacing:0;font-size:14px}
+#hero .cx-fx{z-index:3}
+@media (max-height:700px){#hero .cpl{height:40%!important}}
+@media (min-width:1024px){
+  #hero{--sh:max(100svh,720px)}
+  #hero h1{top:96px;font-size:clamp(84px,7.6vw,128px)!important;white-space:nowrap!important}
+  #hero h1 .nm{display:inline!important}
+  #hero h1 .with{font-size:.42em!important;margin:0 .3em!important;vertical-align:.2em}
+  #hero .hero-date{top:calc(96px + 1.15 * clamp(84px,7.6vw,128px) + 14px)}
+  html[lang=mr] #hero .hero-date{top:calc(96px + 1.4 * clamp(84px,7.6vw,128px) + 14px)}
+  #hero .h-pal{width:92vw;bottom:20%}
+  #hero .h-hills{bottom:34%}
+  #hero .h-chh{width:11vw;bottom:18%}#hero .h-chh.l{left:1%}#hero .h-chh.r{right:1%}
+  #hero .h-bg{width:22vw;bottom:2%}#hero .h-bg.l{left:-4%}#hero .h-bg.r{right:-4%}
+  #hero .h-wis{width:22vw}
+  #hero .h-pk{width:9vw;right:16%}
+  #hero .cpl{height:56%!important;bottom:3%!important}
+}
+
+/* ===================================================================================
+   PAGE 2, THE INVITATION: an arched ivory card with a gold frame, wisteria at its shoulders,
+   a turning medallion behind Ganesha, and the bride and groom each standing in a gilded arch.
+   =================================================================================== */
+#invite{padding:64px 12px 72px!important;background:radial-gradient(90% 50% at 50% 0,#F6E6D2,rgba(246,230,210,0) 70%),linear-gradient(#EFD6C2,#F4E6D6 40%,#FBF7EF)}
+#invite .inv-card{position:relative;max-width:760px;margin:0 auto;padding:118px clamp(18px,5vw,56px) 72px;border-radius:min(46vw,380px) min(46vw,380px) 26px 26px;background:radial-gradient(70% 30% at 50% 8%,#FFF9EE,#FBF3E4 60%,#F7ECD9);box-shadow:0 0 0 2px #C9A050,0 0 0 7px #FBF3E4,0 0 0 8.5px #B8893B,0 22px 60px rgba(110,70,20,.22)}
+#invite .inv-card::before{content:"";position:absolute;inset:14px;border-radius:inherit;border:1px solid rgba(184,137,59,.55);pointer-events:none}
+#invite .inv-deco{position:absolute;inset:0;pointer-events:none;z-index:0}
+#invite .inv-deco .ly{position:absolute;max-width:none;height:auto}
+#invite .iv-wis{top:-26px;width:min(40vw,300px)}
+#invite .iv-wis.l{left:-30px}#invite .iv-wis.r{right:-30px;scale:-1 1}
+#invite .iv-med{left:50%;top:22px;width:min(64vw,330px);translate:-50% 0;opacity:.18}
+#invite .iv-fl{bottom:-34px;width:min(34vw,240px)}
+#invite .iv-fl.bl{left:-36px}#invite .iv-fl.br{right:-36px;scale:-1 1}
+#invite .inv-card>*:not(.inv-deco){position:relative;z-index:1}
+#invite .gan{width:84px!important;margin:0 auto 10px!important;filter:drop-shadow(0 4px 10px rgba(176,48,106,.2))}
+#invite .c-bless{font-family:var(--f-caps);font-size:14px;letter-spacing:.12em;color:#8E3B63}
+html[lang=mr] #invite .c-bless{font-family:var(--f-body);letter-spacing:0;font-size:16px}
+#invite .c-req{font-size:19px!important;line-height:1.55;font-style:italic;color:#4A3A2A;max-width:26em}
+#invite .c-name{font-size:clamp(54px,15vw,76px)!important;line-height:1.05!important;background:var(--gold-txt);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;padding:0 .1em}
+#invite .c-name .cx-w,#invite .c-name .cx-ch{background:var(--gold-txt);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+html[lang=mr] #invite .c-name{font-size:clamp(30px,8vw,40px)!important}
+#invite .p-deg{font-family:var(--f-caps);font-size:14px;letter-spacing:.12em;color:#8A5A12}
+#invite .p-par{font-size:18px;color:#4A3A2A}
+#invite .c-with{font-family:var(--f-script);font-style:normal;font-size:40px;color:#B0306A;margin:8px 0!important}
+html[lang=mr] #invite .c-with{font-family:var(--f-body)}
+#invite .c-bo{font-family:var(--f-script);font-style:normal;font-size:36px;color:#8E3B63}
+html[lang=mr] #invite .c-bo{font-family:var(--f-body);font-size:24px}
+/* bride and groom: stacked on phones, facing each other on laptops */
+#invite #couple{margin-top:18px}
+#invite .row{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:8px!important}
+#invite .row .who{order:2;align-self:center!important}
+#invite .row figure{order:1}
+#invite figure{position:relative;width:min(78vw,330px);padding:26px 0 0}
+#invite figure::before{content:"";position:absolute;left:4%;right:4%;top:0;bottom:44px;border-radius:999px 999px 16px 16px;background:radial-gradient(60% 45% at 50% 30%,rgba(255,232,190,.95),rgba(255,232,190,0) 70%),linear-gradient(#F4E3C8,#EED3B2);box-shadow:inset 0 0 0 2px #C9A050,inset 0 0 0 8px rgba(255,249,236,.9),inset 0 0 0 9px rgba(184,137,59,.6)}
+#invite figure .medal{position:absolute;left:50%;top:6%;width:84%;translate:-50% 0;opacity:.55;pointer-events:none;max-width:none}
+#invite .stand{position:relative;z-index:1}
+#invite .figure{display:block;margin:0 auto;height:min(108vw,450px)!important;width:auto!important;max-width:none}
+#invite .bride .figure{height:min(108vw,450px)!important}
+#invite .ground{display:none}
+#invite figure .roses{position:absolute;bottom:30px;width:44%;max-width:none;z-index:2;pointer-events:none}
+#invite figure .roses.l{left:-12%}#invite figure .roses.r{right:-12%;scale:-1 1}
+#invite figcaption{position:relative;z-index:3;margin-top:-6px!important;font-family:var(--f-caps);font-style:normal!important;font-size:14px!important;letter-spacing:.3em;text-transform:uppercase;color:#8A5A12}
+html[lang=mr] #invite figcaption{font-family:var(--f-body);letter-spacing:0;font-size:16px!important}
+@media (min-width:1024px){
+  #invite{padding:96px 24px 110px!important}
+  #invite .inv-card{max-width:1040px;padding:150px 64px 90px}
+  #invite .iv-wis{width:300px}
+  #invite #couple{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+  #invite .row{display:flex!important;grid-template-columns:none!important}
+  #invite .c-with{align-self:center}
+  #invite figure{width:min(30vw,340px)}
+  #invite .figure,#invite .bride .figure{height:min(52vh,460px)!important}
+}
+
+/* ===================================================================================
+   INTRO ANIMATIONS: each layer arrives once (far things first), then the ambient sway takes over.
+   transform is used only here; parallax uses translate and the sway uses rotate.
+   =================================================================================== */
+html.mo :is(.sc,#hero,#invite) .ly,html.mo .sc .fig,html.mo #invite figure{transition:transform 1500ms cubic-bezier(.16,.8,.24,1) var(--dl,0ms),opacity 900ms ease var(--dl,0ms)}
+html.mo .sc:not(.cx-intro) .ly,html.mo .sc:not(.cx-intro) .fig{opacity:0;transform:translateY(70px)}
+html.mo .sc:not(.cx-intro) .top .ly{transform:translateY(-90px)}
+html.mo .sc:not(.cx-intro) .ly:is(.l,.wall.l,.tt.l,.bg.l,.topi.l,.shrub.l,.beds-f.l,.lan.l1,.lan.l2){transform:translateX(-80px)}
+html.mo .sc:not(.cx-intro) .ly:is(.r,.wall.r,.tt.r,.bg.r,.topi.r,.shrub.r,.beds-f.r,.lan.r1,.lan.r2){transform:translateX(80px)}
+html.mo .sc:not(.cx-intro) :is(.arches,.lan){opacity:1;transform:scale(.92)}
+.sc :is(.hills,.floor){--dl:0ms}.sc :is(.palace,.arches,.wall,.hedge,.lounge,.bal){--dl:150ms}.sc :is(.tt,.bg,.topi,.piano,.beds,.court,.umb,.lan){--dl:320ms}
+.sc .fig{--dl:520ms}.sc :is(.shrub,.beds-f,.hedge-f,.pool,.bf){--dl:700ms}.sc .top .ly{--dl:240ms}.sc .top .ly:nth-child(2n){--dl:380ms}
+html.mo #hero:not(.cx-intro) .hx .ly{opacity:0;transform:translateY(80px)}
+html.mo #hero:not(.cx-intro) .hx .ly.l{transform:translateX(-100px)}
+html.mo #hero:not(.cx-intro) .hx .ly.r{transform:translateX(100px)}
+html.mo #hero:not(.cx-intro) .hx .h-wis{transform:translateY(-120px)}
+#hero .h-hills{--dl:100ms}#hero .h-pal{--dl:250ms}#hero .h-chh{--dl:450ms}#hero .h-bg{--dl:600ms}#hero .h-hedge{--dl:750ms}#hero .h-wis{--dl:900ms}#hero .h-pk{--dl:1100ms}
+html.mo #invite:not(.cx-intro) .inv-deco .ly{opacity:0;transform:scale(.8)}
+html.mo #invite:not(.cx-intro) .iv-wis{transform:translateY(-60px)}
+.iv-med{--dl:200ms}.iv-wis{--dl:300ms}.iv-fl{--dl:500ms}
+html.mo #invite figure:not(.cx-in2){opacity:0;transform:translateY(60px) scale(.96)}
+html.mo #invite figure.cx-in2{opacity:1;transform:none}
+/* after the intro, the decor lives */
+html.mo #hero.cx-on.cx-intro .h-bg{transform-origin:50% 100%;animation:cx-leaf 6.4s ease-in-out 2.4s infinite alternate}
+html.mo #hero.cx-on.cx-intro .h-wis,html.mo #invite.cx-on.cx-intro .iv-wis{transform-origin:50% 0;animation:cx-leaf 6s ease-in-out 2.4s infinite alternate}
+html.mo #hero.cx-on .h-pk{transform-origin:40% 100%;animation:cx-pk 9s ease-in-out 3s infinite}
+html.mo #invite.cx-on .iv-med,html.mo #invite.cx-on figure .medal{animation:cx-spin 160s linear infinite}
+@media (prefers-reduced-motion:reduce){:is(.sc,#hero,#invite) .ly,.sc .fig,#invite figure{opacity:1!important;transform:none!important}}
+html.mo #hero,#hero{overflow:clip!important}
+#invite{overflow-x:clip}
+html.mo :is(#hero h1,#invite .c-name) :is(.cx-ch,.cx-w){text-shadow:none!important}
+html.mo .cx-split.cx-done.cx-glint:is(#hero .nm,#invite .c-name) :is(.cx-ch,.cx-w){animation-name:cx-glint-g!important}
+@keyframes cx-glint-g{0%,100%{filter:brightness(1)}45%{filter:brightness(1.35) saturate(1.2)}}
+#hero h1 .n1,#hero h1 .n2{filter:drop-shadow(0 1px 1px rgba(110,60,10,.35))}
+#invite .c-with{text-transform:lowercase}
+.sc .stamp .dm i{text-transform:none;letter-spacing:0}
+@media (min-width:1024px){#hero .petals{left:22%!important;width:56%!important;bottom:-2%!important}}
+:is(#hero h1,#invite .c-name) :is(.cx-ch,.cx-w){padding:.18em .28em .22em;margin:-.18em -.28em -.22em}
+#invite .c-name{overflow:visible}
+
+@media (max-width:370px){#hero .hero-date{font-size:14px;letter-spacing:0;padding:8px 12px}}

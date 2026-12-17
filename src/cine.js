@@ -15,7 +15,7 @@
   const rnd = (a, b) => a + Math.random() * (b - a), pick = (a) => a[(Math.random() * a.length) | 0];
   const DPR = Math.min(window.devicePixelRatio || 1, 1.5);
   // which optional Flow pieces exist in assets/flow (set when they are exported)
-  const HAS = { garland: true, palaceFar: true };
+  const HAS = { garland: true, palaceFar: false };
   // the couple's names as the page prints them (read before any splitting)
   const NAMES = ['.n1', '.with', '.n2'].map((s) => { const e = document.querySelector('#hero h1 ' + s); return e ? e.textContent.trim() : ''; }).concat([(document.querySelector('#hero .hero-sub') || {}).textContent || '']);
 
@@ -195,7 +195,7 @@
 
   // a vista band after the Letter: the palace of the video in its garden, with a peacock and a hummingbird
   const invite = $('#invite');
-  if (invite) {
+  if (false) {
     invite.insertAdjacentHTML('afterend', '<div class="cx-vista" aria-hidden="true"><div class="hills"></div>' +
       pic('palace-sk', [800, 1600], 'min(118vw,1100px)', 'pal', 1600, 1027) + pic('chhatri', [300, 600], '150px', 'chh', 600, 991) +
       pic('peacock', [300, 600], '200px', 'pk', 600, 1087) + pic('cluster-a', [300, 640], '380px', 'cl a', 640, 634) + pic('cluster-b', [300, 640], '300px', 'cl b', 640, 632) + '</div>');
@@ -230,14 +230,13 @@
   /* =================== PARALLAX (scroll everywhere; pointer on desktop) =================== */
   // d > 0 is in front (moves more), d < 0 is far away (moves less than the page)
   const DEPTH = [
-    ['#hero .cx-palace', -.14], ['#hero .skyline', -.1], ['#hero .branch', .16], ['#hero .urn', .05], ['#hero .cx-amb', -.22],
-    ['#invite .gan', -.05],
+    ['#hero .cx-amb', -.22], ['#hero .cpl', .03], ['#hero h1', -.18], ['#hero .hero-date', -.14],
     ['.cx-vista .hills', -.26], ['.cx-vista .pal', -.14], ['.cx-vista .chh', -.1], ['.cx-vista .pk', .05], ['.cx-vista .cl.a', .2], ['.cx-vista .cl.b', .15], ['.cx-vista .cx-amb', -.3],
     ['#footer .spray', .1], ['#venue .cx-amb', -.25], ['#venue .emb', -.06]
   ];
   const plx = [];
   // every scene layer carries its own depth (data-d) next to the list above
-  $$('.sc [data-d]').forEach((el) => plx.push({ el, d: parseFloat(el.dataset.d), host: el.closest('article'), x: 0, y: 0 }));
+  $$('.sc [data-d], #hero [data-d], #invite [data-d]').forEach((el) => plx.push({ el, d: parseFloat(el.dataset.d), host: el.closest('article, #hero, #invite'), x: 0, y: 0 }));
   $$('.sc .cx-amb').forEach((el) => plx.push({ el, d: -.24, host: el.closest('article'), x: 0, y: 0 }));
   DEPTH.forEach(([sel, d]) => $$(sel).forEach((el) => { const host = el.closest('#hero, .cx-vista, article, section, footer, #invite') || el.parentElement; plx.push({ el, d, host, x: 0, y: 0 }); }));
   let mx = 0, my = 0, tmx = 0, tmy = 0;
@@ -361,6 +360,18 @@
   setInterval(() => loving.forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) glint(el); }), 8000);
   // the countdown seconds catch the light as they change
   const ss = $('#cdSs'); if (ss) new MutationObserver(() => { ss.classList.remove('cx-tick'); void ss.offsetWidth; ss.classList.add('cx-tick'); }).observe(ss, { childList: true, characterData: true, subtree: true });
+
+  /* =================== INTROS: each scene builds itself once, the first time it comes into view =================== */
+  const introIO = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { introIO.unobserve(en.target); en.target.classList.add('cx-intro'); } }), { rootMargin: '0px 0px -22% 0px' });
+  $$('.sc, #invite').forEach((s) => introIO.observe(s));
+  const heroIntro = () => setTimeout(() => hero && hero.classList.add('cx-intro'), 250);
+  if (root.classList.contains('opened')) heroIntro(); else new MutationObserver((m, o) => { if (root.classList.contains('opened')) { o.disconnect(); heroIntro(); } }).observe(root, { attributes: true, attributeFilter: ['class'] });
+  // bride and groom: a turning medallion behind each, roses at their feet, and they step in one after the other
+  $$('#invite figure').forEach((fg, i) => {
+    fg.insertAdjacentHTML('afterbegin', pic('medallion', [400, 800], '300px', 'medal', 800, 799).replace('<picture>', '<picture aria-hidden="true">'));
+    fg.insertAdjacentHTML('beforeend', pic('cluster-b', [300, 640], '150px', 'roses l', 640, 632) + pic('cluster-b', [300, 640], '150px', 'roses r', 640, 632));
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); setTimeout(() => fg.classList.add('cx-in2'), 120 * i); } }, { rootMargin: '0px 0px -18% 0px' }).observe(fg);
+  });
 
   /* =================== THE COUNTDOWN: a turning gold medallion holds the days, three rings run the hours, minutes and seconds =================== */
   const cd = $('#countdown');
