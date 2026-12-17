@@ -211,7 +211,7 @@
   const V = scene(vista, { fx: ['blossom', 'motes'], amb(a, s) { sun(a, '50%', '8%'); clouds(a, 3, [2, 18]); every(s, () => flock(a, { y: [.05, .22], bw: [10, 18], max: 7, dur: [14, 22], o: .5, c: '#4A3A30' }), 3, 8); every(s, () => hummingbird(a, [[.7, .55], [.18, .6], [.5, .35]]), 2, 12); every(s, () => butterfly(a, 'butterfly-a', [.1, .9, .5, .9]), 2, 9); } });
   scene($('#countdown'), { fx: ['embers'] });
   // MATA PUJAN: a dusk-pink terrace, marigold petals, garlands
-  const mata = $('#ev-mata'); if (mata) garlands(mata, innerWidth < 700 ? 11 : 19, innerWidth < 700 ? '17px' : '24px');
+  const mata = $('#ev-mata');   // the toran now hangs across the top in place of loose garlands
   scene(mata, { fx: ['marigold', 'motes'], amb(a, s) { sun(a, '86%', '12%'); clouds(a, 2, [6, 20]); every(s, () => flock(a, { y: [.06, .2], bw: [12, 18], max: 5, dur: [15, 22], o: .5, c: '#5A3A40' }), 5, 12); } });
   // MEHNDI: leaves and butterflies among the jaali
   scene($('#ev-mehndi'), { fx: ['leaves', 'motes'], amb(a, s) { clouds(a, 2, [4, 16]); every(s, () => butterfly(a, pick(['butterfly-a', 'butterfly-b']), [.05, .95, .2, .85]), 1, 6); } });

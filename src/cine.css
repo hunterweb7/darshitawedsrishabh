@@ -670,3 +670,16 @@ html.mo #footer.cx-on .fs-wis{transform-origin:50% 0;animation:cx-leaf 6s ease-i
 
 #venue .v-art{height:64px!important}#venue .v-art .vf{bottom:auto;top:-18px}#venue .stop{padding-top:24px}
 
+
+/* ---- Mata Pujan: mango-leaf toran across the top, blossom trees behind the hedge ---- */
+.sc-mata .toran{left:50%;top:-4px;width:min(96vw,900px);translate:-50% 0;z-index:3;transform-origin:50% 0;filter:drop-shadow(0 6px 8px rgba(90,40,40,.22))}
+.sc-mata .wis{z-index:2}
+html.mo .sc.cx-on .wis.r,.sc .wis.r{transform-origin:50% 0}
+.sc-mata .btree{bottom:calc(30% + 70px);width:min(64vw,620px);transform-origin:50% 100%;filter:saturate(1.05)}
+.sc-mata .btree.l{left:-16%}.sc-mata .btree.r{right:-16%;scale:-1 1}
+html.mo .sc-mata.cx-on .toran{animation:cx-leaf 6s ease-in-out infinite alternate}
+html.mo .sc-mata.cx-on .btree{animation:cx-leaf 9s ease-in-out infinite alternate}
+html.mo .sc-mata.cx-on .btree.r{animation-delay:-4s}
+.sc-mata{--tp:200px}
+@media (min-width:700px){.sc-mata{--tp:250px}.sc-mata .btree{width:min(46vw,620px)}.sc-mata .btree.l{left:-6%}.sc-mata .btree.r{right:-6%}}
+@media (min-width:1024px){.sc-mata{--tp:270px;--stm:-10px}.sc-mata .toran{width:min(54vw,780px)}.sc-mata .btree{width:min(36vw,640px);bottom:calc(30% + 120px)}.sc-mata .btree.l{left:2%}.sc-mata .btree.r{right:2%}}
