@@ -40,7 +40,7 @@
 <meta property="og:description" content="Wednesday, 30 December 2026 · 5:35 PM · Chhattarpur Farm, Nagpur">
 <meta name="theme-color" content="#FBF7EF">
 <meta name="color-scheme" content="only light">
-<script>document.documentElement.classList.add('js','locked');</script>
+<script>(function(){var c=document.documentElement.classList;c.add('js','locked');try{var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,dw=false;if(!rm)c.add('mo');try{dw=!!sessionStorage.getItem('dr-drawn')}catch(e){}if(rm||dw)c.add('dwn')}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/bodonimoda/v28/aFTS7PxzY382XsXX63LUYJSPeKrcWw.woff2" crossorigin>
@@ -76,19 +76,27 @@ svg{display:block}
 /* ===== buttons ===== */
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;background:var(--pool-deep);color:var(--paper);border:0;border-radius:2px;font:inherit;font-size:16px;text-decoration:none;margin-top:18px;cursor:pointer}
 .btn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor}
-.btn::after{content:"";position:absolute;inset:3px;border:1px solid var(--foilhi);opacity:0;transition:opacity 160ms linear;pointer-events:none}
+.btn{isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;background:#0B4644;opacity:0;transition:opacity 80ms linear;z-index:-1;pointer-events:none}
+.btn:active::before{opacity:1}
+.btn::after{content:"";position:absolute;inset:3px;border:1px solid var(--foilhi);opacity:0;transition:opacity 160ms var(--m-soft);pointer-events:none}
 .btn:hover::after,.btn:focus-visible::after{opacity:1}
-.btn:active{background:#0B4644;transition:background-color 80ms linear}
-.ta{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;color:var(--pool-deep);text-decoration:none;font:inherit;font-size:16px;background:linear-gradient(var(--foil),var(--foil)) 0 calc(100% - 9px)/100% 1px no-repeat;border:0;cursor:pointer}
-.ta:hover,.ta:focus-visible{background-size:100% 2px}
+.ta{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;color:var(--pool-deep);text-decoration:none;font:inherit;font-size:16px;background:linear-gradient(var(--foil),var(--foil)) 0 calc(100% - 9px)/100% 1px no-repeat;border:0;cursor:pointer}
+.ta::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:var(--foil);opacity:0;transition:opacity 160ms var(--m-soft);pointer-events:none}
+.ta:hover::after,.ta:focus-visible::after{opacity:1}
+.ev-sangeet .ta::after,.dark .ta::after{background:var(--foilhi)}
 .ta svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor}
 /* ===== page shell, gate, inert ===== */
 #gate{position:fixed;inset:0;z-index:100;display:none;background:transparent;cursor:pointer}
 html.js #gate{display:block}
 #gate .ot{font-style:italic;font-size:18px}
-#openBtn{position:absolute;left:50%;bottom:calc(4svh + 2px);transform:translateX(-50%);width:min(70vw,360px);min-height:48px;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;display:grid;place-items:center;padding:8px 0 10px;opacity:0;transition:opacity 300ms linear}
+#openBtn{position:absolute;left:50%;bottom:calc(4svh + 2px);transform:translateX(-50%);width:min(70vw,360px);min-height:48px;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;display:grid;place-items:center;padding:8px 0 10px;opacity:0;transition:opacity 240ms linear}
 #openBtn::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1.5px;background:var(--foil)}
+#openBtn::before{content:"";position:absolute;left:0;right:0;bottom:5.25px;height:2px;background:var(--foil);opacity:0;transition:opacity 160ms var(--m-soft)}
+#openBtn:hover::before,#openBtn:focus-visible::before{opacity:1}
+#openBtn:active::after{background:#8A6420}
 #gate.ready #openBtn{opacity:1}
+#gate.opening #openBtn,#gate.opening #gateLoading{opacity:0;transition:opacity 200ms linear}
 #openBtn:focus-visible{outline:none}
 #openBtn:focus-visible::after{height:3px;background:var(--pool-deep)}
 #gate.ready #gateLoading{opacity:0}
@@ -109,7 +117,8 @@ nav.bar .lang a[aria-current=page]{display:none}
 .snd{position:relative;width:44px;height:44px;border:0;background:none;display:grid;place-items:center;color:var(--ink);flex:none;cursor:pointer;padding:0;font:inherit}
 .snd svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
 .snd .body{fill:currentColor;stroke:none}
-.snd[data-state=on] .i-off,.snd[data-state=off] .i-on{display:none}
+.snd .i-on,.snd .i-off{transition:opacity 160ms linear}
+.snd[data-state=on] .i-off,.snd[data-state=off] .i-on{opacity:0}
 .snd .lbl{display:none}
 .snd .tip{display:none;position:absolute;right:48px;top:50%;transform:translateY(-50%);font-style:italic;font-size:14px;white-space:nowrap;opacity:.8}
 html[lang=mr] .snd .tip{font-size:15px}
@@ -130,8 +139,11 @@ html[lang=mr] #indexSheet .pan>a b,#indexSheet .pan>a b.w{font-family:var(--f-bo
 #indexSheet .langs a{min-height:44px;display:inline-flex;align-items:center;color:var(--ink);text-decoration:none}
 #indexSheet .langs a[aria-current=page]{background:linear-gradient(var(--foil),var(--foil)) 0 calc(100% - 9px)/100% 1px no-repeat}
 /* ===== hero ===== */
-#hero{position:relative;height:100svh;min-height:640px;overflow:clip;background:linear-gradient(#F7EBDD,#F1D9C6 70%,#EBD0BA)}
-#hero .stage{position:absolute;inset:0}
+#hero{--sh:max(100svh,640px);position:relative;height:var(--sh);overflow:clip;background:linear-gradient(#F7EBDD,#F1D9C6 70%,#EBD0BA)}
+#hero .stage{position:absolute;inset:0;overflow:clip}
+#hero :is(.bl,.hero-sub,h1,.hero-date,.cue){opacity:var(--tx,1)}
+#hero .stage.notx .cue{pointer-events:none}
+#hero .pfull,#hero .arc{display:none}
 #hero .bl{position:absolute;top:calc(env(safe-area-inset-top) + 24px);left:0;right:0;text-align:center;font-size:14px;color:rgba(34,48,42,.85)}
 html[lang=mr] #hero .bl{font-size:15px}
 #hero .hero-sub{position:absolute;top:calc(env(safe-area-inset-top) + 82px);left:0;right:0;text-align:center;font-size:14px;font-style:italic}
@@ -431,15 +443,16 @@ nav.bar{display:none}
 nav.rail{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:var(--rail);background:var(--paper) url(assets/flow/paper-512.webp) 0 0/256px 256px;border-right:1px solid var(--foil);padding:22px 14px 18px;z-index:50;overflow:auto}
 html.js:not(.opened) nav.rail .it,html.js:not(.opened) nav.rail .foot{visibility:hidden}
 nav.rail .mono{font-family:var(--f-disp);font-style:italic;font-size:28px;text-decoration:none;color:var(--ink);margin-bottom:14px;padding-left:16px;min-height:44px;display:flex;align-items:center}
-nav.rail a.it{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:2px 0 2px 16px;position:relative;text-decoration:none;color:rgba(34,48,42,.7);margin-bottom:2px}
+nav.rail a.it{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:2px 0 2px 16px;position:relative;text-decoration:none;color:var(--ink);margin-bottom:2px}
+nav.rail a.it b,nav.rail a.it span{opacity:.7;transition:opacity 160ms var(--m-soft)}
+nav.rail a.it[aria-current] b,nav.rail a.it[aria-current] span{opacity:1}
 nav.rail a.it b{font-family:var(--f-disp);font-weight:400;font-size:28px;line-height:1.1}
 html[lang=mr] nav.rail a.it b,nav.rail a.it b.w{font-family:var(--f-body)}
 nav.rail a.it b.w{font-size:20px}
 nav.rail a.it span{font-style:italic;font-size:14px;line-height:1.25}
 html[lang=mr] nav.rail a.it span{font-size:15px}
-nav.rail a.it[aria-current]{color:var(--ink)}
-nav.rail a.it::before{content:"";position:absolute;left:0;top:50%;width:12px;height:1px;background:var(--foil);opacity:0}
-nav.rail a.it[aria-current]::before{opacity:1}
+nav.rail a.it::before{content:"";position:absolute;left:0;top:50%;width:12px;height:1px;background:var(--foil);opacity:0;transition:opacity 160ms var(--m-soft)}
+nav.rail a.it[aria-current]::before{opacity:1;transition-duration:200ms}
 nav.rail .city{font-style:italic;font-size:14px;margin:8px 0 0;opacity:.75;padding-left:16px}
 html[lang=mr] nav.rail .city{font-size:15px}
 nav.rail .foot{margin-top:auto;font-size:14px;padding-left:16px}
@@ -453,7 +466,7 @@ nav.rail .foot .snd .lbl{display:inline}
 nav.rail .foot .snd .tip{display:none!important}
 #indexSheet{display:none!important}
 #openBtn{bottom:calc(3svh + 2px)}
-#hero{min-height:720px}
+#hero{--sh:max(100svh,720px)}
 #hero .bl{top:32px;font-size:15px}
 #hero .hero-sub{top:82px}
 #hero h1{left:0;right:0;top:15%;text-align:center;font-size:clamp(88px,8.5vw,136px);white-space:nowrap}
@@ -585,7 +598,155 @@ html[lang=mr] .vrow figcaption{font-size:36px}
 .stop h3{font-size:56px}
 html[lang=mr] .stop h3{font-size:44px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ===== MOTION: "printed, then painted; only light lives" (motion-design 2-7). Hidden start states exist only under html.mo (JS on, no reduced motion).
+   Animated properties: transform, opacity, stroke-dashoffset, and the one budgeted --wash mask. No overshoot easing; every settle is one rebound of <=2% of its travel. ===== */
+@property --wash{syntax:"<number>";inherits:false;initial-value:0}
+:root{--m-draw:cubic-bezier(.45,0,.15,1);--m-soft:cubic-bezier(.2,0,0,1);--m-settle:cubic-bezier(.2,.7,.1,1);--m-wash:cubic-bezier(.3,0,.2,1);--m-sun:cubic-bezier(.33,0,.2,1);--m-light:cubic-bezier(.6,0,.4,1);--m-sheet:cubic-bezier(.3,.7,.2,1)}
+@supports (transition-timing-function:linear(0,1)){:root{--m-settle:linear(0,.2 8%,.62 22%,.93 38%,1.02 52%,1 66%,.995 80%,1)}}
+[data-arrive-group]:not(.fast){--ft:1;--fs:1}
+[data-arrive-group].fast{--ft:.5;--fs:3}
+/* arrival engine: one class (.on) per group starts every gesture inside it; --at is the start offset from the trigger */
+html.mo [data-arrive]{transition:opacity var(--od,700ms) var(--m-soft) calc(var(--at,0ms) / var(--fs,1)),transform var(--td,900ms) var(--te,var(--m-soft)) calc(var(--at,0ms) / var(--fs,1))}
+html.mo [data-arrive]:not(.on){opacity:0}
+html.mo [data-arrive][data-instant]{transition:none!important}
+html.mo [data-arrive].on:not(.done){will-change:opacity,transform}
+html.mo [data-arrive=rise]:not(.on),html.mo [data-arrive=stand]:not(.on){transform:translateY(calc(8px * var(--ft,1)))}
+html.mo [data-arrive=rise],html.mo [data-arrive=stand]{--td:900ms;--od:900ms}
+html.mo [data-arrive=settle]:not(.on){transform:translateY(calc(-12px * var(--ft,1)))}
+html.mo [data-arrive=settle]{--td:1400ms;--te:var(--m-settle);--od:300ms}
+html.mo [data-arrive=lift]:not(.on){transform:rotate(var(--dr,-1deg))}
+html.mo [data-arrive=lift]{--td:1300ms;--te:var(--m-settle);--od:400ms;transform-origin:calc(var(--ax-drape-diag-tie-0-x) * 100%) calc(var(--ax-drape-diag-tie-0-y) * 100%)}
+html.mo [data-arrive=descend]:not(.on){transform:translateY(calc(var(--dz,-64px) * var(--ft,1)))}
+html.mo [data-arrive=descend]{--td:1400ms;--te:var(--m-settle);--od:300ms}
+html.lowfx [data-arrive=descend]{--dz:-12px!important}
+html.mo [data-arrive=unfurl]:not(.on){transform:scaleY(calc(1 - .14 * var(--ft,1)))}
+html.mo [data-arrive=unfurl]{--td:1000ms;--te:var(--m-settle);--od:300ms;transform-origin:50% 0}
+html.mo [data-arrive=light]{transition:opacity var(--od,600ms) var(--m-light) calc(var(--at,0ms) / var(--fs,1))}
+html.mo [data-arrive=draw]:not(.on),html.mo [data-arrive=dial]:not(.on),html.mo [data-arrive=set]:not(.on){opacity:1}
+html.mo [data-arrive=dial]:not(.on){transform:rotate(-90deg)}
+html.mo [data-arrive=dial]{transition:transform 900ms var(--m-sun) calc(var(--at,300ms) / var(--fs,1))}
+html.mo [data-arrive=set]:not(.on){transform:translateY(-90%)}
+html.mo [data-arrive=set]{transition:transform 1600ms var(--m-sun) calc(200ms / var(--fs,1))}
+html.mo [data-arrive].done{will-change:auto}
+/* hero layers arrive on the tap (the group is #hero, started by the opening, never by scrolling) */
+html.mo #hero [data-arrive=limb]:not(.on){transform:translateY(-10px) rotate(1.5deg)}
+html.mo #hero [data-arrive=limb]{--at:600ms;--td:1200ms;--od:600ms;--te:var(--m-settle);transform-origin:calc(var(--ax-blossom-branch-origin-0-x) * 100%) calc(var(--ax-blossom-branch-origin-0-y) * 100%)}
+html.mo #hero .urn{--at:300ms;--td:700ms;--od:700ms;--te:var(--m-settle)}
+html.mo #hero .cpl{--at:400ms;--td:800ms;--od:800ms}
+html.mo #hero .petals{--at:300ms;--od:600ms}
+html.mo #hero [data-arrive=wash]{--wx:50%;--wy:50%;transition:--wash 900ms var(--m-wash) var(--at,0ms),opacity 600ms var(--m-soft) var(--at,0ms);-webkit-mask-image:radial-gradient(circle farthest-corner at var(--wx) var(--wy),#000 calc(var(--wash) * 115% - 15%),transparent calc(var(--wash) * 115%));mask-image:radial-gradient(circle farthest-corner at var(--wx) var(--wy),#000 calc(var(--wash) * 115% - 15%),transparent calc(var(--wash) * 115%))}
+html.mo #hero [data-arrive=wash].on{--wash:1}
+#hero .cpl{transform-origin:50% 100%}
+html.mo #hero .tree{--wx:calc(var(--ax-blossom-tree-trunkBase-0-x) * 100%);--wy:calc(var(--ax-blossom-tree-trunkBase-0-y) * 100%)}
+html.mo #hero .tree:not(.on){opacity:1}
+html.mo #hero [data-arrive=wash].washed,html.lowfx #hero [data-arrive=wash],html.nowash #hero [data-arrive=wash]{-webkit-mask-image:none;mask-image:none}
+html.lowfx #hero [data-arrive=wash]:not(.on),html.nowash #hero [data-arrive=wash]:not(.on){opacity:0}
+@media (min-width:1024px){
+  html.mo #hero .petals{--at:200ms;--wx:50%;--wy:50%}
+  html.mo:not(.lowfx):not(.nowash) #hero .petals:not(.on){opacity:1}
+}
+@media (max-width:1023px){
+  html.mo #hero .petals[data-arrive=wash]{-webkit-mask-image:none;mask-image:none}
+  html.mo #hero .petals[data-arrive=wash]:not(.on){opacity:0}
+}
+html.mo #hero.pinned [data-p]{transition:none!important;will-change:transform,opacity}
+/* opening draw: the floor line and the palace skyline (stroke-dashoffset only); printed at first paint when html.dwn */
+html.mo:not(.dwn) :is(#hero .skyline,#hero .floorline) .ln{stroke-dasharray:1 2;stroke-dashoffset:1}
+html.mo.dwn :is(#hero .skyline,#hero .floorline) .ln{stroke-dasharray:1 2;stroke-dashoffset:0}
+/* hero pass-through: a 180svh wrapper with a sticky stage (no pin under reduced motion, short windows or without JS) */
+@media (min-height:521px){
+  html.mo #hero{height:calc(var(--sh) + 80svh);overflow:visible}
+  html.mo #hero .stage{position:sticky;inset:auto;top:0;left:0;right:0;height:var(--sh)}
+  html.mo #hero .pfull,html.mo #hero .arc{display:block}
+  html.mo #invite .arch-top{display:none}
+}
+#hero .pfull{position:absolute;inset:0;background:var(--paper) url(assets/flow/paper-512.webp) 0 0/256px 256px;opacity:0;pointer-events:none}
+#hero .arc{position:absolute;inset:0;pointer-events:none;transform-origin:50% 100%;transform:scale(.667);--po:1;--ao:1}
+#hero .arc svg{position:absolute;left:0;top:0}
+#hero .arc path{fill:none;stroke:var(--foil);stroke-linecap:butt;stroke-dasharray:1 2}
+#hero .arc .pil{stroke-dashoffset:var(--po)}
+#hero .arc .arch,#hero .arc .cap{stroke-dashoffset:var(--ao)}
+#hero .parch{position:absolute;background:var(--paper) url(assets/flow/paper-512.webp) 0 0/256px 256px;opacity:0}
+#invite .arch-top{position:absolute;top:0;left:calc(var(--g) / 2 + .5px);right:calc(var(--g) / 2 + .5px);width:auto;height:46px}
+@media (min-width:1024px){#invite .arch-top{left:calc(var(--g) + (100% - 2 * var(--g)) / 24 + .5px);right:calc(var(--g) + (100% - 2 * var(--g)) / 24 + .5px)}}
+html.mo.opened #hero .cue{animation:cuein 300ms var(--m-soft) 900ms backwards}
+@keyframes cuein{from{opacity:0}}
+/* Letter, events: per-element timing (ms from the group's trigger) */
+.ev-mata .a-shrub{--od:700ms}.ev-mata .a-bal{--od:600ms}.ev-mata .a-durga{--at:200ms;--od:1000ms}
+.ev-mehndi .a-wall{--od:600ms}.ev-mehndi .a-basket.ba{--at:200ms;--od:600ms}.ev-mehndi .a-basket.bb{--at:300ms;--od:600ms}
+.ev-mehndi .a-cmehndi{--at:400ms;--td:800ms;--od:800ms}
+.ev-sangeet .stars{--od:1200ms}.ev-sangeet .a-canopy{--od:700ms}.ev-sangeet .a-csangeet{--at:500ms;--td:800ms;--od:800ms}
+.ev-sangeet .a-chand{--at:200ms;--dz:-64px}.ev-sangeet .a-chand.b{--at:350ms;--dz:-40px}
+.ev-sangeet .halo{--at:1500ms;--od:600ms}.ev-sangeet .halo.hb{--at:1650ms}
+.ev-carnival .ltree{--od:700ms}.ev-carnival .a-umb{--at:200ms;--od:700ms}.ev-carnival .a-ccarnival{--at:400ms;--td:800ms;--od:800ms}
+.ev-carnival .a-swag.sm{--at:0ms}.ev-carnival .a-swag.st{--at:140ms}.ev-carnival .a-swag.sg{--at:280ms}
+.ev-wedding .a-bloom{--od:700ms}.ev-wedding .a-cwedding{--at:300ms;--td:800ms;--od:800ms}
+.ev-wedding .wg{--at:calc(400ms + var(--i) * 90ms);--od:500ms}
+.ev-wedding .a-bfly{--at:1200ms;--od:300ms}
+.dial .arm{transform:rotate(var(--da,0deg));--at:300ms}
+.cd-num .sun{transform:none}
+.cd-num .halo{position:absolute;z-index:-2;width:1.3em;height:1.3em;right:-.06em;bottom:-.65em;border-radius:50%;background:radial-gradient(rgba(246,196,106,.5),rgba(246,196,106,0) 70%);opacity:.7;pointer-events:none}
+html.mo .cd-num .halo{--at:600ms;--od:1200ms}
+.cd-num.word .sun{bottom:-.41em}
+#cdDone .sun{bottom:-.68em}
+#cdDone .cres{position:absolute;width:.34em;height:.34em;right:.3em;top:-.05em;color:var(--foil)}
+.cd-copy{transition:opacity 600ms var(--m-soft)}
+.cd-num.xf .cd-copy:first-child{opacity:0}
+.cd-num.xf .cd-copy+.cd-copy{opacity:1}
+.cd-num.nt .cd-copy,.cd-num.nt .sun{transition:none}
+.cd-num .sun.shift{transition:transform 600ms var(--m-soft)}
+html.mo .ev-wedding .a-bfly.on.fold{animation:fold 640ms ease-in-out calc(var(--fd,1500ms) / var(--fs,1)) 1 backwards;transform-origin:calc(var(--ax-butterfly-a-body-0-x) * 100%) 50%}
+@keyframes fold{0%,100%{transform:scaleX(1)}30%{transform:scaleX(.55)}60%{transform:scaleX(1)}80%{transform:scaleX(.7)}}
+html.mo .ev-sangeet.on .stars i:nth-child(1){animation:tw 5.2s ease-in-out -1.3s infinite paused}
+html.mo .ev-sangeet.on .stars i:nth-child(5){animation:tw 6.1s ease-in-out -3.1s infinite paused}
+html.mo .ev-sangeet.on .stars i:nth-child(9){animation:tw 7.3s ease-in-out -.7s infinite paused}
+html.mo .ev-sangeet.on .stars i:nth-child(13){animation:tw 8s ease-in-out -5.4s infinite paused}
+html.mo .ev-sangeet.on .stars i:nth-child(17){animation:tw 8.7s ease-in-out -2.2s infinite paused}
+html.mo .ev-sangeet.on .stars i:nth-child(21){animation:tw 9.4s ease-in-out -6.8s infinite paused}
+html.mo .ev-sangeet.on.live .stars i{animation-play-state:running}
+html.lowfx.mo .ev-sangeet.on .stars i:nth-child(13),html.lowfx.mo .ev-sangeet.on .stars i:nth-child(17),html.lowfx.mo .ev-sangeet.on .stars i:nth-child(21){animation:none}
+@keyframes tw{0%,100%{opacity:.35}50%{opacity:1}}
+/* the far chandelier's halo (the near one is the base .halo) */
+.ev-sangeet{--chbw:min(16vw,70px)}
+.ev-sangeet .a-chand.b{width:var(--chbw)}
+.ev-sangeet .halo.hb{left:calc(14% + var(--chbw) / 2);top:calc(var(--chbw) * 1.965 * .989 - 6px);width:70vw;height:56vw;max-width:640px}
+/* venue lane draw: 900 ms on a phone, 1400 ms from 1024 px */
+html.mo .lane[data-arrive=draw] .ln{stroke-dasharray:1 2;stroke-dashoffset:1}
+html.mo .lane[data-arrive=draw].on .ln{stroke-dashoffset:0;transition:stroke-dashoffset 900ms var(--m-draw) calc(200ms / var(--fs,1))}
+/* closing: five fixed diyas light one by one, the flame first and its halo after */
+.diya .flame{--at:calc(300ms + var(--k,0) * 260ms);--od:200ms}
+.diya .halo{--at:calc(500ms + var(--k,0) * 260ms);--od:700ms}
+.diya.far{left:0;transform:translate(-50%,-100%) translateX(var(--tx,0px));opacity:0}
+.diya.far .dy{display:block;position:relative}
+.diya.far.sit{opacity:1;transition:opacity 300ms var(--m-soft),transform 6500ms cubic-bezier(.25,.1,.25,1) 300ms}
+.diya.far.gone{opacity:0;transition:opacity 400ms linear}
+.diya.far .dy{transform:translateY(4px)}
+.diya.far.sit .dy{transform:translateY(3px);animation:dyb 6800ms ease-in-out backwards}
+@keyframes dyb{0%{transform:translateY(4px)}4.4%{transform:translateY(0)}100%{transform:translateY(3px)}}
+/* navigation motion (motion-design 5.2) */
+html.mo nav.bar{transform:translateY(100%);transition:transform 300ms var(--m-sheet)}
+html.mo.nav-in nav.bar{transform:none}
+html.mo nav.rail :is(a.it,.mono,.city,.foot){transition:opacity 300ms var(--m-soft)}
+html.mo:not(.nav-in) nav.rail :is(a.it,.mono,.city,.foot){opacity:0}
+#barLabel.dip{animation:dip 160ms linear}
+@keyframes dip{0%,100%{opacity:1}50%{opacity:0}}
+@media (min-width:420px){nav.bar .snd.hint .tip{animation:tipin 240ms var(--m-soft) backwards}}
+@keyframes tipin{from{opacity:0}}
+#indexSheet .scrim{opacity:1;transition:opacity 280ms linear}
+#indexSheet .pan{transform:none;transition:transform 280ms var(--m-sheet)}
+#indexSheet[hidden]{display:block!important}
+#indexSheet[hidden] .scrim{opacity:0;transition-duration:200ms}
+#indexSheet[hidden] .pan{transform:translateY(100%);transition-duration:200ms}
+@media (min-width:1024px){#indexSheet[hidden]{display:none!important}}
+/* reduced motion: nothing moves; the only changes left are short opacity fades (hero layers after the tap, the index sheet, a floated diya) */
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html #hero [data-p]{transition:opacity 200ms linear!important}
+  html #indexSheet .scrim,html #indexSheet .pan{transition:opacity 120ms linear!important}
+  html #indexSheet[hidden] .pan{transform:none!important;opacity:0}
+  html #indexSheet .pan{transform:none!important}
+  html .diya.far.sit{transition:opacity 200ms linear!important}
+}
 </style>
 </head>
 <body>
@@ -653,32 +814,35 @@ html[lang=mr] .stop h3{font-size:44px}
       <path class="ln" pathLength="1" d="M20 138 V112 H52 V138 M26 112 Q36 98 46 112"/>
       <path class="ln" pathLength="1" d="M0 138 H400"/>
     </svg>
-    <picture><source type="image/avif" srcset="assets/flow/blossom-tree-240.avif 240w, assets/flow/blossom-tree-480.avif 480w, assets/flow/blossom-tree-640.avif 640w" sizes="54vw"><img class="tree" src="assets/flow/blossom-tree-640.webp" srcset="assets/flow/blossom-tree-240.webp 240w, assets/flow/blossom-tree-480.webp 480w, assets/flow/blossom-tree-640.webp 640w" sizes="54vw" width="640" height="345" alt="" data-arrive data-p decoding="async"></picture>
-    <picture><source type="image/avif" srcset="assets/flow/urn-144.avif 144w, assets/flow/urn-320.avif 320w" sizes="90px"><img class="urn" src="assets/flow/urn-320.webp" srcset="assets/flow/urn-144.webp 144w, assets/flow/urn-320.webp 320w" sizes="90px" width="320" height="529" alt="" data-arrive data-p decoding="async"></picture>
-    <picture><source type="image/avif" srcset="assets/flow/couple-godhuli-300.avif 300w, assets/flow/couple-godhuli-560.avif 560w" sizes="(min-width:1024px) 300px, 190px"><img class="cpl figure" src="assets/flow/couple-godhuli-560.webp" srcset="assets/flow/couple-godhuli-300.webp 300w, assets/flow/couple-godhuli-560.webp 560w" sizes="(min-width:1024px) 300px, 190px" width="560" height="1014" alt="Illustration of Darshita and Rishabh standing together" data-arrive data-p data-decode decoding="async" fetchpriority="high"></picture>
+    <picture><source type="image/avif" srcset="assets/flow/blossom-tree-240.avif 240w, assets/flow/blossom-tree-480.avif 480w, assets/flow/blossom-tree-640.avif 640w" sizes="54vw"><img class="tree" src="assets/flow/blossom-tree-640.webp" srcset="assets/flow/blossom-tree-240.webp 240w, assets/flow/blossom-tree-480.webp 480w, assets/flow/blossom-tree-640.webp 640w" sizes="54vw" width="640" height="345" alt="" data-arrive="wash" data-p decoding="async"></picture>
+    <picture><source type="image/avif" srcset="assets/flow/urn-144.avif 144w, assets/flow/urn-320.avif 320w" sizes="90px"><img class="urn" src="assets/flow/urn-320.webp" srcset="assets/flow/urn-144.webp 144w, assets/flow/urn-320.webp 320w" sizes="90px" width="320" height="529" alt="" data-arrive="rise" data-p decoding="async"></picture>
+    <picture><source type="image/avif" srcset="assets/flow/couple-godhuli-300.avif 300w, assets/flow/couple-godhuli-560.avif 560w" sizes="(min-width:1024px) 300px, 190px"><img class="cpl figure" src="assets/flow/couple-godhuli-560.webp" srcset="assets/flow/couple-godhuli-300.webp 300w, assets/flow/couple-godhuli-560.webp 560w" sizes="(min-width:1024px) 300px, 190px" width="560" height="1014" alt="Illustration of Darshita and Rishabh standing together" data-arrive="rise" data-p data-decode decoding="async" fetchpriority="high"></picture>
     <svg class="floorline" viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true"><path class="ln hi" pathLength="1" d="M0 1 H100"/></svg>
-    <picture><source type="image/avif" srcset="assets/flow/petals-floor-720.avif 720w, assets/flow/petals-floor-1600.avif 1600w" sizes="100vw"><img class="petals" src="assets/flow/petals-floor-720.webp" srcset="assets/flow/petals-floor-720.webp 720w, assets/flow/petals-floor-1600.webp 1600w" sizes="100vw" width="1600" height="372" alt="" data-arrive data-p decoding="async"></picture>
-    <picture><source type="image/avif" srcset="assets/flow/blossom-branch-240.avif 240w, assets/flow/blossom-branch-480.avif 480w, assets/flow/blossom-branch-640.avif 640w" sizes="38vw"><img class="branch" src="assets/flow/blossom-branch-640.webp" srcset="assets/flow/blossom-branch-240.webp 240w, assets/flow/blossom-branch-480.webp 480w, assets/flow/blossom-branch-640.webp 640w" sizes="38vw" width="640" height="338" alt="" data-arrive data-p decoding="async"></picture>
+    <picture><source type="image/avif" srcset="assets/flow/petals-floor-720.avif 720w, assets/flow/petals-floor-1600.avif 1600w" sizes="100vw"><img class="petals" src="assets/flow/petals-floor-720.webp" srcset="assets/flow/petals-floor-720.webp 720w, assets/flow/petals-floor-1600.webp 1600w" sizes="100vw" width="1600" height="372" alt="" data-arrive="wash" data-p decoding="async"></picture>
+    <picture><source type="image/avif" srcset="assets/flow/blossom-branch-240.avif 240w, assets/flow/blossom-branch-480.avif 480w, assets/flow/blossom-branch-640.avif 640w" sizes="38vw"><img class="branch" src="assets/flow/blossom-branch-640.webp" srcset="assets/flow/blossom-branch-240.webp 240w, assets/flow/blossom-branch-480.webp 480w, assets/flow/blossom-branch-640.webp 640w" sizes="38vw" width="640" height="338" alt="" data-arrive="limb" data-p decoding="async"></picture>
     <p class="hero-date"><span>Wednesday · 30 December 2026 · 5:35 PM</span><i>During Godhuli Muhurat</i></p>
     <a class="cue" href="#invite" aria-label="Scroll to the invitation card"><i>scroll</i><svg viewBox="0 0 2 22" aria-hidden="true"><path class="ln" pathLength="1" d="M1 0V22"/></svg></a>
+    <div class="pfull" aria-hidden="true"></div>
+    <div class="arc" aria-hidden="true"><div class="parch"></div></div>
   </div>
 </section>
 
 <!-- ===== 2 LETTER ===== -->
 <section id="invite" data-bar="Letter" data-arrive-group aria-labelledby="inviteH">
   <h2 class="sr" id="inviteH">Invitation</h2>
+  <svg class="arch-top" viewBox="0 0 100 46" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="ln" d="M.4 46V30A49.6 28 0 0 1 99.6 30V46" vector-effect="non-scaling-stroke"/></svg>
   <span class="arcade-hairline l" aria-hidden="true"></span><span class="arcade-hairline r" aria-hidden="true"></span>
-  <picture><source type="image/avif" srcset="assets/flow/ganesha-129.avif 129w, assets/flow/ganesha-192.avif 192w" sizes="72px"><img class="gan" src="assets/flow/ganesha-192.webp" srcset="assets/flow/ganesha-129.webp 129w, assets/flow/ganesha-192.webp 192w" sizes="72px" width="192" height="248" alt="" data-arrive loading="lazy" decoding="async"></picture>
+  <picture><source type="image/avif" srcset="assets/flow/ganesha-129.avif 129w, assets/flow/ganesha-192.avif 192w" sizes="72px"><img class="gan" src="assets/flow/ganesha-192.webp" srcset="assets/flow/ganesha-129.webp 129w, assets/flow/ganesha-192.webp 192w" sizes="72px" width="192" height="248" alt="" data-arrive="fade" loading="lazy" decoding="async"></picture>
   <p class="c-bless">|| Shree Ganeshay Namah ||</p>
   <p class="c-req">With the divine blessings of Lord Ganesha, we cordially invite you to grace the auspicious wedding ceremony of</p>
   <div id="couple">
-    <div class="row bride">
+    <div class="row bride" data-arrive-group>
       <div class="who"><h3 class="c-name">Darshita</h3><p class="p-deg">(M.B.A)</p><p class="p-par">D/O. Yogita &amp; Pramod Pipare</p></div>
-      <figure><div class="stand"><picture><source type="image/avif" srcset="assets/flow/p-darshita-full-320.avif 320w, assets/flow/p-darshita-full-520.avif 520w" sizes="150px"><img class="figure" src="assets/flow/p-darshita-full-520.webp" srcset="assets/flow/p-darshita-full-320.webp 320w, assets/flow/p-darshita-full-520.webp 520w" sizes="150px" width="520" height="1122" alt="Illustrated portrait of Darshita" data-arrive loading="lazy" decoding="async"></picture><span class="ground" aria-hidden="true"></span></div><figcaption class="p-label">Bride</figcaption></figure>
+      <figure><div class="stand"><picture><source type="image/avif" srcset="assets/flow/p-darshita-full-320.avif 320w, assets/flow/p-darshita-full-520.avif 520w" sizes="150px"><img class="figure" src="assets/flow/p-darshita-full-520.webp" srcset="assets/flow/p-darshita-full-320.webp 320w, assets/flow/p-darshita-full-520.webp 520w" sizes="150px" width="520" height="1122" alt="Illustrated portrait of Darshita" data-arrive="stand" loading="lazy" decoding="async"></picture><span class="ground" aria-hidden="true"></span></div><figcaption class="p-label">Bride</figcaption></figure>
     </div>
     <p class="c-with">WITH</p>
-    <div class="row groom">
-      <figure><div class="stand"><picture><source type="image/avif" srcset="assets/flow/p-rishabh-full-288.avif 288w, assets/flow/p-rishabh-full-520.avif 520w" sizes="130px"><img class="figure" src="assets/flow/p-rishabh-full-520.webp" srcset="assets/flow/p-rishabh-full-288.webp 288w, assets/flow/p-rishabh-full-520.webp 520w" sizes="130px" width="520" height="1505" alt="Illustrated portrait of Rishabh" data-arrive loading="lazy" decoding="async"></picture><span class="ground" aria-hidden="true"></span></div><figcaption class="p-label">Groom</figcaption></figure>
+    <div class="row groom" data-arrive-group>
+      <figure><div class="stand"><picture><source type="image/avif" srcset="assets/flow/p-rishabh-full-288.avif 288w, assets/flow/p-rishabh-full-520.avif 520w" sizes="130px"><img class="figure" src="assets/flow/p-rishabh-full-520.webp" srcset="assets/flow/p-rishabh-full-288.webp 288w, assets/flow/p-rishabh-full-520.webp 520w" sizes="130px" width="520" height="1505" alt="Illustrated portrait of Rishabh" data-arrive="stand" loading="lazy" decoding="async"></picture><span class="ground" aria-hidden="true"></span></div><figcaption class="p-label">Groom</figcaption></figure>
       <div class="who"><h3 class="c-name">Rishabh</h3><p class="p-deg">(B.E)</p><p class="p-par">S/o. Vaishali &amp; Padmakar Kohale</p></div>
     </div>
   </div>
@@ -689,7 +853,7 @@ html[lang=mr] .stop h3{font-size:44px}
 <!-- ===== 3 COUNTDOWN ===== -->
 <section id="countdown" data-bar="Countdown" data-arrive-group aria-labelledby="cdH">
   <h2 class="sr" id="cdH">Countdown</h2>
-  <div class="cd-row"><span class="hz" aria-hidden="true"></span><b class="cd-num" id="cdNum" data-today="Today" aria-hidden="true"><span class="cd-copy" id="cdA">–</span><span class="cd-copy" id="cdB"></span><span class="sun" aria-hidden="true"></span></b><b class="cd-num word" id="cdDone" hidden>Just Married<span class="sun" aria-hidden="true"></span></b><span class="hz" aria-hidden="true"></span></div>
+  <div class="cd-row"><span class="hz" aria-hidden="true"></span><b class="cd-num" id="cdNum" data-today="Today" aria-hidden="true"><span class="cd-copy" id="cdA">–</span><span class="cd-copy" id="cdB"></span><span class="halo" aria-hidden="true" data-arrive="light"></span><span class="sun" aria-hidden="true" data-arrive="set"></span></b><b class="cd-num word" id="cdDone" hidden>Just Married<span class="sun" aria-hidden="true"></span><svg class="cres" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 2.5a9.5 9.5 0 1 0 5.5 17A8 8 0 0 1 16 2.5z" fill="currentColor"/></svg></b><span class="hz" aria-hidden="true"></span></div>
   <div class="cd-txt">
     <p class="cd-u" id="cdU">days until the Godhuli hour</p>
     <p class="cd-hms" id="cdHms" aria-hidden="true"><b id="cdHh">00</b> <span class="cd-lab">Hours</span> · <b id="cdMm">00</b> <span class="cd-lab">Minutes</span> · <b id="cdSs">00</b> <span class="cd-lab">Seconds</span></p>
@@ -715,13 +879,13 @@ html[lang=mr] .stop h3{font-size:44px}
 
   <article class="ev ev-mata" id="ev-mata" data-bar="27 · Mata Pujan" data-arrive-group aria-labelledby="evMataT">
     <div class="art">
-      <picture><source type="image/avif" srcset="assets/flow/toran-field-420.avif 420w, assets/flow/toran-field-760.avif 760w, assets/flow/toran-field-1440.avif 1440w" sizes="(min-width:1024px) 420px, 52vw"><img class="a-toran" src="assets/flow/toran-field-760.webp" srcset="assets/flow/toran-field-420.webp 420w, assets/flow/toran-field-760.webp 760w, assets/flow/toran-field-1440.webp 1440w" sizes="(min-width:1024px) 420px, 52vw" width="1440" height="468" alt="" data-arrive loading="lazy" decoding="async"></picture>
-      <div class="stand st-durga"><picture><source type="image/avif" srcset="assets/flow/shrub-mata-288.avif 288w, assets/flow/shrub-mata-640.avif 640w" sizes="30vw"><img class="a-shrub" src="assets/flow/shrub-mata-640.webp" srcset="assets/flow/shrub-mata-288.webp 288w, assets/flow/shrub-mata-640.webp 640w" sizes="30vw" width="640" height="588" alt="" data-arrive loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="assets/flow/durga-400.avif 400w, assets/flow/durga-800.avif 800w" sizes="200px"><img class="a-durga figure" src="assets/flow/durga-800.webp" srcset="assets/flow/durga-400.webp 400w, assets/flow/durga-800.webp 800w" sizes="200px" width="800" height="936" alt="Illustration of Goddess Durga seated on a tiger" data-arrive loading="lazy" decoding="async"></picture><span class="ground" aria-hidden="true"></span></div>
-      <picture><source type="image/avif" srcset="assets/flow/balustrade-800.avif 800w, assets/flow/balustrade-1600.avif 1600w" sizes="100vw"><img class="a-bal" src="assets/flow/balustrade-800.webp" srcset="assets/flow/balustrade-800.webp 800w, assets/flow/balustrade-1600.webp 1600w" sizes="100vw" width="1600" height="269" alt="" data-arrive loading="lazy" decoding="async"></picture>
+      <picture><source type="image/avif" srcset="assets/flow/toran-field-420.avif 420w, assets/flow/toran-field-760.avif 760w, assets/flow/toran-field-1440.avif 1440w" sizes="(min-width:1024px) 420px, 52vw"><img class="a-toran" src="assets/flow/toran-field-760.webp" srcset="assets/flow/toran-field-420.webp 420w, assets/flow/toran-field-760.webp 760w, assets/flow/toran-field-1440.webp 1440w" sizes="(min-width:1024px) 420px, 52vw" width="1440" height="468" alt="" data-arrive="settle" loading="lazy" decoding="async"></picture>
+      <div class="stand st-durga"><picture><source type="image/avif" srcset="assets/flow/shrub-mata-288.avif 288w, assets/flow/shrub-mata-640.avif 640w" sizes="30vw"><img class="a-shrub" src="assets/flow/shrub-mata-640.webp" srcset="assets/flow/shrub-mata-288.webp 288w, assets/flow/shrub-mata-640.webp 640w" sizes="30vw" width="640" height="588" alt="" data-arrive="fade" loading="lazy" decoding="async"></picture><picture><source type="image/avif" srcset="assets/flow/durga-400.avif 400w, assets/flow/durga-800.avif 800w" sizes="200px"><img class="a-durga figure" src="assets/flow/durga-800.webp" srcset="assets/flow/durga-400.webp 400w, assets/flow/durga-800.webp 800w" sizes="200px" width="800" height="936" alt="Illustration of Goddess Durga seated on a tiger" data-arrive="fade" loading="lazy" decoding="async"></picture><span class="ground" aria-hidden="true"></span></div>
+      <picture><source type="image/avif" srcset="assets/flow/balustrade-800.avif 800w, assets/flow/balustrade-1600.avif 1600w" sizes="100vw"><img class="a-bal" src="assets/flow/balustrade-800.webp" srcset="assets/flow/balustrade-800.webp 800w, assets/flow/balustrade-1600.webp 1600w" sizes="100vw" width="1600" height="269" alt="" data-arrive="fade" loading="lazy" decoding="async"></picture>
     </div>
     <div class="tf">
       <span class="br" aria-hidden="true"></span>
-      <time class="stamp stamp--stack" datetime="2026-12-27T15:30+05:30"><b class="num">27</b><span class="dm"><i>Sunday</i> December 2026</span></time><h3 class="ev-t" id="evMataT">Mata Pujan<br>&amp; Mandap Pujan</h3><p class="ev-time"><svg class="dial" viewBox="0 0 44 24" aria-hidden="true"><path class="arcl" d="M3 22A19 19 0 0 1 41 22M1 22H43"/><g class="arm" style="transform:rotate(25deg)"><circle class="sundot" cx="22" cy="3" r="3.2"/></g></svg><span class="tv">3:30 PM</span></p><p class="ev-vl">Venue</p><p class="ev-venue">Our Residence,<br>Behind Shivaji Mahavidyalaya,<br>Ramanagar, Gadchiroli.</p><p class="ev-extra">Snehabhoj: from 6 PM onwards</p>
+      <time class="stamp stamp--stack" datetime="2026-12-27T15:30+05:30"><b class="num">27</b><span class="dm"><i>Sunday</i> December 2026</span></time><h3 class="ev-t" id="evMataT">Mata Pujan<br>&amp; Mandap Pujan</h3><p class="ev-time"><svg class="dial" viewBox="0 0 44 24" aria-hidden="true"><path class="arcl" d="M3 22A19 19 0 0 1 41 22M1 22H43"/><g class="arm" data-arrive="dial" style="--da:25deg"><circle class="sundot" cx="22" cy="3" r="3.2"/></g></svg><span class="tv">3:30 PM</span></p><p class="ev-vl">Venue</p><p class="ev-venue">Our Residence,<br>Behind Shivaji Mahavidyalaya,<br>Ramanagar, Gadchiroli.</p><p class="ev-extra">Snehabhoj: from 6 PM onwards</p>
       <p class="ev-acts"><a class="ta" href="https://www.google.com/maps/search/?api=1&amp;query=Shivaji+Mahavidyalaya%2C+Ramnagar%2C+Gadchiroli" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Directions</a></p>
     </div>
   </article>
@@ -729,51 +893,51 @@ html[lang=mr] .stop h3{font-size:44px}
 
   <article class="ev ev-mehndi" id="ev-mehndi" data-bar="28 · Mehndi" data-arrive-group aria-labelledby="evMehndiT">
     <div class="art">
-      <div class="a-wall" aria-hidden="true"></div>
-      <picture><source type="image/avif" srcset="assets/flow/drape-diag-560.avif 560w, assets/flow/drape-diag-1200.avif 1200w, assets/flow/drape-diag-1900.avif 1900w" sizes="(min-width:1024px) 420px, 70vw"><img class="a-drape" src="assets/flow/drape-diag-560.webp" srcset="assets/flow/drape-diag-560.webp 560w, assets/flow/drape-diag-1200.webp 1200w, assets/flow/drape-diag-1900.webp 1900w" sizes="(min-width:1024px) 420px, 70vw" width="1900" height="766" alt="" data-arrive loading="lazy" decoding="async"></picture>
-      <picture><source type="image/avif" srcset="assets/flow/basket-a-160.avif 160w, assets/flow/basket-a-320.avif 320w" sizes="56px"><img class="a-basket ba" src="assets/flow/basket-a-320.webp" srcset="assets/flow/basket-a-160.webp 160w, assets/flow/basket-a-320.webp 320w" sizes="56px" width="320" height="569" alt="" data-arrive loading="lazy" decoding="async"></picture>
-      <picture><source type="image/avif" srcset="assets/flow/basket-b-128.avif 128w, assets/flow/basket-b-256.avif 256w" sizes="56px"><img class="a-basket bb" src="assets/flow/basket-b-256.webp" srcset="assets/flow/basket-b-128.webp 128w, assets/flow/basket-b-256.webp 256w" sizes="56px" width="256" height="650" alt="" data-arrive loading="lazy" decoding="async"></picture>
+      <div class="a-wall" aria-hidden="true" data-arrive="fade"></div>
+      <picture><source type="image/avif" srcset="assets/flow/drape-diag-560.avif 560w, assets/flow/drape-diag-1200.avif 1200w, assets/flow/drape-diag-1900.avif 1900w" sizes="(min-width:1024px) 420px, 70vw"><img class="a-drape" src="assets/flow/drape-diag-560.webp" srcset="assets/flow/drape-diag-560.webp 560w, assets/flow/drape-diag-1200.webp 1200w, assets/flow/drape-diag-1900.webp 1900w" sizes="(min-width:1024px) 420px, 70vw" width="1900" height="766" alt="" data-arrive="lift" loading="lazy" decoding="async"></picture>
+      <picture><source type="image/avif" srcset="assets/flow/basket-a-160.avif 160w, assets/flow/basket-a-320.avif 320w" sizes="56px"><img class="a-basket ba" src="assets/flow/basket-a-320.webp" srcset="assets/flow/basket-a-160.webp 160w, assets/flow/basket-a-320.webp 320w" sizes="56px" width="320" height="569" alt="" data-arrive="fade" loading="lazy" decoding="async"></picture>
+      <picture><source type="image/avif" srcset="assets/flow/basket-b-128.avif 128w, assets/flow/basket-b-256.avif 256w" sizes="56px"><img class="a-basket bb" src="assets/flow/basket-b-256.webp" srcset="assets/flow/basket-b-128.webp 128w, assets/flow/basket-b-256.webp 256w" sizes="56px" width="256" height="650" alt="" data-arrive="fade" loading="lazy" decoding="async"></picture>
     </div>
     <div class="tf">
       <span class="br" aria-hidden="true"></span>
-      <time class="stamp stamp--stack" datetime="2026-12-28T15:30+05:30"><b class="num">28</b><span class="dm"><i>Monday</i> December 2026</span></time><h3 class="ev-t" id="evMehndiT">Mehndi</h3><p class="ev-sub">Tales Of Joy</p><p class="ev-time"><svg class="dial" viewBox="0 0 44 24" aria-hidden="true"><path class="arcl" d="M3 22A19 19 0 0 1 41 22M1 22H43"/><g class="arm" style="transform:rotate(25deg)"><circle class="sundot" cx="22" cy="3" r="3.2"/></g></svg><span class="tv">3:30 PM</span></p><p class="ev-vl">Venue</p><p class="ev-venue">Gadchiroli</p>
+      <time class="stamp stamp--stack" datetime="2026-12-28T15:30+05:30"><b class="num">28</b><span class="dm"><i>Monday</i> December 2026</span></time><h3 class="ev-t" id="evMehndiT">Mehndi</h3><p class="ev-sub">Tales Of Joy</p><p class="ev-time"><svg class="dial" viewBox="0 0 44 24" aria-hidden="true"><path class="arcl" d="M3 22A19 19 0 0 1 41 22M1 22H43"/><g class="arm" data-arrive="dial" style="--da:25deg"><circle class="sundot" cx="22" cy="3" r="3.2"/></g></svg><span class="tv">3:30 PM</span></p><p class="ev-vl">Venue</p><p class="ev-venue">Gadchiroli</p>
       <p class="ev-acts"><a class="ta" href="https://www.google.com/maps/search/?api=1&amp;query=Shivaji+Mahavidyalaya%2C+Ramnagar%2C+Gadchiroli" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Directions</a></p>
     </div>
-    <div class="stand st-cm"><picture><source type="image/avif" srcset="assets/flow/couple-mehndi-540.avif 540w, assets/flow/couple-mehndi-1040.avif 1040w" sizes="(min-width:1024px) 420px, 67vw"><img class="a-cmehndi figure" src="assets/flow/couple-mehndi-540.webp" srcset="assets/flow/couple-mehndi-540.webp 540w, assets/flow/couple-mehndi-1040.webp 1040w" sizes="(min-width:1024px) 420px, 67vw" width="1040" height="940" alt="Illustration of Darshita and Rishabh at the Mehndi" data-arrive loading="lazy" decoding="async"></picture><span class="ground" aria-hidden="true"></span></div>
+    <div class="stand st-cm"><picture><source type="image/avif" srcset="assets/flow/couple-mehndi-540.avif 540w, assets/flow/couple-mehndi-1040.avif 1040w" sizes="(min-width:1024px) 420px, 67vw"><img class="a-cmehndi figure" src="assets/flow/couple-mehndi-540.webp" srcset="assets/flow/couple-mehndi-540.webp 540w, assets/flow/couple-mehndi-1040.webp 1040w" sizes="(min-width:1024px) 420px, 67vw" width="1040" height="940" alt="Illustration of Darshita and Rishabh at the Mehndi" data-arrive="rise" loading="lazy" decoding="async"></picture><span class="ground" aria-hidden="true"></span></div>
   </article>
   <div class="seam s-an" aria-hidden="true"></div>
 
   <article class="ev ev-sangeet night" id="ev-sangeet" data-bar="29 · Sangeet" data-arrive-group aria-labelledby="evSangeetT">
     <div class="art">
-      <span class="stars" aria-hidden="true"><i style="left:5.9%;top:66px"></i><i style="left:34.2%;top:35px"></i><i style="left:5.6%;top:61px"></i><i style="left:33.8%;top:98px"></i><i style="left:6.6%;top:51px"></i><i style="left:35.8%;top:88px"></i><i style="left:7.1%;top:17px"></i><i style="left:38.0%;top:33px"></i><i style="left:7.2%;top:26px"></i><i style="left:38.6%;top:59px"></i><i style="left:3.7%;top:15px"></i><i style="left:42.4%;top:107px"></i><i style="left:3.3%;top:55px"></i><i style="left:42.6%;top:29px"></i><i style="left:5.4%;top:65px"></i><i style="left:39.7%;top:38px"></i><i style="left:3.7%;top:109px"></i><i style="left:37.5%;top:33px"></i><i style="left:6.3%;top:43px"></i><i style="left:34.5%;top:87px"></i><i style="left:5.0%;top:45px"></i><i style="left:33.8%;top:103px"></i><i style="left:4.2%;top:99px"></i><i style="left:37.7%;top:33px"></i></span>
-      <picture><source type="image/avif" srcset="assets/flow/canopy-440.avif 440w, assets/flow/canopy-800.avif 800w, assets/flow/canopy-1520.avif 1520w" sizes="(min-width:1024px) 400px, 55vw"><img class="a-canopy" src="assets/flow/canopy-800.webp" srcset="assets/flow/canopy-440.webp 440w, assets/flow/canopy-800.webp 800w, assets/flow/canopy-1520.webp 1520w" sizes="(min-width:1024px) 400px, 55vw" width="1520" height="671" alt="" data-arrive loading="lazy" decoding="async"></picture>
-      <span class="halo" aria-hidden="true"></span>
-      <picture><source type="image/avif" srcset="assets/flow/chandelier-a-240.avif 240w, assets/flow/chandelier-a-600.avif 600w" sizes="110px"><img class="a-chand" src="assets/flow/chandelier-a-600.webp" srcset="assets/flow/chandelier-a-240.webp 240w, assets/flow/chandelier-a-600.webp 600w" sizes="110px" width="600" height="1023" alt="" data-arrive loading="lazy" decoding="async"></picture>
-      <picture><source type="image/avif" srcset="assets/flow/chandelier-b-160.avif 160w, assets/flow/chandelier-b-400.avif 400w" sizes="64px"><img class="a-chand b" src="assets/flow/chandelier-b-400.webp" srcset="assets/flow/chandelier-b-160.webp 160w, assets/flow/chandelier-b-400.webp 400w" sizes="64px" width="400" height="786" alt="" data-arrive loading="lazy" decoding="async"></picture>
+      <span class="stars" aria-hidden="true" data-arrive="fade"><i style="left:5.9%;top:66px"></i><i style="left:34.2%;top:35px"></i><i style="left:5.6%;top:61px"></i><i style="left:33.8%;top:98px"></i><i style="left:6.6%;top:51px"></i><i style="left:35.8%;top:88px"></i><i style="left:7.1%;top:17px"></i><i style="left:38.0%;top:33px"></i><i style="left:7.2%;top:26px"></i><i style="left:38.6%;top:59px"></i><i style="left:3.7%;top:15px"></i><i style="left:42.4%;top:107px"></i><i style="left:3.3%;top:55px"></i><i style="left:42.6%;top:29px"></i><i style="left:5.4%;top:65px"></i><i style="left:39.7%;top:38px"></i><i style="left:3.7%;top:109px"></i><i style="left:37.5%;top:33px"></i><i style="left:6.3%;top:43px"></i><i style="left:34.5%;top:87px"></i><i style="left:5.0%;top:45px"></i><i style="left:33.8%;top:103px"></i><i style="left:4.2%;top:99px"></i><i style="left:37.7%;top:33px"></i></span>
+      <picture><source type="image/avif" srcset="assets/flow/canopy-440.avif 440w, assets/flow/canopy-800.avif 800w, assets/flow/canopy-1520.avif 1520w" sizes="(min-width:1024px) 400px, 55vw"><img class="a-canopy" src="assets/flow/canopy-800.webp" srcset="assets/flow/canopy-440.webp 440w, assets/flow/canopy-800.webp 800w, assets/flow/canopy-1520.webp 1520w" sizes="(min-width:1024px) 400px, 55vw" width="1520" height="671" alt="" data-arrive="fade" loading="lazy" decoding="async"></picture>
+      <span class="halo" aria-hidden="true" data-arrive="light"></span><span class="halo hb" aria-hidden="true" data-arrive="light"></span>
+      <picture><source type="image/avif" srcset="assets/flow/chandelier-a-240.avif 240w, assets/flow/chandelier-a-600.avif 600w" sizes="110px"><img class="a-chand" src="assets/flow/chandelier-a-600.webp" srcset="assets/flow/chandelier-a-240.webp 240w, assets/flow/chandelier-a-600.webp 600w" sizes="110px" width="600" height="1023" alt="" data-arrive="descend" loading="lazy" decoding="async"></picture>
+      <picture><source type="image/avif" srcset="assets/flow/chandelier-b-160.avif 160w, assets/flow/chandelier-b-400.avif 400w" sizes="64px"><img class="a-chand b" src="assets/flow/chandelier-b-400.webp" srcset="assets/flow/chandelier-b-160.webp 160w, assets/flow/chandelier-b-400.webp 400w" sizes="64px" width="400" height="786" alt="" data-arrive="descend" loading="lazy" decoding="async"></picture>
     </div>
     <div class="tf">
       <span class="br" aria-hidden="true"></span>
-      <time class="stamp" datetime="2026-12-29T19:00+05:30"><b class="num">29</b><span class="dm"><i>Tuesday</i> December 2026</span></time><h3 class="ev-t" id="evSangeetT">Sangeet &amp; Sufi night</h3><p class="ev-sub">A night woven with Raas, Rhythm &amp; Radiance.</p><p class="ev-time"><svg class="dial" viewBox="0 0 44 24" aria-hidden="true"><path class="arcl" d="M3 22A19 19 0 0 1 41 22M1 22H43"/><g class="arm" style="transform:rotate(40deg)"><path class="moon" d="M20.5 -1.5a4.6 4.6 0 1 0 2 8.6a3.7 3.7 0 0 1-2-8.6Z"/></g></svg><span class="tv">7:00 PM</span></p><p class="ev-vl">Venue</p><p class="ev-venue">Chhattarpur Farm, Nagpur</p>
+      <time class="stamp" datetime="2026-12-29T19:00+05:30"><b class="num">29</b><span class="dm"><i>Tuesday</i> December 2026</span></time><h3 class="ev-t" id="evSangeetT">Sangeet &amp; Sufi night</h3><p class="ev-sub">A night woven with Raas, Rhythm &amp; Radiance.</p><p class="ev-time"><svg class="dial" viewBox="0 0 44 24" aria-hidden="true"><path class="arcl" d="M3 22A19 19 0 0 1 41 22M1 22H43"/><g class="arm" data-arrive="fade" style="--da:40deg"><path class="moon" d="M20.5 -1.5a4.6 4.6 0 1 0 2 8.6a3.7 3.7 0 0 1-2-8.6Z"/></g></svg><span class="tv">7:00 PM</span></p><p class="ev-vl">Venue</p><p class="ev-venue">Chhattarpur Farm, Nagpur</p>
       <p class="ev-acts"><a class="ta" data-maps href="https://www.google.com/maps/search/?api=1&amp;query=Chhattarpur+Farm%2C+Nagpur" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Directions</a></p>
-      <div class="stand st-cs"><span class="arcade" aria-hidden="true"></span><picture><source type="image/avif" srcset="assets/flow/couple-sangeet-400.avif 400w, assets/flow/couple-sangeet-800.avif 800w" sizes="(min-width:1024px) 260px, 50vw"><img class="a-csangeet figure" src="assets/flow/couple-sangeet-800.webp" srcset="assets/flow/couple-sangeet-400.webp 400w, assets/flow/couple-sangeet-800.webp 800w" sizes="(min-width:1024px) 260px, 50vw" width="800" height="1445" alt="Illustration of Darshita and Rishabh at the Sangeet" data-arrive loading="lazy" decoding="async"></picture><span class="ground" aria-hidden="true"></span></div>
+      <div class="stand st-cs"><span class="arcade" aria-hidden="true"></span><picture><source type="image/avif" srcset="assets/flow/couple-sangeet-400.avif 400w, assets/flow/couple-sangeet-800.avif 800w" sizes="(min-width:1024px) 260px, 50vw"><img class="a-csangeet figure" src="assets/flow/couple-sangeet-800.webp" srcset="assets/flow/couple-sangeet-400.webp 400w, assets/flow/couple-sangeet-800.webp 800w" sizes="(min-width:1024px) 260px, 50vw" width="800" height="1445" alt="Illustration of Darshita and Rishabh at the Sangeet" data-arrive="rise" loading="lazy" decoding="async"></picture><span class="ground" aria-hidden="true"></span></div>
     </div>
   </article>
   <div class="seam s-nm" aria-hidden="true"></div>
 
   <article class="ev ev-carnival" id="ev-carnival" data-bar="30 · Carnival" data-arrive-group aria-labelledby="evCarnivalT">
     <div class="art">
-      <picture><source type="image/avif" srcset="assets/flow/swag-magenta-800.avif 800w, assets/flow/swag-magenta-1600.avif 1600w" sizes="100vw"><img class="a-swag sm" src="assets/flow/swag-magenta-800.webp" srcset="assets/flow/swag-magenta-800.webp 800w, assets/flow/swag-magenta-1600.webp 1600w" sizes="100vw" width="1600" height="399" alt="" data-arrive loading="lazy" decoding="async"></picture>
-      <picture><source type="image/avif" srcset="assets/flow/swag-teal-800.avif 800w, assets/flow/swag-teal-1600.avif 1600w" sizes="100vw"><img class="a-swag st" src="assets/flow/swag-teal-800.webp" srcset="assets/flow/swag-teal-800.webp 800w, assets/flow/swag-teal-1600.webp 1600w" sizes="100vw" width="1600" height="392" alt="" data-arrive loading="lazy" decoding="async"></picture>
-      <picture><source type="image/avif" srcset="assets/flow/swag-marigold-800.avif 800w, assets/flow/swag-marigold-1600.avif 1600w" sizes="100vw"><img class="a-swag sg" src="assets/flow/swag-marigold-800.webp" srcset="assets/flow/swag-marigold-800.webp 800w, assets/flow/swag-marigold-1600.webp 1600w" sizes="100vw" width="1600" height="601" alt="" data-arrive loading="lazy" decoding="async"></picture>
-      <picture><source type="image/avif" srcset="assets/flow/umbrella-360.avif 360w, assets/flow/umbrella-640.avif 640w" sizes="200px"><img class="a-umb" src="assets/flow/umbrella-640.webp" srcset="assets/flow/umbrella-360.webp 360w, assets/flow/umbrella-640.webp 640w" sizes="200px" width="640" height="796" alt="" data-arrive loading="lazy" decoding="async"></picture>
-      <div class="ltree" aria-hidden="true"><picture><source type="image/avif" srcset="assets/flow/lantern-tree-320.avif 320w, assets/flow/lantern-tree-640.avif 640w" sizes="140px"><img class="a-ltree" src="assets/flow/lantern-tree-640.webp" srcset="assets/flow/lantern-tree-320.webp 320w, assets/flow/lantern-tree-640.webp 640w" sizes="140px" width="640" height="889" alt="" data-arrive loading="lazy" decoding="async"></picture><i></i><i></i><i></i><i></i><i></i></div>
+      <picture><source type="image/avif" srcset="assets/flow/swag-magenta-800.avif 800w, assets/flow/swag-magenta-1600.avif 1600w" sizes="100vw"><img class="a-swag sm" src="assets/flow/swag-magenta-800.webp" srcset="assets/flow/swag-magenta-800.webp 800w, assets/flow/swag-magenta-1600.webp 1600w" sizes="100vw" width="1600" height="399" alt="" data-arrive="unfurl" loading="lazy" decoding="async"></picture>
+      <picture><source type="image/avif" srcset="assets/flow/swag-teal-800.avif 800w, assets/flow/swag-teal-1600.avif 1600w" sizes="100vw"><img class="a-swag st" src="assets/flow/swag-teal-800.webp" srcset="assets/flow/swag-teal-800.webp 800w, assets/flow/swag-teal-1600.webp 1600w" sizes="100vw" width="1600" height="392" alt="" data-arrive="unfurl" loading="lazy" decoding="async"></picture>
+      <picture><source type="image/avif" srcset="assets/flow/swag-marigold-800.avif 800w, assets/flow/swag-marigold-1600.avif 1600w" sizes="100vw"><img class="a-swag sg" src="assets/flow/swag-marigold-800.webp" srcset="assets/flow/swag-marigold-800.webp 800w, assets/flow/swag-marigold-1600.webp 1600w" sizes="100vw" width="1600" height="601" alt="" data-arrive="unfurl" loading="lazy" decoding="async"></picture>
+      <picture><source type="image/avif" srcset="assets/flow/umbrella-360.avif 360w, assets/flow/umbrella-640.avif 640w" sizes="200px"><img class="a-umb" src="assets/flow/umbrella-640.webp" srcset="assets/flow/umbrella-360.webp 360w, assets/flow/umbrella-640.webp 640w" sizes="200px" width="640" height="796" alt="" data-arrive="fade" loading="lazy" decoding="async"></picture>
+      <div class="ltree" data-arrive="fade" aria-hidden="true"><picture><source type="image/avif" srcset="assets/flow/lantern-tree-320.avif 320w, assets/flow/lantern-tree-640.avif 640w" sizes="140px"><img class="a-ltree" src="assets/flow/lantern-tree-640.webp" srcset="assets/flow/lantern-tree-320.webp 320w, assets/flow/lantern-tree-640.webp 640w" sizes="140px" width="640" height="889" alt="" loading="lazy" decoding="async"></picture><i></i><i></i><i></i><i></i><i></i></div>
     </div>
     <div class="tf">
       <span class="br" aria-hidden="true"></span>
-      <time class="stamp" datetime="2026-12-30T08:00+05:30"><b class="num">30</b><span class="dm"><i>Wednesday</i> December 2026</span></time><h3 class="ev-t" id="evCarnivalT">Carnival</h3><p class="ev-sub">Sunshine, laughter, and the glow of love!</p><p class="ev-time"><svg class="dial" viewBox="0 0 44 24" aria-hidden="true"><path class="arcl" d="M3 22A19 19 0 0 1 41 22M1 22H43"/><g class="arm" style="transform:rotate(-60deg)"><circle class="sundot" cx="22" cy="3" r="3.2"/></g></svg><span class="tv">8:00 AM</span></p><p class="ev-vl">Venue</p><p class="ev-venue">Chhattarpur Farm, Nagpur</p>
+      <time class="stamp" datetime="2026-12-30T08:00+05:30"><b class="num">30</b><span class="dm"><i>Wednesday</i> December 2026</span></time><h3 class="ev-t" id="evCarnivalT">Carnival</h3><p class="ev-sub">Sunshine, laughter, and the glow of love!</p><p class="ev-time"><svg class="dial" viewBox="0 0 44 24" aria-hidden="true"><path class="arcl" d="M3 22A19 19 0 0 1 41 22M1 22H43"/><g class="arm" data-arrive="dial" style="--da:-60deg"><circle class="sundot" cx="22" cy="3" r="3.2"/></g></svg><span class="tv">8:00 AM</span></p><p class="ev-vl">Venue</p><p class="ev-venue">Chhattarpur Farm, Nagpur</p>
       <p class="ev-acts"><a class="ta" data-maps href="https://www.google.com/maps/search/?api=1&amp;query=Chhattarpur+Farm%2C+Nagpur" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Directions</a></p>
     </div>
-    <div class="stand st-cc"><picture><source type="image/avif" srcset="assets/flow/couple-carnival-360.avif 360w, assets/flow/couple-carnival-800.avif 800w" sizes="(min-width:1024px) 240px, 46vw"><img class="a-ccarnival figure" src="assets/flow/couple-carnival-800.webp" srcset="assets/flow/couple-carnival-360.webp 360w, assets/flow/couple-carnival-800.webp 800w" sizes="(min-width:1024px) 240px, 46vw" width="800" height="1391" alt="Illustration of Darshita and Rishabh at the Carnival" data-arrive loading="lazy" decoding="async"></picture><span class="ground" aria-hidden="true"></span></div>
+    <div class="stand st-cc"><picture><source type="image/avif" srcset="assets/flow/couple-carnival-360.avif 360w, assets/flow/couple-carnival-800.avif 800w" sizes="(min-width:1024px) 240px, 46vw"><img class="a-ccarnival figure" src="assets/flow/couple-carnival-800.webp" srcset="assets/flow/couple-carnival-360.webp 360w, assets/flow/couple-carnival-800.webp 800w" sizes="(min-width:1024px) 240px, 46vw" width="800" height="1391" alt="Illustration of Darshita and Rishabh at the Carnival" data-arrive="rise" loading="lazy" decoding="async"></picture><span class="ground" aria-hidden="true"></span></div>
   </article>
   <div class="seam s-cw" aria-hidden="true"></div>
 
@@ -781,7 +945,7 @@ html[lang=mr] .stop h3{font-size:44px}
     <div class="art">
       <svg class="palace-body pal-hz" viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true"><path class="pl" d="M0 1H100"/></svg>
       <svg class="palace-body pal-domes" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path class="pl" d="M4 16A14 14 0 0 1 32 16M40 16A14 14 0 0 1 68 16M76 16A14 14 0 0 1 104 16M112 16A14 14 0 0 1 140 16M148 16A14 14 0 0 1 176 16M184 16A14 14 0 0 1 212 16M220 16A14 14 0 0 1 248 16M256 16A14 14 0 0 1 284 16"/></svg>
-      <svg class="palace-body pal-win" viewBox="0 0 432 39" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><defs><radialGradient id="wglow"><stop offset="0" stop-color="#F6C46A" stop-opacity=".5"/><stop offset="1" stop-color="#F6C46A" stop-opacity="0"/></radialGradient></defs><g class="win" style="--i:0"><circle class="wg" cx="16" cy="22" r="16"/><path class="pl" d="M6 30A10 10 0 0 1 26 30"/><path class="pl" d="M11 30A5 5 0 0 1 21 30"/></g><g class="win" style="--i:1"><circle class="wg" cx="52" cy="22" r="16"/><path class="pl" d="M42 30A10 10 0 0 1 62 30"/><path class="pl" d="M47 30A5 5 0 0 1 57 30"/></g><g class="win" style="--i:2"><circle class="wg" cx="88" cy="22" r="16"/><path class="pl" d="M78 30A10 10 0 0 1 98 30"/><path class="pl" d="M83 30A5 5 0 0 1 93 30"/></g><g class="win" style="--i:3"><circle class="wg" cx="124" cy="22" r="16"/><path class="pl" d="M114 30A10 10 0 0 1 134 30"/><path class="pl" d="M119 30A5 5 0 0 1 129 30"/></g><g class="win" style="--i:4"><circle class="wg" cx="160" cy="22" r="16"/><path class="pl" d="M150 30A10 10 0 0 1 170 30"/><path class="pl" d="M155 30A5 5 0 0 1 165 30"/></g><g class="win" style="--i:5"><circle class="wg" cx="196" cy="22" r="16"/><path class="pl" d="M186 30A10 10 0 0 1 206 30"/><path class="pl" d="M191 30A5 5 0 0 1 201 30"/></g><g class="win" style="--i:6"><circle class="wg" cx="232" cy="22" r="16"/><path class="pl" d="M222 30A10 10 0 0 1 242 30"/><path class="pl" d="M227 30A5 5 0 0 1 237 30"/></g><g class="win" style="--i:7"><circle class="wg" cx="268" cy="22" r="16"/><path class="pl" d="M258 30A10 10 0 0 1 278 30"/><path class="pl" d="M263 30A5 5 0 0 1 273 30"/></g><g class="win" style="--i:8"><circle class="wg" cx="304" cy="22" r="16"/><path class="pl" d="M294 30A10 10 0 0 1 314 30"/><path class="pl" d="M299 30A5 5 0 0 1 309 30"/></g><g class="win" style="--i:9"><circle class="wg" cx="340" cy="22" r="16"/><path class="pl" d="M330 30A10 10 0 0 1 350 30"/><path class="pl" d="M335 30A5 5 0 0 1 345 30"/></g><g class="win" style="--i:10"><circle class="wg" cx="376" cy="22" r="16"/><path class="pl" d="M366 30A10 10 0 0 1 386 30"/><path class="pl" d="M371 30A5 5 0 0 1 381 30"/></g><g class="win" style="--i:11"><circle class="wg" cx="412" cy="22" r="16"/><path class="pl" d="M402 30A10 10 0 0 1 422 30"/><path class="pl" d="M407 30A5 5 0 0 1 417 30"/></g></svg>
+      <svg class="palace-body pal-win" viewBox="0 0 432 39" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><defs><radialGradient id="wglow"><stop offset="0" stop-color="#F6C46A" stop-opacity=".5"/><stop offset="1" stop-color="#F6C46A" stop-opacity="0"/></radialGradient></defs><g class="win" style="--i:0"><circle class="wg" data-arrive="light" cx="16" cy="22" r="16"/><path class="pl" d="M6 30A10 10 0 0 1 26 30"/><path class="pl" d="M11 30A5 5 0 0 1 21 30"/></g><g class="win" style="--i:1"><circle class="wg" data-arrive="light" cx="52" cy="22" r="16"/><path class="pl" d="M42 30A10 10 0 0 1 62 30"/><path class="pl" d="M47 30A5 5 0 0 1 57 30"/></g><g class="win" style="--i:2"><circle class="wg" data-arrive="light" cx="88" cy="22" r="16"/><path class="pl" d="M78 30A10 10 0 0 1 98 30"/><path class="pl" d="M83 30A5 5 0 0 1 93 30"/></g><g class="win" style="--i:3"><circle class="wg" data-arrive="light" cx="124" cy="22" r="16"/><path class="pl" d="M114 30A10 10 0 0 1 134 30"/><path class="pl" d="M119 30A5 5 0 0 1 129 30"/></g><g class="win" style="--i:4"><circle class="wg" data-arrive="light" cx="160" cy="22" r="16"/><path class="pl" d="M150 30A10 10 0 0 1 170 30"/><path class="pl" d="M155 30A5 5 0 0 1 165 30"/></g><g class="win" style="--i:5"><circle class="wg" data-arrive="light" cx="196" cy="22" r="16"/><path class="pl" d="M186 30A10 10 0 0 1 206 30"/><path class="pl" d="M191 30A5 5 0 0 1 201 30"/></g><g class="win" style="--i:6"><circle class="wg" data-arrive="light" cx="232" cy="22" r="16"/><path class="pl" d="M222 30A10 10 0 0 1 242 30"/><path class="pl" d="M227 30A5 5 0 0 1 237 30"/></g><g class="win" style="--i:7"><circle class="wg" data-arrive="light" cx="268" cy="22" r="16"/><path class="pl" d="M258 30A10 10 0 0 1 278 30"/><path class="pl" d="M263 30A5 5 0 0 1 273 30"/></g><g class="win" style="--i:8"><circle class="wg" data-arrive="light" cx="304" cy="22" r="16"/><path class="pl" d="M294 30A10 10 0 0 1 314 30"/><path class="pl" d="M299 30A5 5 0 0 1 309 30"/></g><g class="win" style="--i:9"><circle class="wg" data-arrive="light" cx="340" cy="22" r="16"/><path class="pl" d="M330 30A10 10 0 0 1 350 30"/><path class="pl" d="M335 30A5 5 0 0 1 345 30"/></g><g class="win" style="--i:10"><circle class="wg" data-arrive="light" cx="376" cy="22" r="16"/><path class="pl" d="M366 30A10 10 0 0 1 386 30"/><path class="pl" d="M371 30A5 5 0 0 1 381 30"/></g><g class="win" style="--i:11"><circle class="wg" data-arrive="light" cx="412" cy="22" r="16"/><path class="pl" d="M402 30A10 10 0 0 1 422 30"/><path class="pl" d="M407 30A5 5 0 0 1 417 30"/></g></svg>
       <div class="pal-twr" aria-hidden="true">
         <svg class="palace-body dome" viewBox="0 0 44 64" preserveAspectRatio="xMidYMax meet"><path class="pl" d="M22 0V14M17 14H27M22 14C22 34 41 36 41 64M22 14C22 34 3 36 3 64M0 64H44"/></svg>
         <svg class="palace-body body" viewBox="0 0 44 100" preserveAspectRatio="none"><path class="pl" d="M1 0V100M43 0V100M1 5H43M1 38H43M1 41H43"/></svg>
@@ -790,17 +954,17 @@ html[lang=mr] .stop h3{font-size:44px}
         <svg class="palace-body dome" viewBox="0 0 44 64" preserveAspectRatio="xMidYMax meet"><path class="pl" d="M22 0V14M17 14H27M22 14C22 34 41 36 41 64M22 14C22 34 3 36 3 64M0 64H44"/></svg>
         <svg class="palace-body body" viewBox="0 0 44 100" preserveAspectRatio="none"><path class="pl" d="M1 0V100M43 0V100M1 5H43M1 38H43M1 41H43"/></svg>
       </div>
-      <picture><source type="image/avif" srcset="assets/flow/bloomcol-162.avif 162w, assets/flow/bloomcol-400.avif 400w" sizes="90px"><img class="a-bloom" src="assets/flow/bloomcol-400.webp" srcset="assets/flow/bloomcol-162.webp 162w, assets/flow/bloomcol-400.webp 400w" sizes="90px" width="400" height="1474" alt="" data-arrive loading="lazy" decoding="async"></picture>
-      <picture><source type="image/avif" srcset="assets/flow/butterfly-a-72.avif 72w, assets/flow/butterfly-a-120.avif 120w" sizes="34px"><img class="a-bfly fa" src="assets/flow/butterfly-a-120.webp" srcset="assets/flow/butterfly-a-72.webp 72w, assets/flow/butterfly-a-120.webp 120w" sizes="34px" width="120" height="82" alt="" data-arrive loading="lazy" decoding="async"></picture>
-      <picture><source type="image/avif" srcset="assets/flow/butterfly-b-72.avif 72w, assets/flow/butterfly-b-120.avif 120w" sizes="34px"><img class="a-bfly fb" src="assets/flow/butterfly-b-120.webp" srcset="assets/flow/butterfly-b-72.webp 72w, assets/flow/butterfly-b-120.webp 120w" sizes="34px" width="120" height="84" alt="" data-arrive loading="lazy" decoding="async"></picture>
+      <picture><source type="image/avif" srcset="assets/flow/bloomcol-162.avif 162w, assets/flow/bloomcol-400.avif 400w" sizes="90px"><img class="a-bloom" src="assets/flow/bloomcol-400.webp" srcset="assets/flow/bloomcol-162.webp 162w, assets/flow/bloomcol-400.webp 400w" sizes="90px" width="400" height="1474" alt="" data-arrive="fade" loading="lazy" decoding="async"></picture>
+      <picture><source type="image/avif" srcset="assets/flow/butterfly-a-72.avif 72w, assets/flow/butterfly-a-120.avif 120w" sizes="34px"><img class="a-bfly fa" src="assets/flow/butterfly-a-120.webp" srcset="assets/flow/butterfly-a-72.webp 72w, assets/flow/butterfly-a-120.webp 120w" sizes="34px" width="120" height="82" alt="" data-arrive="fade" loading="lazy" decoding="async"></picture>
+      <picture><source type="image/avif" srcset="assets/flow/butterfly-b-72.avif 72w, assets/flow/butterfly-b-120.avif 120w" sizes="34px"><img class="a-bfly fb" src="assets/flow/butterfly-b-120.webp" srcset="assets/flow/butterfly-b-72.webp 72w, assets/flow/butterfly-b-120.webp 120w" sizes="34px" width="120" height="84" alt="" data-arrive="fade" loading="lazy" decoding="async"></picture>
     </div>
     <div class="tf">
       <span class="br" aria-hidden="true"></span>
-      <time class="stamp" datetime="2026-12-30T17:35+05:30"><b class="num">30</b><span class="dm"><i>Wednesday</i> December 2026</span></time><h3 class="ev-t" id="evWeddingT">Wedding</h3><p class="ev-sub">Tying the knot with love and blessings.</p><p class="ev-time"><svg class="dial" viewBox="0 0 44 24" aria-hidden="true"><path class="arcl" d="M3 22A19 19 0 0 1 41 22M1 22H43"/><g class="arm" style="transform:rotate(88deg)"><circle class="sundot" cx="22" cy="3" r="3.2"/></g></svg><span class="tv">5:35 PM</span></p><p class="ev-vl">Venue</p><p class="ev-venue">Chhattarpur Farm,<br>Nagpur–Bhandara–Jabalpur<br>Outer Ring Road,<br>Nagpur, Maharashtra</p><p class="ev-extra">Swaruchi Bhoj: right after the wedding</p>
+      <time class="stamp" datetime="2026-12-30T17:35+05:30"><b class="num">30</b><span class="dm"><i>Wednesday</i> December 2026</span></time><h3 class="ev-t" id="evWeddingT">Wedding</h3><p class="ev-sub">Tying the knot with love and blessings.</p><p class="ev-time"><svg class="dial" viewBox="0 0 44 24" aria-hidden="true"><path class="arcl" d="M3 22A19 19 0 0 1 41 22M1 22H43"/><g class="arm" data-arrive="dial" style="--da:88deg"><circle class="sundot" cx="22" cy="3" r="3.2"/></g></svg><span class="tv">5:35 PM</span></p><p class="ev-vl">Venue</p><p class="ev-venue">Chhattarpur Farm,<br>Nagpur–Bhandara–Jabalpur<br>Outer Ring Road,<br>Nagpur, Maharashtra</p><p class="ev-extra">Swaruchi Bhoj: right after the wedding</p>
       <p class="ev-acts"><a class="ta" data-maps href="https://www.google.com/maps/search/?api=1&amp;query=Chhattarpur+Farm%2C+Nagpur" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Directions</a></p>
       <button class="btn" type="button" data-ics><svg aria-hidden="true"><use href="#i-cal"/></svg>Add to Calendar</button>
     </div>
-    <div class="stand st-cw"><picture><source type="image/avif" srcset="assets/flow/couple-wedding-480.avif 480w, assets/flow/couple-wedding-800.avif 800w" sizes="(min-width:1024px) 210px, 38vw"><img class="a-cwedding figure" src="assets/flow/couple-wedding-800.webp" srcset="assets/flow/couple-wedding-480.webp 480w, assets/flow/couple-wedding-800.webp 800w" sizes="(min-width:1024px) 210px, 38vw" width="800" height="1446" alt="Illustration of Darshita and Rishabh at the Wedding" data-arrive loading="lazy" decoding="async"></picture><span class="ground" aria-hidden="true"></span></div>
+    <div class="stand st-cw"><picture><source type="image/avif" srcset="assets/flow/couple-wedding-480.avif 480w, assets/flow/couple-wedding-800.avif 800w" sizes="(min-width:1024px) 210px, 38vw"><img class="a-cwedding figure" src="assets/flow/couple-wedding-800.webp" srcset="assets/flow/couple-wedding-480.webp 480w, assets/flow/couple-wedding-800.webp 800w" sizes="(min-width:1024px) 210px, 38vw" width="800" height="1446" alt="Illustration of Darshita and Rishabh at the Wedding" data-arrive="rise" loading="lazy" decoding="async"></picture><span class="ground" aria-hidden="true"></span></div>
   </article>
   <div class="seam s-wv" aria-hidden="true"></div>
 </section>
@@ -811,8 +975,8 @@ html[lang=mr] .stop h3{font-size:44px}
   <div class="vrow" aria-hidden="true">
     <figure class="emb e1"><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><path class="ln" d="M4 109H156 M40 109V66 M120 109V66 M62 109V70 M98 109V70 M62 72q4.5 9 9 0t9 0 9 0 9 0 M20 66L80 24L140 66 M76 24H84 M30 58H130 M40 50H120 M50 42H110 M60 34H100 M20 66H140 M46 80h8v12h-8z M106 80h8v12h-8z"/></svg><figcaption>27 · 28</figcaption></figure>
     <figure class="emb e2"><svg viewBox="0 0 160 110" aria-hidden="true" focusable="false"><path class="ln" d="M4 109H156 M44 109V62H116V109 M38 62H122 M68 109V88A12 12 0 0 1 92 88V109 M49 62V46 M63 62V46 M45 46Q56 26 67 46 M45 46H67 M56 30V22 M97 62V46 M111 62V46 M93 46Q104 26 115 46 M93 46H115 M104 30V22"/></svg><figcaption>29 · 30</figcaption></figure>
-    <svg class="lane lm" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="ln a" pathLength="1" d="M0 0C0 10 20 13 120 13L360 13C520 13 520 38 640 38L820 38C960 38 1000 34 1000 24"/><path class="ln b" pathLength="1" d="M0 0C0 10 20 13 120 13L360 13C520 13 520 38 640 38L820 38C960 38 1000 34 1000 24"/></svg>
-    <svg class="lane ld" viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="ln a" pathLength="1" d="M0 0C0 12 20 14 120 14L300 14C460 14 460 134 620 134L760 134C940 134 1000 140 1000 120"/><path class="ln b" pathLength="1" d="M0 0C0 12 20 14 120 14L300 14C460 14 460 134 620 134L760 134C940 134 1000 140 1000 120"/></svg>
+    <svg class="lane lm" data-arrive-group data-arrive="draw" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="ln a" pathLength="1" d="M0 0C0 10 20 13 120 13L360 13C520 13 520 38 640 38L820 38C960 38 1000 34 1000 24"/><path class="ln b" pathLength="1" d="M0 0C0 10 20 13 120 13L360 13C520 13 520 38 640 38L820 38C960 38 1000 34 1000 24"/></svg>
+    <svg class="lane ld" data-arrive-group data-arrive="draw" viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="ln a" pathLength="1" d="M0 0C0 12 20 14 120 14L300 14C460 14 460 134 620 134L760 134C940 134 1000 140 1000 120"/><path class="ln b" pathLength="1" d="M0 0C0 12 20 14 120 14L300 14C460 14 460 134 620 134L760 134C940 134 1000 140 1000 120"/></svg>
   </div>
   <div class="stops">
     <div class="stop">
@@ -855,7 +1019,7 @@ html[lang=mr] .stop h3{font-size:44px}
 
 <!-- ===== 7 GODHULI CLOSE: three bands ===== -->
 <footer id="footer" data-bar="RSVP" data-arrive-group aria-labelledby="footerH">
-  <div class="seam s-fc" aria-hidden="true"><picture><source type="image/avif" srcset="assets/flow/blossom-branch-240.avif 240w, assets/flow/blossom-branch-480.avif 480w, assets/flow/blossom-branch-640.avif 640w" sizes="30vw"><img class="spray" src="assets/flow/blossom-branch-640.webp" srcset="assets/flow/blossom-branch-240.webp 240w, assets/flow/blossom-branch-480.webp 480w, assets/flow/blossom-branch-640.webp 640w" sizes="30vw" width="640" height="338" alt="" data-arrive loading="lazy" decoding="async"></picture></div>
+  <div class="seam s-fc" aria-hidden="true"><picture><source type="image/avif" srcset="assets/flow/blossom-branch-240.avif 240w, assets/flow/blossom-branch-480.avif 480w, assets/flow/blossom-branch-640.avif 640w" sizes="30vw"><img class="spray" src="assets/flow/blossom-branch-640.webp" srcset="assets/flow/blossom-branch-240.webp 240w, assets/flow/blossom-branch-480.webp 480w, assets/flow/blossom-branch-640.webp 640w" sizes="30vw" width="640" height="338" alt="" data-arrive="fade" loading="lazy" decoding="async"></picture></div>
   <div class="band1">
     <p class="f-bo">With Best Wishes and Blessings</p>
     <h2 class="f-names" id="footerH"><span>Darshita <span class="amp">&amp;</span> Rishabh</span></h2>
@@ -867,16 +1031,16 @@ html[lang=mr] .stop h3{font-size:44px}
   </div>
   <div class="band2" aria-hidden="true"><svg class="sil" viewBox="0 0 400 70" preserveAspectRatio="xMidYMax meet"><path d="M0 70 V66 H110 V44 H160 V66 H170 V30 H250 V66 H262 V48 H292 V66 H400 V70Z M126 44 Q140 24 154 44Z M180 30 Q210 -4 240 30Z M140 24 V12 M210 -4 V-14 M265 48 Q276 32 287 48Z" fill="#5B4A78"/></svg></div>
   <div class="band3">
-    <div class="pool" id="pool" aria-hidden="true">
-      <picture><source type="image/avif" srcset="assets/flow/pool-800.avif 800w, assets/flow/pool-1600.avif 1600w, assets/flow/pool-2400.avif 2400w" sizes="(min-width:1024px) 100vw, 100vw"><img class="pool-img" src="assets/flow/pool-800.webp" srcset="assets/flow/pool-800.webp 800w, assets/flow/pool-1600.webp 1600w, assets/flow/pool-2400.webp 2400w" sizes="(min-width:1024px) 100vw, 100vw" width="2400" height="579" alt="" data-arrive loading="lazy" decoding="async"></picture>
-      <picture><source type="image/avif" srcset="assets/flow/lotus-160.avif 160w, assets/flow/lotus-320.avif 320w" sizes="96px"><img class="lot l1" src="assets/flow/lotus-320.webp" srcset="assets/flow/lotus-160.webp 160w, assets/flow/lotus-320.webp 320w" sizes="96px" width="320" height="226" alt="" data-arrive loading="lazy" decoding="async"></picture>
-      <picture><source type="image/avif" srcset="assets/flow/lotus-160.avif 160w, assets/flow/lotus-320.avif 320w" sizes="70px"><img class="lot l2" src="assets/flow/lotus-320.webp" srcset="assets/flow/lotus-160.webp 160w, assets/flow/lotus-320.webp 320w" sizes="70px" width="320" height="226" alt="" data-arrive loading="lazy" decoding="async"></picture>
+    <div class="pool" id="pool" data-arrive-group aria-hidden="true">
+      <picture><source type="image/avif" srcset="assets/flow/pool-800.avif 800w, assets/flow/pool-1600.avif 1600w, assets/flow/pool-2400.avif 2400w" sizes="(min-width:1024px) 100vw, 100vw"><img class="pool-img" src="assets/flow/pool-800.webp" srcset="assets/flow/pool-800.webp 800w, assets/flow/pool-1600.webp 1600w, assets/flow/pool-2400.webp 2400w" sizes="(min-width:1024px) 100vw, 100vw" width="2400" height="579" alt="" data-arrive="fade" loading="lazy" decoding="async"></picture>
+      <picture><source type="image/avif" srcset="assets/flow/lotus-160.avif 160w, assets/flow/lotus-320.avif 320w" sizes="96px"><img class="lot l1" src="assets/flow/lotus-320.webp" srcset="assets/flow/lotus-160.webp 160w, assets/flow/lotus-320.webp 320w" sizes="96px" width="320" height="226" alt="" data-arrive="fade" loading="lazy" decoding="async"></picture>
+      <picture><source type="image/avif" srcset="assets/flow/lotus-160.avif 160w, assets/flow/lotus-320.avif 320w" sizes="70px"><img class="lot l2" src="assets/flow/lotus-320.webp" srcset="assets/flow/lotus-160.webp 160w, assets/flow/lotus-320.webp 320w" sizes="70px" width="320" height="226" alt="" data-arrive="fade" loading="lazy" decoding="async"></picture>
       <div id="diyas">
-      <span class="diya" style="--x:9%" data-arrive><picture><source type="image/avif" srcset="assets/flow/diya-96.avif 96w, assets/flow/diya-160.avif 160w" sizes="52px"><img src="assets/flow/diya-160.webp" srcset="assets/flow/diya-96.webp 96w, assets/flow/diya-160.webp 160w" sizes="52px" width="160" height="120" alt="" loading="lazy" decoding="async"></picture><i class="flame"></i><i class="halo"></i></span>
-      <span class="diya" style="--x:28%" data-arrive><picture><source type="image/avif" srcset="assets/flow/diya-96.avif 96w, assets/flow/diya-160.avif 160w" sizes="52px"><img src="assets/flow/diya-160.webp" srcset="assets/flow/diya-96.webp 96w, assets/flow/diya-160.webp 160w" sizes="52px" width="160" height="120" alt="" loading="lazy" decoding="async"></picture><i class="flame"></i><i class="halo"></i></span>
-      <span class="diya" style="--x:50%" data-arrive><picture><source type="image/avif" srcset="assets/flow/diya-96.avif 96w, assets/flow/diya-160.avif 160w" sizes="52px"><img src="assets/flow/diya-160.webp" srcset="assets/flow/diya-96.webp 96w, assets/flow/diya-160.webp 160w" sizes="52px" width="160" height="120" alt="" loading="lazy" decoding="async"></picture><i class="flame"></i><i class="halo"></i></span>
-      <span class="diya" style="--x:72%" data-arrive><picture><source type="image/avif" srcset="assets/flow/diya-96.avif 96w, assets/flow/diya-160.avif 160w" sizes="52px"><img src="assets/flow/diya-160.webp" srcset="assets/flow/diya-96.webp 96w, assets/flow/diya-160.webp 160w" sizes="52px" width="160" height="120" alt="" loading="lazy" decoding="async"></picture><i class="flame"></i><i class="halo"></i></span>
-      <span class="diya" style="--x:91%" data-arrive><picture><source type="image/avif" srcset="assets/flow/diya-96.avif 96w, assets/flow/diya-160.avif 160w" sizes="52px"><img src="assets/flow/diya-160.webp" srcset="assets/flow/diya-96.webp 96w, assets/flow/diya-160.webp 160w" sizes="52px" width="160" height="120" alt="" loading="lazy" decoding="async"></picture><i class="flame"></i><i class="halo"></i></span>
+      <span class="diya" style="--x:9%;--k:0"><picture><source type="image/avif" srcset="assets/flow/diya-96.avif 96w, assets/flow/diya-160.avif 160w" sizes="52px"><img src="assets/flow/diya-160.webp" srcset="assets/flow/diya-96.webp 96w, assets/flow/diya-160.webp 160w" sizes="52px" width="160" height="120" alt="" loading="lazy" decoding="async"></picture><i class="flame" data-arrive="light"></i><i class="halo" data-arrive="light"></i></span>
+      <span class="diya" style="--x:28%;--k:1"><picture><source type="image/avif" srcset="assets/flow/diya-96.avif 96w, assets/flow/diya-160.avif 160w" sizes="52px"><img src="assets/flow/diya-160.webp" srcset="assets/flow/diya-96.webp 96w, assets/flow/diya-160.webp 160w" sizes="52px" width="160" height="120" alt="" loading="lazy" decoding="async"></picture><i class="flame" data-arrive="light"></i><i class="halo" data-arrive="light"></i></span>
+      <span class="diya" style="--x:50%;--k:2"><picture><source type="image/avif" srcset="assets/flow/diya-96.avif 96w, assets/flow/diya-160.avif 160w" sizes="52px"><img src="assets/flow/diya-160.webp" srcset="assets/flow/diya-96.webp 96w, assets/flow/diya-160.webp 160w" sizes="52px" width="160" height="120" alt="" loading="lazy" decoding="async"></picture><i class="flame" data-arrive="light"></i><i class="halo" data-arrive="light"></i></span>
+      <span class="diya" style="--x:72%;--k:3"><picture><source type="image/avif" srcset="assets/flow/diya-96.avif 96w, assets/flow/diya-160.avif 160w" sizes="52px"><img src="assets/flow/diya-160.webp" srcset="assets/flow/diya-96.webp 96w, assets/flow/diya-160.webp 160w" sizes="52px" width="160" height="120" alt="" loading="lazy" decoding="async"></picture><i class="flame" data-arrive="light"></i><i class="halo" data-arrive="light"></i></span>
+      <span class="diya" style="--x:91%;--k:4"><picture><source type="image/avif" srcset="assets/flow/diya-96.avif 96w, assets/flow/diya-160.avif 160w" sizes="52px"><img src="assets/flow/diya-160.webp" srcset="assets/flow/diya-96.webp 96w, assets/flow/diya-160.webp 160w" sizes="52px" width="160" height="120" alt="" loading="lazy" decoding="async"></picture><i class="flame" data-arrive="light"></i><i class="halo" data-arrive="light"></i></span>
       </div>
     </div>
     <div class="dark">
@@ -893,7 +1057,7 @@ html[lang=mr] .stop h3{font-size:44px}
 </footer>
 </div>
 
-<div id="indexSheet" role="dialog" aria-modal="true" aria-label="Chapters" hidden>
+<div id="indexSheet" role="dialog" aria-modal="true" aria-label="Chapters" hidden inert>
   <div class="scrim"></div>
   <div class="pan">
     <div class="sh"><h2>Chapters</h2><button type="button" class="close" id="sheetClose">Close</button></div>
@@ -982,8 +1146,10 @@ const CORE = {
   pinProgress(top, wrapH, stageH) { const span = wrapH - stageH; return span <= 0 ? 0 : Math.min(1, Math.max(0, -top / span)); },
   pinFrame(p) {
     const r = (a, b) => Math.min(1, Math.max(0, (p - a) / (b - a))), s = (t) => t * t * (3 - 2 * t);
-    const t1 = s(r(0, .3)), tx = s(r(.08, .3)), c = s(r(.28, .45));
-    return { branch: 1 - t1, urn: 1 - t1, text: 1 - tx, couple: 1 - c, coupleScale: 1 + .04 * c, tree: 1 - c, petals: 1 - c, skyline: 1 - c, floor: 1 - c, skylineScale: 1, floorScale: 1, pillars: s(r(.45, .6)), arches: s(r(.55, .7)), arcScale: .667 + .333 * s(r(.7, 1)), paperArch: s(r(.72, .88)), paperStage: s(r(.85, 1)) };
+    // motion-design 4.3 with ruling 39: branch and urn travel over 0-.30 and are gone by .30; the hero text fades over .08-.30 with no movement;
+    // couple, far tree, petals, skyline and floor line all fade over .28-.45 (no scale on skyline or floor); then the arcade draws
+    const mv = s(r(0, .3)), gone = s(r(.2, .3)), tx = s(r(.08, .3)), c = s(r(.28, .45));
+    return { branch: 1 - gone, branchMove: mv, urn: 1 - gone, urnMove: mv, text: 1 - tx, couple: 1 - c, coupleScale: 1 + .04 * c, tree: 1 - c, petals: 1 - c, skyline: 1 - c, floor: 1 - c, skylineScale: 1, floorScale: 1, pillars: s(r(.45, .6)), arches: s(r(.55, .7)), arcScale: .667 + .333 * s(r(.7, 1)), paperArch: s(r(.72, .88)), paperStage: s(r(.85, 1)) };
   },
   drapeStartAngle(L) { return -Math.atan(8 / L) * 180 / Math.PI; },
   lowfx(o) {
@@ -1106,14 +1272,159 @@ const MUSIC = (() => {
   return { gesture: () => first({ quick: true }), verse };
 })();
 
-/* ===== OPENING (the whole #gate layer is the tap target; music starts synchronously inside the tap) ===== */
+/* ===== MOTION (motion-design 3.2 arrival engine, 4.3 hero pin, 5.3 jumps, 6.3 low-power mode, 6.4 failure fallbacks) =====
+   html.mo (set in <head>: JS on, no reduced motion) is the only thing that hides a layer before its gesture. */
+const MO = root.classList.contains('mo'), HAS_IO = 'IntersectionObserver' in window;
 const page = $('#page'), gate = $('#gate'), openBtn = $('#openBtn'), heroH1 = $('#h1');
-let gateReady = false, gateOpened = false, pending = false;
+const hero = $('#hero'), stage = $('.stage', hero), GROUPS = $$('[data-arrive-group]');
+// low-power mode: saveData / deviceMemory now, the 10-frame probe a moment after load (6.3)
+const lowStatic = { saveData: !!(navigator.connection && navigator.connection.saveData), deviceMemory: navigator.deviceMemory, cores: navigator.hardwareConcurrency };
+if (CORE.lowfx(lowStatic)) root.classList.add('lowfx');
+if (!(window.CSS && CSS.registerProperty && CSS.supports && (CSS.supports('mask-image', 'radial-gradient(#000,#000)') || CSS.supports('-webkit-mask-image', 'radial-gradient(#000,#000)')))) root.classList.add('nowash');
+if (MO) setTimeout(() => {
+  const fd = []; let lt = 0;
+  const probe = (t) => { if (lt) fd.push(t - lt); lt = t; if (fd.length < 10) requestAnimationFrame(probe); else if (CORE.lowfx(Object.assign({ frameDeltas: fd }, lowStatic))) root.classList.add('lowfx'); };
+  requestAnimationFrame(probe);
+}, 300);
+
+// groups own the [data-arrive] elements whose closest group they are; a failed image is hidden and its chapter is complete without it
+const owned = new Map(GROUPS.map((g) => [g, []]));
+$$('[data-arrive]').forEach((el) => { const g = el.closest('[data-arrive-group]'); if (g) owned.get(g).push(el); });
+$$('img').forEach((i) => { const hide = () => { i.hidden = true; }; i.addEventListener('error', hide); if (i.complete && i.currentSrc && i.naturalWidth === 0) hide(); });
+const decoded = new WeakSet();
+const imgsOf = (el) => (el.tagName === 'IMG' ? [el] : $$('img', el));
+function decodeGroup(g) {
+  (owned.get(g) || []).forEach((el) => imgsOf(el).forEach((img) => {
+    if (decoded.has(img)) return;
+    if (img.loading === 'lazy') img.loading = 'eager';
+    if (img.decode) img.decode().then(() => decoded.add(img), () => {}); else decoded.add(img);
+  }));
+}
+// .on starts every gesture in the group once. instant = jumps and late rasters: end state, no motion (data-instant stops the transitions)
+function arrive(g, instant) {
+  if (!g || g.classList.contains('on')) return;
+  const els = owned.get(g) || [];
+  if (instant) els.forEach((e) => e.setAttribute('data-instant', ''));
+  else if (g !== hero && g.getBoundingClientRect().top < innerHeight * .4) g.classList.add('fast');   // arrived late: offsets /3, travel halved
+  g.classList.add('on'); els.forEach((e) => e.classList.add('on'));
+  if (instant) requestAnimationFrame(() => requestAnimationFrame(() => els.forEach((e) => { e.removeAttribute('data-instant'); e.classList.add('done'); })));
+  else { decodeGroup(g); setTimeout(() => els.forEach((e) => { if (imgsOf(e).some((i) => !i.hidden && !decoded.has(i))) e.setAttribute('data-instant', ''); }), 600); }
+}
+const arriveUpTo = (t) => GROUPS.forEach((g) => { if (g === t || (g.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)) arrive(g, true); });
+if (MO && HAS_IO) {
+  const aio = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { aio.unobserve(en.target); arrive(en.target); } }), { rootMargin: '0px 0px -18% 0px', threshold: 0 });
+  const dio = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { dio.unobserve(en.target); decodeGroup(en.target); } }), { rootMargin: '150% 0px' });
+  GROUPS.forEach((g) => { if (g !== hero) aio.observe(g); dio.observe(g); });
+}
+// will-change leaves with the end of the transition; the wash mask leaves with it
+document.addEventListener('transitionend', (e) => {
+  const t = e.target; if (!t || t.nodeType !== 1 || !t.matches('[data-arrive].on')) return;
+  if (e.propertyName === '--wash') t.classList.add('washed');
+  requestAnimationFrame(() => { if (!t.getAnimations().some((a) => a.playState === 'running')) t.classList.add('done'); });
+});
+// the Sangeet stars twinkle only while that chapter is on screen
+{ const sg = $('#ev-sangeet'); if (sg && HAS_IO) new IntersectionObserver((es) => sg.classList.toggle('live', es[0].isIntersecting)).observe(sg); }
+// per-asset gestures from the anchors: dial arms from CORE.dialAngle, the drape's start angle (A18, with a fade-only fallback), one wing fold each (only if the body anchor is centred)
+{
+  const cs = getComputedStyle(root), ax = (k) => parseFloat(cs.getPropertyValue('--ax-' + k));
+  $$('.dial .arm').forEach((arm) => { const t = arm.closest('article') && $('time', arm.closest('article')); if (t) arm.style.setProperty('--da', CORE.dialAngle((t.getAttribute('datetime') || '').slice(11, 16)) + 'deg'); });
+  const dr = $('.a-drape');
+  if (dr) {
+    const tx = ax('drape-diag-tie-0-x'), ty = ax('drape-diag-tie-0-y'), fx = ax('drape-diag-freeEnd-0-x'), fy = ax('drape-diag-freeEnd-0-y');
+    if ([tx, ty, fx, fy].some(isNaN)) dr.setAttribute('data-arrive', 'fade');
+    else {
+      const upd = () => { const W = dr.offsetWidth, H = dr.offsetHeight, L = Math.hypot((tx - fx) * W, (fy - ty) * H); if (L > 0) dr.style.setProperty('--dr', CORE.drapeStartAngle(L).toFixed(3) + 'deg'); };
+      upd(); addEventListener('resize', upd); dr.addEventListener('load', upd);
+    }
+  }
+  $$('.a-bfly').forEach((b, i) => {
+    const x = ax('butterfly-' + (i ? 'b' : 'a') + '-body-0-x');
+    if (Math.abs(x - .5) <= .005) { b.classList.add('fold'); b.style.setProperty('--fd', (1500 + 300 * i) + 'ms'); b.style.transformOrigin = x * 100 + '% 50%'; }
+  });
+}
+
+/* ----- opening draw: the floor line and the palace skyline (4.1) ----- */
+const drawEls = $$('#hero .floorline .ln, #hero .skyline .ln');
+let drawDone = !MO || root.classList.contains('dwn');
+function startDraw() {
+  if (drawDone) return;
+  try {
+    const sc = (svg) => { const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal, sx = r.width / vb.width, sy = r.height / vb.height; return svg.preserveAspectRatio.baseVal.align === 1 ? sx : Math.min(sx, sy); };
+    const fl = $('#hero .floorline'), sk = $('#hero .skyline'), plan = [], fp = $('.ln', fl);
+    plan.push([fp, 0, CORE.drawDuration(fp.getTotalLength() * sc(fl))]);
+    const ss = sc(sk), paths = $$('.ln', sk), base = paths.filter((p) => /^M0 138 H400/.test(p.getAttribute('d')))[0] || paths[paths.length - 1];
+    plan.push([base, 200, CORE.drawDuration(base.getTotalLength() * ss)]);
+    paths.filter((p) => p !== base).sort((a, b) => a.getBBox().x - b.getBBox().x).forEach((p, i) => plan.push([p, 450 + 60 * i, CORE.drawDuration(p.getTotalLength() * ss)]));
+    plan.forEach(([p, d, ms]) => { p.style.transition = 'stroke-dashoffset ' + ms + 'ms var(--m-draw) ' + d + 'ms'; });
+    root.classList.add('dwn');
+    setTimeout(() => { drawDone = true; plan.forEach(([p]) => { p.style.transition = ''; }); try { sessionStorage.setItem('dr-drawn', '1'); } catch (e) {} }, Math.max(...plan.map(([, d, ms]) => d + ms)) + 50);
+  } catch (e) { drawDone = true; root.classList.add('dwn'); }   // getTotalLength failed: the lines are simply printed
+}
+function snapDraw() {
+  if (drawDone) return;
+  drawDone = true; drawEls.forEach((p) => { p.style.transition = 'none'; }); root.classList.add('dwn');
+  try { sessionStorage.setItem('dr-drawn', '1'); } catch (e) {}
+}
+if (MO) requestAnimationFrame(() => requestAnimationFrame(startDraw));
+
+/* ----- hero pass-through: #hero is a 180svh wrapper, its stage is sticky; one rAF loop while it is in view (4.3) ----- */
+const arc = $('.arc', hero), parch = $('.parch', hero), pfull = $('.pfull', hero);
+const HL = { tree: $('.tree', hero), urn: $('.urn', hero), cpl: $('.cpl', hero), petals: $('.petals', hero), branch: $('.branch', hero), sky: $('.skyline', hero), floor: $('.floorline', hero) };
+let lastP = -1, lastY = -1, heroIn = false, pinRaf = 0;
+const pinActive = () => MO && getComputedStyle(stage).position === 'sticky';
+function buildArcade() {
+  if (!pinActive()) return;
+  const W = stage.clientWidth, H = stage.clientHeight; if (!W || !H) return;
+  const sr = stage.getBoundingClientRect(); let x1, x2;
+  try { const hl = $$('#invite .arcade-hairline'), a = hl[0].getBoundingClientRect(), b = hl[1].getBoundingClientRect(); x1 = (a.left + a.right) / 2 - sr.left; x2 = (b.left + b.right) / 2 - sr.left; } catch (e) {}
+  if (!(x2 - x1 > 40)) { const g = parseFloat(getComputedStyle($('#invite')).paddingLeft) || 16; x1 = g / 2; x2 = W - g / 2; }   // cannot measure the hairlines: pillars at gutter / 2
+  const w = x2 - x1, yc = H * .4, ya = H * .1, rx = w / 2, ry = yc - ya, xs = [x1 - w, x1, x2, x2 + w];
+  const P = (c, d) => '<path class="' + c + '" pathLength="1" d="' + d + '"/>';
+  let s = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" stroke-width="' + (innerWidth >= 1024 ? 2 : 1.5) + '" focusable="false">';
+  xs.forEach((x) => { s += P('pil', 'M' + x + ' ' + H + 'V' + yc); });
+  [-1, 0, 1].forEach((k) => { const l = x1 + k * w, r = l + w, m = l + w / 2; s += P('arch', 'M' + l + ' ' + yc + 'A' + rx + ' ' + ry + ' 0 0 1 ' + m + ' ' + ya) + P('arch', 'M' + r + ' ' + yc + 'A' + rx + ' ' + ry + ' 0 0 0 ' + m + ' ' + ya); });
+  xs.forEach((x) => { s += P('cap', 'M' + (x - 6) + ' ' + yc + 'H' + (x + 6)); });
+  $$('svg', arc).forEach((e) => e.remove());
+  arc.insertAdjacentHTML('afterbegin', s + '</svg>');
+  const h = H - ya;
+  parch.style.cssText = 'left:' + x1 + 'px;top:' + ya + 'px;width:' + w + 'px;height:' + h + 'px;clip-path:path("M0 ' + h + 'V' + ry + 'A' + rx + ' ' + ry + ' 0 0 1 ' + w + ' ' + ry + 'V' + h + 'Z")';
+  lastP = -1; lastY = -1;
+}
+function clearPin() {
+  Object.values(HL).forEach((e) => { e.style.opacity = ''; e.style.transform = ''; });
+  stage.style.removeProperty('--tx'); stage.classList.remove('notx');
+  arc.style.transform = ''; arc.style.removeProperty('--po'); arc.style.removeProperty('--ao'); parch.style.opacity = ''; pfull.style.opacity = '';
+}
+function applyPin() {
+  const r = hero.getBoundingClientRect(), p = CORE.pinProgress(r.top, hero.offsetHeight, stage.offsetHeight);
+  if (p === lastP) return; lastP = p;
+  if (p === 0) { if (hero.classList.contains('pinned')) clearPin(); return; }
+  if (!hero.classList.contains('pinned')) { hero.classList.add('pinned'); $$('[data-arrive=wash]', hero).forEach((e) => e.classList.add('washed')); }
+  const f = CORE.pinFrame(p), pc = (v) => (v * 100).toFixed(2) + '%';
+  HL.branch.style.opacity = f.branch; HL.branch.style.transform = 'translate(' + pc(.14 * f.branchMove) + ',' + pc(-.16 * f.branchMove) + ') scale(' + (1 + .15 * f.branchMove).toFixed(4) + ')';
+  HL.urn.style.opacity = f.urn; HL.urn.style.transform = 'translate(' + pc(.28 * f.urnMove) + ',' + pc(.06 * f.urnMove) + ') scale(' + (1 + .12 * f.urnMove).toFixed(4) + ')';
+  stage.style.setProperty('--tx', f.text); stage.classList.toggle('notx', f.text === 0);
+  HL.cpl.style.opacity = f.couple; HL.cpl.style.transform = 'scale(' + f.coupleScale.toFixed(4) + ')';
+  HL.tree.style.opacity = f.tree; HL.petals.style.opacity = (.95 * f.petals).toFixed(4); HL.sky.style.opacity = f.skyline; HL.floor.style.opacity = f.floor;
+  arc.style.transform = 'scale(' + f.arcScale.toFixed(4) + ')'; arc.style.setProperty('--po', (1 - f.pillars).toFixed(4)); arc.style.setProperty('--ao', (1 - f.arches).toFixed(4));
+  parch.style.opacity = f.paperArch; pfull.style.opacity = f.paperStage;
+}
+function pinTick() { pinRaf = 0; if (!heroIn || !pinActive()) return; if (scrollY !== lastY) { lastY = scrollY; applyPin(); } pinRaf = requestAnimationFrame(pinTick); }
+function startPin() { if (heroIn && !pinRaf && pinActive()) { lastY = -1; pinRaf = requestAnimationFrame(pinTick); } }
+if (MO && HAS_IO) new IntersectionObserver((es) => { heroIn = es[0].isIntersecting; startPin(); }, { threshold: 0 }).observe(hero);
+{ let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (pinActive()) { buildArcade(); startPin(); } else clearPin(); }, 120); }); }
+addEventListener('load', buildArcade); buildArcade();
+
+/* ===== OPENING (the whole #gate layer is the tap target; music starts synchronously inside the tap) ===== */
+let gateReady = false, gateOpened = false, pending = false, readyAt = false;
 page.inert = true;
-function markReady() {
-  if (gateReady) return;
-  gateReady = true; gate.classList.add('ready'); openBtn.removeAttribute('aria-disabled');
-  if (pending) openGate(); else { try { openBtn.focus({ preventScroll: true }); } catch (e) {} }
+function markReady() {   // the button appears at max(ready, 700 ms) (CORE.buttonAppearsAt)
+  if (readyAt) return; readyAt = true;
+  const t0 = performance.now(), wait = CORE.buttonAppearsAt(t0) - t0;
+  setTimeout(() => {
+    gateReady = true; gate.classList.add('ready'); openBtn.removeAttribute('aria-disabled');
+    if (pending) openGate(); else { try { openBtn.focus({ preventScroll: true }); } catch (e) {} }
+  }, Math.max(0, wait));
 }
 const fontLoads = (document.fonts && document.fonts.load) ? Promise.all([
   document.fonts.load('italic 400 48px "Bodoni Moda"'), document.fonts.load('400 48px "Bodoni Moda"'),
@@ -1123,12 +1434,19 @@ const heroDecodes = Promise.all($$('#hero img.cpl, #hero img.tree').map((i) => i
 Promise.race([Promise.all([fontLoads, heroDecodes]), new Promise((r) => setTimeout(r, 3500))]).then(markReady).catch(markReady);
 function openGate() {
   if (gateOpened) return;
-  if (!gateReady) { pending = true; return; }
+  if (!gateReady) { pending = true; return; }   // a tap before ready: music already started inside the tap, the opening follows when ready arrives
   gateOpened = true;
-  gate.remove(); page.inert = false;
-  root.classList.remove('locked'); root.classList.add('opened');
-  if (RM) MUSIC.verse(); else setTimeout(MUSIC.verse, 900);
-  try { heroH1.focus({ preventScroll: true }); } catch (e) {}
+  snapDraw();
+  root.classList.add('opened'); gate.classList.add('opening');
+  if (MO && HAS_IO) arrive(hero); else GROUPS.forEach((g) => arrive(g, true));   // no IntersectionObserver (or no motion): every group is in its end state
+  const finish = () => {
+    gate.remove(); page.inert = false; root.classList.remove('locked');
+    try { heroH1.focus({ preventScroll: true }); } catch (e) {}
+    buildArcade();
+    if (location.hash.length > 1) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) jumpTo(t, false); }
+  };
+  if (RM) { finish(); MUSIC.verse(); root.classList.add('nav-in'); } else { setTimeout(finish, 200); setTimeout(MUSIC.verse, 900); setTimeout(() => root.classList.add('nav-in'), 900); }
+  setTimeout(() => { if (!hero.classList.contains('pinned')) $$('[data-arrive=wash]', hero).forEach((e) => e.classList.add('washed')); }, 1900);
 }
 gate.addEventListener('click', () => { MUSIC.gesture(); openGate(); });
 
@@ -1139,10 +1457,18 @@ function currentChapter() {
   for (const e of chapters) if (e.getBoundingClientRect().top <= line) c = e;
   return c;
 }
-let shownId = null;
+let shownId = null, lblT = 0;
+barLabel.addEventListener('animationend', () => barLabel.classList.remove('dip'));
+function setBarLabel(txt) {   // the label dips 1 > 0 > 1 over 160 ms and changes at the bottom; no sliding text
+  if (barLabel.textContent === txt) return;
+  clearTimeout(lblT);
+  if (RM || !gateOpened) { barLabel.textContent = txt; return; }
+  barLabel.classList.remove('dip'); void barLabel.offsetWidth; barLabel.classList.add('dip');
+  lblT = setTimeout(() => { barLabel.textContent = txt; }, 80);
+}
 function updateNav() {
   const c = currentChapter(); if (!c || c.id === shownId) return;
-  shownId = c.id; barLabel.textContent = CORE.barLabel(c);
+  shownId = c.id; setBarLabel(CORE.barLabel(c));
   $$('[data-nav]').forEach((a) => { const on = a.dataset.nav.split(' ').includes(c.id); if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
 }
 if ('IntersectionObserver' in window) {
@@ -1159,8 +1485,9 @@ placeSnd();
 // index sheet
 const sheetClose = $('#sheetClose');
 const sheetFocusables = () => $$('a[href], button', sheet).filter((e) => !e.closest('[hidden]'));
-function openSheet() { sheet.hidden = false; page.inert = true; sheetClose.focus(); }
-function closeSheet() { if (sheet.hidden) return; sheet.hidden = true; page.inert = false; indexBtn.focus({ preventScroll: true }); }
+const setSheet = (open) => { sheet.hidden = !open; sheet.inert = !open; };   // closed = hidden + inert: the 200 ms slide-out never leaves a focusable control behind
+function openSheet() { setSheet(true); page.inert = true; sheetClose.focus(); }
+function closeSheet() { if (sheet.hidden) return; setSheet(false); page.inert = false; indexBtn.focus({ preventScroll: true }); }
 indexBtn.addEventListener('click', openSheet);
 sheetClose.addEventListener('click', closeSheet);
 $('.scrim', sheet).addEventListener('click', closeSheet);
@@ -1171,12 +1498,16 @@ sheet.addEventListener('keydown', (e) => {
   if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
-// in-page jumps (sheet links, rail, strip, scroll cue)
+// in-page jumps (sheet links, rail, strip, scroll cue): every group up to the target is put in its end state first (5.3), then the page scrolls
+function jumpTo(t, smooth) {
+  if (MO && HAS_IO) arriveUpTo(t);
+  t.scrollIntoView({ behavior: RM || !smooth ? 'auto' : 'smooth', block: 'start' });
+}
 $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
   const t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return;
   e.preventDefault();
-  if (sheet.contains(a)) { sheet.hidden = true; page.inert = false; }
-  t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+  if (sheet.contains(a)) { setSheet(false); page.inert = false; }
+  jumpTo(t, true);
   if (sheet.contains(a)) { try { indexBtn.focus({ preventScroll: true }); } catch (err) {} }
 }));
 
@@ -1185,14 +1516,30 @@ const cdNum = $('#cdNum'), cdA = $('#cdA'), cdDone = $('#cdDone'), cdSr = $('#cd
 const cdHh = $('#cdHh'), cdMm = $('#cdMm'), cdSs = $('#cdSs'), cdHms = $('#cdHms'), cdU = $('#cdU'), cdSection = $('#countdown');
 let cdOnScreen = true, lastMin = -1;
 const pad2 = (v) => num(String(v).padStart(2, '0'));
+// the days numeral cross-fades (600 ms) only when its value changes; the sun follows by translateX if the digit count changes. First render and reduced motion: no fade.
+const cdB = $('#cdB'), cdSun = $('.sun', cdNum);
+let shownD = null;
+function setDays(txt) {
+  if (shownD === txt) return;
+  const first = shownD === null; shownD = txt;
+  if (first || RM || !MO) { cdA.textContent = txt; return; }
+  const wA = cdA.offsetWidth; cdB.textContent = txt;
+  const shift = cdB.offsetWidth - wA;
+  cdNum.classList.add('xf');
+  if (Math.abs(shift) > 1) { cdSun.classList.add('shift'); cdSun.style.transform = 'translateX(' + shift + 'px)'; }
+  setTimeout(() => {
+    cdNum.classList.add('nt'); cdA.textContent = txt; cdNum.classList.remove('xf'); cdSun.classList.remove('shift'); cdSun.style.transform = '';
+    cdB.textContent = ''; void cdNum.offsetWidth; cdNum.classList.remove('nt');
+  }, 620);
+}
 function renderCd(force) {
   const st = CORE.cdState(Date.now(), CONFIG.TARGET);
   if (st.state === 'done') {
     cdNum.hidden = true; cdDone.hidden = false; cdHms.hidden = true; cdU.hidden = true; $('#icsBtn').hidden = true; cdSr.textContent = '';
     return false;
   }
-  if (st.state === 'today') { cdNum.classList.add('word'); cdA.textContent = cdNum.dataset.today; cdU.hidden = true; }
-  else { cdNum.classList.remove('word'); cdA.textContent = String(st.d); cdU.hidden = false; }
+  if (st.state === 'today') { cdNum.classList.add('word'); setDays(cdNum.dataset.today); cdU.hidden = true; }
+  else { cdNum.classList.remove('word'); setDays(String(st.d)); cdU.hidden = false; }
   if (cdOnScreen || force) { cdHh.textContent = pad2(st.h); cdMm.textContent = pad2(st.m); cdSs.textContent = pad2(st.s); }
   const minKey = Math.floor(st.diff / 60000);
   if (minKey !== lastMin) { lastMin = minKey; cdSr.textContent = CORE.cdSentence(st, LANG); }
@@ -1209,10 +1556,15 @@ let floated = [], lastDiyaTap = -1e9;
 diyaBtn.addEventListener('click', () => {
   const now = performance.now(); if (now - lastDiyaTap < 250) return; lastDiyaTap = now;
   const slot = CORE.nextDiyaSlot(floated.map((f) => f.slot)), old = floated.findIndex((f) => f.slot === slot);
-  if (old > -1) { floated[old].el.remove(); floated.splice(old, 1); }
-  const el = $('.diya', diyaLayer).cloneNode(true);
-  el.classList.add('far'); el.removeAttribute('data-arrive'); el.style.setProperty('--x', FAR_X[slot] + '%');
-  diyaLayer.appendChild(el); floated.push({ slot, el });
+  if (old > -1) { const o = floated[old].el; floated.splice(old, 1); o.classList.add('gone'); setTimeout(() => o.remove(), 420); }   // the oldest fades out (400 ms) and its slot is reused
+  // a new diya is set on the far waterline at the pool's left edge, then drifts to its slot in one 6.5 s transition (5.4); at rest it is static
+  const el = $('.diya:not(.far)', diyaLayer).cloneNode(true), dy = document.createElement('span');
+  $$('[data-arrive]', el).forEach((x) => { x.removeAttribute('data-arrive'); x.classList.remove('on', 'done'); });
+  el.removeAttribute('style'); el.classList.add('far'); dy.className = 'dy';
+  while (el.firstChild) dy.appendChild(el.firstChild);
+  el.appendChild(dy); diyaLayer.appendChild(el); floated.push({ slot, el });
+  void el.offsetWidth;
+  el.classList.add('sit'); el.style.setProperty('--tx', (diyaLayer.parentNode.clientWidth * FAR_X[slot] / 100) + 'px');
   diyaStatus.textContent = ''; setTimeout(() => { diyaStatus.textContent = diyaBtn.dataset.status; }, 40);
 });
 

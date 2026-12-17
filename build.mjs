@@ -55,7 +55,7 @@ const dialAngle = (hm) => {
   for (let i = 1; i < k.length; i++) if (t <= k[i][0]) return Math.round(k[i - 1][1] + (k[i][1] - k[i - 1][1]) * (t - k[i - 1][0]) / (k[i][0] - k[i - 1][0]));
   return 90;
 };
-const dialSvg = (hm) => '<svg class="dial" viewBox="0 0 44 24" aria-hidden="true"><path class="arcl" d="M3 22A19 19 0 0 1 41 22M1 22H43"/><g class="arm" style="transform:rotate(' + dialAngle(hm) + 'deg)">' +
+const dialSvg = (hm) => '<svg class="dial" viewBox="0 0 44 24" aria-hidden="true"><path class="arcl" d="M3 22A19 19 0 0 1 41 22M1 22H43"/><g class="arm" data-arrive="' + (+hm.slice(0, 2) + +hm.slice(3) / 60 >= 18.5 ? "fade" : "dial") + '" style="--da:' + dialAngle(hm) + 'deg">' +
   (+hm.slice(0, 2) + +hm.slice(3) / 60 >= 18.5 ? '<path class="moon" d="M20.5 -1.5a4.6 4.6 0 1 0 2 8.6a3.7 3.7 0 0 1-2-8.6Z"/>' : '<circle class="sundot" cx="22" cy="3" r="3.2"/>') + "</g></svg>";
 // one event's text field (UX 3.6-3.7), written on one line so the English and Marathi versions are single unique snippets.
 // EN passes EN_DATE(...) as `date`; MR passes its printed date line as `date` (a caption) and the Devanagari numeral as `num`.
