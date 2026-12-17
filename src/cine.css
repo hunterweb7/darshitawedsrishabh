@@ -825,3 +825,5 @@ html.mo .sc-mata.cx-on .f-durga .d-ring{animation:d-ring 3.2s ease-in-out infini
   background:repeating-conic-gradient(from 0deg,rgba(255,214,120,.85) 0deg 2.5deg,rgba(255,214,120,0) 2.5deg 10deg);
   -webkit-mask:radial-gradient(closest-side,#000 10%,rgba(0,0,0,.7) 35%,transparent 70%);mask:radial-gradient(closest-side,#000 10%,rgba(0,0,0,.7) 35%,transparent 70%)}
 .sc-mata .f-durga img{filter:drop-shadow(0 0 22px rgba(255,220,130,.85)) drop-shadow(0 10px 14px rgba(80,30,30,.2))}
+/* gold names: once split into letters, only the letters carry the gold (the parent painted a ghost copy) */
+:is(#hero h1 .n1,#hero h1 .n2,#invite .c-name,#footer .f-names>span).cx-split{background:none!important;filter:none!important}

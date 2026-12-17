@@ -253,6 +253,49 @@
     setInterval(() => { b0 = null; }, 20000);   // re-centre slowly so holding the phone differently does not leave the scene off-centre
   }
 
+  /* =================== FIT: no decor or stage art over the event text, no empty gaps, at any screen size ===================
+     Hanging decor (.top) pushes the text down until it clears; the stage (couple, deity, palace) moves up or down so its
+     highest piece behind the text column starts just below the last line. Vertical positions use offsetTop (ignores the
+     parallax transforms); horizontal overlap uses the drawn boxes. */
+  const fitScenes = () => {
+    $$('.sc').forEach((sc) => {
+      const card = $('.card', sc), stage = $('.stage', sc); if (!card || !stage) return;
+      sc.style.removeProperty('--tp'); sc.style.removeProperty('--stm');
+      const kids = Array.from(card.children).filter((k) => !k.classList.contains('glow') && k.offsetHeight);
+      if (!kids.length) return;
+      const colL = Math.min(...kids.map((k) => k.getBoundingClientRect().left)), colR = Math.max(...kids.map((k) => k.getBoundingClientRect().right));
+      const over = (e, min) => { const r = e.getBoundingClientRect(); const o = Math.min(r.right, colR) - Math.max(r.left, colL); return o > Math.min(min, (colR - colL) * .3); };
+      const yIn = (e, host) => { let y = 0, n = e; while (n && n !== host) { y += n.offsetTop; n = n.offsetParent; } return y; };
+      // 1) hanging decor over the text column (corner vines excluded)
+      const top = $('.top', sc);
+      if (top) {
+        let low = 0; $$('img.ly', top).forEach((im) => { if (im.matches('.wis, .bf') || !im.offsetHeight || !over(im, 60)) return; low = Math.max(low, yIn(im, sc) + im.offsetHeight * .92); });
+        const textTop = Math.min(...kids.map((k) => yIn(k, sc))), need = low + 14 - textTop;
+        if (need > 0) sc.style.setProperty('--tp', (parseFloat(getComputedStyle(sc).paddingTop) + need).toFixed(0) + 'px');
+      }
+      // 2) the stage: its highest piece behind the text column sits a little under the last line
+      const textBot = Math.max(...kids.map((k) => yIn(k, sc) + k.offsetHeight));
+      const stTop = yIn(stage, sc); let hi = Infinity;
+      stage.querySelectorAll(':scope > picture > img.ly, :scope > .fig').forEach((e) => {
+        if (e.matches('.bf') || e.offsetWidth < 40 || !e.offsetHeight || !over(e, 40)) return;
+        let t = stTop + e.offsetTop; if (e.classList.contains('f-durga')) t -= e.offsetWidth * .3;   // her light spreads above her
+        hi = Math.min(hi, t);
+      });
+      // a painted backdrop in the sky (wedding palace): its building starts data-top of the way down the picture
+      const vista = $('.sky .w-vista', sc);
+      if (vista && vista.offsetHeight) { const f = vista.currentSrc && /wed-w/.test(vista.currentSrc) ? .14 : .27; hi = Math.min(hi, yIn(vista, sc) + vista.offsetHeight * f); }
+      if (hi === Infinity) return;
+      const gap = innerWidth < 700 ? 6 : 14, shift = textBot + gap - hi;
+      if (Math.abs(shift) > 4) sc.style.setProperty('--stm', (parseFloat(getComputedStyle(stage).marginTop) + shift).toFixed(0) + 'px');
+    });
+  };
+  let fitT = 0; const fitSoon = () => { clearTimeout(fitT); fitT = setTimeout(fitScenes, 120); };
+  // phones fire resize when the URL bar hides on scroll: refit only when the width (or a big height jump) changes
+  let fitW = innerWidth, fitH = innerHeight;
+  fitScenes(); addEventListener('resize', () => { if (innerWidth === fitW && Math.abs(innerHeight - fitH) < 160) return; fitW = innerWidth; fitH = innerHeight; fitSoon(); }, { passive: true }); addEventListener('load', fitSoon);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSoon);
+  $$('.sc .sky .w-vista').forEach((v) => v.addEventListener('load', fitSoon));
+
   /* =================== VISIBILITY + THE LOOP =================== */
   const io = new IntersectionObserver((es) => es.forEach((en) => { const s = en.target.__cx; if (!s) return; s.on = en.isIntersecting; en.target.classList.toggle('cx-on', s.on); (s.cfg.cls || []).forEach(() => {}); if (s.on) { s.timers.forEach((t) => { if (!t.next) t.next = performance.now() + rnd(t.a * 300, t.a * 1000); }); kick(); } }), { rootMargin: '10% 0px' });
   scenes.forEach((s) => { const t = s.ioHost || s.host; t.__cx = s; io.observe(t); if (s.ioHost) s.host.classList.add('cx-on'); });
