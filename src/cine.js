@@ -363,8 +363,8 @@
 
   /* =================== THE LAST PAGES: painted places on the venue cards, the palace at dusk behind the closing names =================== */
   { const st = $$('#venue .stop');
-    if (st[0]) st[0].insertAdjacentHTML('afterbegin', '<div class="v-art" aria-hidden="true">' + pic('chhatri', [300, 600], '220px', 'ly va', 600, 991) + pic('cluster-b', [300, 640], '140px', 'ly vf l', 640, 632) + pic('cluster-b', [300, 640], '140px', 'ly vf r', 640, 632) + '</div>');
-    if (st[1]) st[1].insertAdjacentHTML('afterbegin', '<div class="v-art" aria-hidden="true">' + pic('palace-w', [900, 1800], '(min-width:1024px) 480px, 90vw', 'ly va wide', 1800, 681) + pic('cluster-b', [300, 640], '140px', 'ly vf l', 640, 632) + pic('cluster-b', [300, 640], '140px', 'ly vf r', 640, 632) + '</div>'); }
+    if (st[0]) st[0].insertAdjacentHTML('afterbegin', '<div class="v-art" aria-hidden="true">' + pic('cluster-b', [300, 640], '140px', 'ly vf l', 640, 632) + pic('cluster-b', [300, 640], '140px', 'ly vf r', 640, 632) + '</div>');
+    if (st[1]) st[1].insertAdjacentHTML('afterbegin', '<div class="v-art" aria-hidden="true">' + pic('cluster-b', [300, 640], '140px', 'ly vf l', 640, 632) + pic('cluster-b', [300, 640], '140px', 'ly vf r', 640, 632) + '</div>'); }
   { const fm = $$('#families .fam'); fm.forEach((x) => x.insertAdjacentHTML('afterbegin', '<div class="f-deco" aria-hidden="true">' + pic('wisteria', [400, 800], '180px', 'ly fw l', 800, 904) + pic('wisteria', [400, 800], '180px', 'ly fw r', 800, 904) + '</div>')); }
   { const b1 = $('#footer .band1'); if (b1) b1.insertAdjacentHTML('afterbegin', '<div class="f-scene" aria-hidden="true">' + pic('hills', [1000, 2000], '110vw', 'ly fs-hills', 2000, 369) + pic('palace-w', [900, 1800, 2700], '(min-width:1024px) 90vw, 170vw', 'ly fs-pal', 2700, 1021) + pic('bougain', [300, 600], '(min-width:1024px) 20vw, 42vw', 'ly fs-bg l', 600, 1040) + pic('bougain', [300, 600], '(min-width:1024px) 20vw, 42vw', 'ly fs-bg r', 600, 1040) + pic('wisteria', [400, 800], '(min-width:1024px) 22vw, 44vw', 'ly fs-wis l', 800, 904) + pic('wisteria', [400, 800], '(min-width:1024px) 22vw, 44vw', 'ly fs-wis r', 800, 904) + '</div>'); }
 

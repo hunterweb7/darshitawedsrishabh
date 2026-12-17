@@ -668,3 +668,5 @@ html.mo #footer.cx-on .fs-wis{transform-origin:50% 0;animation:cx-leaf 6s ease-i
 
 @media (min-width:1024px){#venue .stops{grid-template-columns:1fr 1fr!important;grid-template-areas:none!important;width:auto!important}#venue .stops>*{grid-area:auto!important;width:auto!important;margin:0!important;max-width:none!important}#venue .stops>.map-card{grid-column:1/-1!important}#venue .map-frame{aspect-ratio:21/9!important}}
 
+#venue .v-art{height:64px!important}#venue .v-art .vf{bottom:auto;top:-18px}#venue .stop{padding-top:24px}
+
