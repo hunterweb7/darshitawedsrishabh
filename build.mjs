@@ -28,7 +28,10 @@ const anchorCss = () => {
   }
   return out.join(";") + ";";
 };
-const T0 = readFileSync(new URL("./src/template.html", import.meta.url), "utf8");
+// The cinematic layer (doorway opening, living scenes, parallax, text light) lives in src/cine.css + src/cine.js and is inlined here.
+const T0 = readFileSync(new URL("./src/template.html", import.meta.url), "utf8")
+  .replace("<!--@CINE_CSS-->", () => "<style id=\"cine-css\">\n" + readFileSync(new URL("./src/cine.css", import.meta.url), "utf8") + "\n</style>")
+  .replace("<!--@CINE_JS-->", () => "<script id=\"cine-js\">\n" + readFileSync(new URL("./src/cine.js", import.meta.url), "utf8") + "\n</script>");
 if (T0.split("/*@ANCHORS*/").length !== 2) { console.error("template must contain /*@ANCHORS*/ exactly once"); process.exit(1); }
 const T = T0.replace("/*@ANCHORS*/", () => anchorCss());
 const S = '<svg class="swas" aria-hidden="true"><use href="#swastika"/></svg>';
@@ -146,6 +149,7 @@ const MR = [
   ['aria-label="Wedding invitation of Darshita and Rishabh. Press Tap to Open."', 'aria-label="दर्शिता व रिषभ यांचे शुभविवाह निमंत्रण. उघडण्यासाठी टॅप करा."'],   // [T]
   ['Opening the invitation…', 'निमंत्रण उघडत आहे…'],   // [T]
   ['<span class="ot">Tap to Open</span>', '<span class="ot">उघडण्यासाठी टॅप करा</span>'],   // [T]
+  ['>Skip intro</button>', '>थेट पुढे जा</button>'],   // new EN, [T]
 
   // hero
   ['aria-label="Darshita and Rishabh">', 'aria-label="चि.सौ.कां. दर्शिता व चि. दामोधर उर्फ रिषभ">', 'all'],   // [T]

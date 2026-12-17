@@ -51,13 +51,13 @@
   --paper:#FBF7EF; --ink:#22302A; --foil:#B8893B; --foilhi:#E6C985; --pool:#2FA7A0; --pool-deep:#0F5C5A; --bou:#B0306A; --marigold:#E9A13B;
   --night:#141A38; --night2:#1E2650; --dusk:#5B4A78; --rose:#F2C7B8; --rose2:#EDBBAE; --plum:#C9839A; --deep:#2E2747;
   --f-disp:"Bodoni Moda",Georgia,serif; --f-body:"Tiro Devanagari Marathi",Georgia,serif;
-  --g:clamp(16px,5vw,28px); --rail:0px; --bar:56px;
+  --g:clamp(16px,5vw,28px); --rail:0px; --bar:56px; --ov:210px;
   color-scheme:only light;
 }
 :root{/*@ANCHORS*/}
 :root{color-scheme:only light}
 *{box-sizing:border-box;margin:0}
-html{background:var(--deep);scroll-behavior:auto}
+html{background:var(--paper);scroll-behavior:auto}
 html.locked{overflow:hidden}
 body{font-family:var(--f-body);color:var(--ink);background:var(--paper) url(assets/flow/paper-512.webp) 0 0/256px 256px;font-size:17px;line-height:1.55;padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom));overflow-x:clip;font-variant-numeric:lining-nums}
 html[lang=mr] body{line-height:1.75}
@@ -149,7 +149,7 @@ html[lang=mr] #hero .bl{font-size:15px}
 #hero .hero-sub{position:absolute;top:calc(env(safe-area-inset-top) + 82px);left:0;right:0;text-align:center;font-size:14px;font-style:italic}
 html[lang=mr] #hero .hero-sub{font-size:15px}
 #hero h1{position:absolute;left:6%;right:6%;top:15%;font-family:var(--f-disp);font-weight:400;font-style:italic;font-size:clamp(52px,15vw,72px);line-height:1.02;letter-spacing:-.01em;outline:none}
-html[lang=mr] #hero h1{font-family:var(--f-body);font-style:normal;font-size:clamp(40px,11vw,56px);line-height:1.25}
+html[lang=mr] #hero h1{font-family:var(--f-body);font-style:normal;font-size:clamp(52px,15vw,68px);line-height:1.2}
 #hero h1 .nm{display:block}
 #hero h1 .n1{text-align:left}
 #hero h1 .with{text-align:center;font-size:28px;color:var(--foil);line-height:1.1;margin:2px 0}
@@ -322,12 +322,11 @@ html[lang=mr] .ev-vl{font-size:15px}
 .ev-sangeet .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#FBF7EF;opacity:.8}
 .ev-sangeet .stars i:nth-child(3n){width:3px;height:3px;opacity:.9}
 /* -- Carnival: the one full-bleed band; umbrella behind the numeral; couple on a ground line -- */
-.ev-carnival{--sq:1;--sw:calc(24px + var(--evw) * .376 * var(--sq));--uw:min(44vw,172px);--um:38px;--ub:calc(var(--ax-umbrella-canopyRect-3) * 1.2437 * var(--uw));--sp:calc(var(--sw) + 4px + var(--ub) - var(--um));--cwid:min(46vw,240px);--ch:calc(var(--cwid) * 1.739)}
+.ev-carnival{--sq:1;--sw:calc(24px + var(--evw) * .376 * var(--sq));--uw:min(30vw,116px);--sp:calc(var(--sw) + 40px);--cwid:min(46vw,240px);--ch:calc(var(--cwid) * 1.739)}
 .ev-carnival .tf{padding:var(--sp) 38% 28px var(--g)}
-html[lang=mr] .ev-carnival{--uw:min(33vw,128px);--um:30px}
 .ev-carnival .a-swag{left:0;width:100%;height:calc(var(--evw) * var(--r) * var(--sq));z-index:3}
 .ev-carnival .a-swag.sm{top:0;--r:.249}.ev-carnival .a-swag.st{top:18px;--r:.245}.ev-carnival .a-swag.sg{top:24px;--r:.376}
-.ev-carnival .a-umb{left:calc(var(--g) - .34 * var(--uw));top:calc(var(--sp) + var(--um) - var(--ub));width:var(--uw);z-index:2}
+.ev-carnival .a-umb{right:calc(var(--g) - 4px);top:calc(var(--sw) + 4px);width:var(--uw);z-index:2}
 .ev-carnival .ltree{position:absolute;left:-9vw;width:28vw;bottom:calc((1 - var(--ax-couple-carnival-feet)) * var(--ch));z-index:1}
 .ev-carnival .ltree img{position:static;display:block;width:100%;height:auto}
 .ev-carnival .ltree i{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:radial-gradient(rgba(246,196,106,.6),rgba(246,196,106,0) 70%)}
@@ -337,8 +336,9 @@ html[lang=mr] .ev-carnival{--uw:min(33vw,128px);--um:30px}
 .ev-carnival .ltree i:nth-of-type(4){left:calc(var(--ax-lantern-tree-lanterns-3-x) * 100%);top:calc(var(--ax-lantern-tree-lanterns-3-y) * 100%)}
 .ev-carnival .ltree i:nth-of-type(5){left:calc(var(--ax-lantern-tree-lanterns-4-x) * 100%);top:calc(var(--ax-lantern-tree-lanterns-4-y) * 100%)}
 .ev-carnival .st-cc{width:var(--cwid);margin-left:auto;--feet:var(--ax-couple-carnival-feet)}
+@media (max-width:340px){html:not([lang=mr]) .ev-carnival .stamp .num{font-size:80px}.ev-carnival .stamp{gap:10px}.ev-carnival{--uw:88px}}
 /* -- Wedding: the palace behind the text (printed), a small couple on the terrace after the actions -- */
-.ev-wedding{overflow-x:clip;overflow-y:visible;--sp:112px;--bw:18vw;--cwid:min(38vw,210px);--ch:calc(var(--cwid) * 1.808);--dh:16vw;--h3h:39px;--tw:84%;--twd:11%}
+.ev-wedding{overflow-x:clip;overflow-y:visible;--sp:112px;--bw:18vw;--cwid:min(38vw,210px);--ch:calc(var(--cwid) * 1.808);--dh:16vw;--h3h:39px;--ww:36px;--tw:84%;--twd:11%}
 .ev-wedding .stamp{min-height:var(--stH)}
 .ev-wedding .tf{padding:var(--sp) calc(var(--bw) + 8px) 18px var(--g)}
 .ev-wedding .br{width:96px}
@@ -347,15 +347,20 @@ html[lang=mr] .ev-carnival{--uw:min(33vw,128px);--um:30px}
 .ev-wedding .a-bfly.fa{left:calc(var(--g) - 4px);top:calc(var(--sp) - 8px - 23px)}
 .ev-wedding .a-bfly.fb{left:calc(var(--g) + 46px);top:calc(var(--sp) - 8px - 24px)}
 .ev-wedding .st-cw{width:var(--cwid);margin-left:4%;--feet:var(--ax-couple-wedding-feet)}
+.ev-wedding .st-cw::after{content:"";position:absolute;left:-16px;right:-16px;top:calc(var(--feet) * 100%);height:9px;border:1px solid #9d7230;border-top:0;pointer-events:none}
 .palace-body{position:absolute;overflow:visible;pointer-events:none;z-index:1}
-.palace-body .pl{fill:none;stroke:#9d7230;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.palace-body .pl,.pal-win .pl{fill:none;stroke:#9d7230;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .pal-hz{left:0;width:var(--tw);top:calc(var(--sp) - 34px);height:2px}
 .pal-domes{left:var(--g);width:calc(var(--tw) - var(--g) - 8px);top:calc(var(--sp) - 52px);height:16px}
-.pal-win{left:var(--g);width:calc(var(--tw) - var(--g) - 6px);top:calc(var(--sp) + var(--stH) + 10px);height:var(--h3h)}
+/* windows: whole units only (row-reverse + wrap + a one-row height), starting 16 px after the last glyph of the h3 (--h3r is measured by script) and ending before the first tower */
+.pal-win{position:absolute;z-index:1;pointer-events:none;display:flex;flex-direction:row-reverse;flex-wrap:wrap;align-content:flex-start;overflow:hidden;left:calc(var(--h3r,calc(var(--g) + 150px)) + 16px);right:calc(100% - var(--tw) + 6px);top:calc(var(--sp) + var(--stH) + 10px);height:var(--h3h)}
+.pal-win .win{flex:none;display:block;width:var(--ww);height:var(--h3h)}
 .pal-twr{position:absolute;z-index:1;pointer-events:none;top:-34px;bottom:calc((1 - var(--ax-couple-wedding-feet)) * var(--ch));left:var(--tw);width:var(--twd)}
 .pal-twr .palace-body{left:0;width:100%}
 .pal-twr .dome{top:0;height:var(--dh)}
-.pal-twr .body{top:var(--dh);height:calc(100% - var(--dh))}
+.pal-twr .pbody{position:absolute;left:0;right:0;top:var(--dh);bottom:0;border:1px solid #9d7230;border-bottom:0;background-image:repeating-linear-gradient(180deg,#9d7230 0 1px,transparent 1px 96px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='96'%3E%3Cpath d='M12 80V36A8 8 0 0 1 28 36V80ZM16 80V38A4 4 0 0 1 24 38V80M9 80H31' fill='none' stroke='%239d7230' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:auto,40px 96px;background-repeat:no-repeat,space repeat;background-position:0 0,0 0}
+.pal-twr::after{content:"";position:absolute;left:-8px;right:-8px;bottom:0;height:10px;border:1px solid #9d7230;border-bottom:0}
+.pal-beam{display:none}
 .pal-twr.t2{display:none}
 .pal-win .wg{fill:url(#wglow)}
 .pal-win .win .pl{stroke-opacity:.6}
@@ -437,7 +442,7 @@ html[lang=mr] .f-names{font-family:var(--f-body);font-style:normal;font-size:40p
 .credit .btn{margin-top:12px}
 /* ===== desktop ===== */
 @media (min-width:1024px){
-:root{--rail:176px;--g:48px;--bar:0px}
+:root{--rail:176px;--g:48px;--bar:0px;--ov:250px}
 body{padding-bottom:0;padding-left:var(--rail);font-size:19px}
 nav.bar{display:none}
 nav.rail{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:var(--rail);background:var(--paper) url(assets/flow/paper-512.webp) 0 0/256px 256px;border-right:1px solid var(--foil);padding:22px 14px 18px;z-index:50;overflow:auto}
@@ -470,21 +475,21 @@ nav.rail .foot .snd .tip{display:none!important}
 #hero .bl{top:32px;font-size:15px}
 #hero .hero-sub{top:82px}
 #hero h1{left:0;right:0;top:15%;text-align:center;font-size:clamp(88px,8.5vw,136px);white-space:nowrap}
-html[lang=mr] #hero h1{font-size:clamp(64px,6vw,96px)}
+html[lang=mr] #hero h1{font-size:clamp(72px,7.4vw,112px)}
 #hero h1 .nm{display:inline;text-align:inherit}
 #hero h1 .with{font-size:.34em;margin:0 .35em;vertical-align:.4em}
 #hero .skyline{top:30%;height:36%;left:8%;right:8%;width:84%}
 #hero .tree{left:-3%;bottom:34%;width:20%}
 #hero .urn{right:10%;bottom:16%;width:5%;max-width:none}
 #hero .cpl{left:calc(52% - 40px);bottom:16%;height:56%}
-#hero .petals{left:30%;width:40%;bottom:13.5%}
+#hero .petals{left:30%;width:40%;bottom:15.5%}
 #hero .floorline{bottom:16%}
 #hero .branch{right:-1%;top:12%;width:16%}
-#hero .hero-date{bottom:10%;font-size:17px}
-#hero .cue{position:absolute;left:50%;transform:translateX(-50%);bottom:2svh;display:none;flex-direction:column;align-items:center;gap:4px;font-style:italic;font-size:15px;color:var(--ink);text-decoration:none;min-height:44px;min-width:44px}
+#hero .hero-date{bottom:6%;font-size:17px}
+#hero .cue{position:absolute;left:50%;transform:translateX(-50%);bottom:0;display:none;flex-direction:column;align-items:center;gap:4px;font-style:italic;font-size:15px;color:var(--ink);text-decoration:none;min-height:44px;min-width:44px}
 html:not(.js) #hero .cue,html.opened #hero .cue{display:flex}
 #hero .cue svg{width:2px;height:22px}
-#invite{padding:96px var(--g) 14vh;--H:min(48vh,480px)}
+#invite{padding:96px var(--g) 7vh;--H:min(60vh,540px)}
 #invite .arcade-hairline.l{left:calc(var(--g) + (100% - 2 * var(--g)) / 24)}#invite .arcade-hairline.r{right:calc(var(--g) + (100% - 2 * var(--g)) / 24)}
 #invite .c-req{margin-bottom:40px}
 #invite .row{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:start}
@@ -497,9 +502,13 @@ html:not(.js) #hero .cue,html.opened #hero .cue{display:flex}
 #invite .c-name{font-size:64px}
 html[lang=mr] #invite .c-name{font-size:42px}
 #invite .c-with{margin:12px 0}
-#countdown{padding:min(14vh,140px) var(--g)}
-.cd-num{font-size:clamp(180px,16vw,260px)}
-.cd-txt{margin-left:calc(50% + 12px);max-width:calc(41.667% - 12px)}
+#countdown{display:grid;grid-template-columns:var(--g) auto minmax(0,1fr);align-items:baseline;padding:min(9vh,90px) 0}
+.cd-row{display:contents}
+.cd-row .hz:first-child{grid-column:1;grid-row:1}
+.cd-row .hz:last-child{grid-column:3;grid-row:1}
+.cd-row .cd-num{grid-column:2;grid-row:1}
+.cd-num{font-size:min(40vh,360px)}
+.cd-txt{grid-column:3;grid-row:1;align-self:end;margin-bottom:28px;padding:0 var(--g) 0 40px}
 .cd-u{font-size:20px}
 .ev-lead{display:grid;grid-template-columns:5fr 7fr;gap:0 40px;align-items:end;padding:96px var(--g) 48px}
 .ev-h2{font-size:26px}
@@ -534,7 +543,7 @@ html[lang=mr] .band1 .f-names{font-size:72px}
 /* Mata: toran over cols 1-7, text in cols 2-7, Durga in cols 8-12 on the balustrade */
 .ev-mata{--tw:calc(7 * var(--col) + 144px);--th:calc(var(--tw) * .325);--sp:calc(var(--th) + 40px);--dh:min(52vh,470px);--bal:90px;min-height:calc(var(--sp) + var(--dh) * var(--ax-durga-feet) + var(--bal))}
 .ev-mata .a-toran{left:var(--g);width:var(--tw)}
-.ev-mata .tf{padding:var(--sp) 0 40px calc(var(--g) + var(--col) + 24px);width:calc(var(--g) + var(--tw))}
+.ev-mata .tf{padding:var(--sp) 0 calc(var(--bal) + 28px) calc(var(--g) + var(--col) + 24px);width:calc(var(--g) + var(--tw))}
 .ev-mata .tf>time,.ev-mata .ev-t{max-width:none}
 .ev-mata .br{left:calc(var(--g) + var(--col) + 10px);top:calc(var(--sp) - 10px);width:64px}
 .ev-mata .st-durga{left:calc(var(--g) + 7 * (var(--col) + 24px));right:auto;top:var(--sp);width:calc(5 * var(--col) + 96px);display:flex;justify-content:center}
@@ -558,22 +567,21 @@ html[lang=mr] .band1 .f-names{font-size:72px}
 .ev-sangeet .a-chand.b{left:calc(var(--g) + var(--col) + 36px - var(--chbw) / 2);width:var(--chbw)}
 .ev-sangeet .halo{left:calc(var(--g) + 6 * (var(--col) + 24px) + (3 * var(--col) + 48px) / 2);height:min(60vw,700px)}
 /* Carnival: swags across cols 1-12, text cols 4-8, lantern tree cols 1-3, couple cols 9-12 on the ground */
-.ev-carnival{--sq:.72;--uw:min(16vw,224px);--um:56px;--cwid:min(26vw,340px);min-height:calc(var(--sw) + 24px + var(--ch))}
+.ev-carnival{--sq:.72;--uw:min(12vw,144px);--cwid:min(26vw,340px);min-height:calc(var(--sw) + 24px + var(--ch))}
 .ev-carnival .tf{margin-left:calc(var(--g) + 3 * (var(--col) + 24px));width:calc(5 * var(--col) + 96px);padding:var(--sp) 0 28px}
 .ev-carnival .br{left:-14px}
-html[lang=mr] .ev-carnival{--uw:min(16vw,224px);--um:46px}
-.ev-carnival .a-umb{left:calc(var(--g) + 3 * (var(--col) + 24px) - .68 * var(--uw) - 10px)}
+.ev-carnival .a-umb{left:calc(var(--g) + 3 * (var(--col) + 24px) - var(--uw) - 30px);right:auto}
 .ev-carnival .ltree{left:var(--g);width:calc(2 * var(--col) + 24px)}
 .ev-carnival .st-cc{position:absolute;right:var(--g);bottom:0;margin:0}
 /* Wedding: palace spans cols 1-12 (verticals in cols 8-11), text cols 2-6, bloomcol col 12, couple cols 1-4 */
-.ev-wedding{--sp:150px;--h3h:55px;--dh:140px;--tw:calc(var(--g) + 7 * (var(--col) + 24px) - 12px);--cwid:min(calc(4 * var(--col) + 72px),calc(40vh / 1.808))}
+.ev-wedding{--sp:150px;--h3h:55px;--ww:51px;--dh:140px;--tw:calc(var(--g) + 7 * (var(--col) + 24px) - 12px);--cwid:min(calc(4 * var(--col) + 72px),calc(40vh / 1.808))}
 .ev-wedding .tf{padding:var(--sp) 0 40px calc(var(--g) + var(--col) + 24px);width:calc(var(--g) + 6 * (var(--col) + 24px) - 24px)}
 .ev-wedding .br{left:calc(var(--g) + var(--col) + 10px)}
 .ev-wedding .a-bfly.fa{left:calc(var(--g) + var(--col) + 20px)}
 .ev-wedding .a-bfly.fb{left:calc(var(--g) + var(--col) + 70px)}
-.ev-wedding .a-bloom{right:var(--g);width:var(--col);top:calc(var(--sp) - 20px)}
+.ev-wedding .a-bloom{right:var(--g);width:var(--col);top:calc(70px + var(--dh) + 8px)}
+.pal-beam{display:block;position:absolute;z-index:1;pointer-events:none;left:calc(var(--g) + 11 * (var(--col) + 24px) - 24px);right:0;top:calc(70px + var(--dh) + 7px);height:1px;background:#9d7230}
 .ev-wedding .st-cw{margin-left:var(--g)}
-.pal-win{left:calc(var(--g) + var(--col) + 24px);width:calc(var(--tw) - var(--g) - var(--col) - 24px)}
 .pal-twr{left:calc(var(--g) + 7 * (var(--col) + 24px));width:calc(2 * var(--col) + 24px)}
 .pal-twr.t2{display:block;left:calc(var(--g) + 9 * (var(--col) + 24px));top:70px}
 /* Venue */
@@ -659,6 +667,9 @@ html.mo.dwn :is(#hero .skyline,#hero .floorline) .ln{stroke-dasharray:1 2;stroke
   html.mo #hero .stage{position:sticky;inset:auto;top:0;left:0;right:0;height:var(--sh)}
   html.mo #hero .pfull,html.mo #hero .arc{display:block}
   html.mo #invite .arch-top{display:none}
+  /* the Letter slides up under the last ~30% of the pin: Ganesha and the invocation are in the stage before it unpins, so no scroll position is an empty screen */
+  html.mo #hero{margin-bottom:calc(var(--ov,210px) * -1)}
+  html.mo #invite .arcade-hairline{top:var(--ov,210px)}
 }
 #hero .pfull{position:absolute;inset:0;background:var(--paper) url(assets/flow/paper-512.webp) 0 0/256px 256px;opacity:0;pointer-events:none}
 #hero .arc{position:absolute;inset:0;pointer-events:none;transform-origin:50% 100%;transform:scale(.667);--po:1;--ao:1}
@@ -748,11 +759,13 @@ html.mo:not(.nav-in) nav.rail :is(a.it,.mono,.city,.foot){opacity:0}
   html .diya.far.sit{transition:opacity 200ms linear!important}
 }
 </style>
+<!--@CINE_CSS-->
 </head>
 <body>
 <!-- ===== SVG SYMBOLS (auspicious mark as printed between the names on the cards + line icons) ===== -->
 <svg class="defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
 <defs>
+  <radialGradient id="wglow"><stop offset="0" stop-color="#F6C46A" stop-opacity=".5"/><stop offset="1" stop-color="#F6C46A" stop-opacity="0"/></radialGradient>
   <symbol id="swastika" viewBox="0 0 24 24">
     <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square">
       <path d="M12 3 V21 M3 12 H21 M12 3 H20 M21 12 V20 M12 21 H4 M3 12 V4"/>
@@ -767,6 +780,25 @@ html.mo:not(.nav-in) nav.rail :is(a.it,.mono,.city,.foot){opacity:0}
 
 <!-- ===== OPENING: a transparent layer over the hero in its line-only state; the whole layer is the tap target ===== -->
 <div id="gate" role="dialog" aria-modal="true" aria-label="Wedding invitation of Darshita and Rishabh. Press Tap to Open.">
+  <div class="g-scene" aria-hidden="true">
+    <div class="g-sky"></div>
+    <picture><source type="image/avif" srcset="assets/flow/cluster-a-300.avif 300w, assets/flow/cluster-a-640.avif 640w" sizes="24vw"><img class="g-side l" src="assets/flow/cluster-a-640.webp" srcset="assets/flow/cluster-a-300.webp 300w, assets/flow/cluster-a-640.webp 640w" sizes="24vw" width="640" height="634" alt=""></picture>
+    <picture><source type="image/avif" srcset="assets/flow/cluster-a-300.avif 300w, assets/flow/cluster-a-640.avif 640w" sizes="24vw"><img class="g-side r" src="assets/flow/cluster-a-640.webp" srcset="assets/flow/cluster-a-300.webp 300w, assets/flow/cluster-a-640.webp 640w" sizes="24vw" width="640" height="634" alt="" style="scale:-1 1"></picture>
+    <picture><source type="image/avif" srcset="assets/flow/peacock-300.avif 300w, assets/flow/peacock-600.avif 600w" sizes="190px"><img class="g-peacock" src="assets/flow/peacock-600.webp" srcset="assets/flow/peacock-300.webp 300w, assets/flow/peacock-600.webp 600w" sizes="190px" width="600" height="1087" alt=""></picture>
+    <div class="g-frame">
+      <div class="g-hole">
+        <div class="g-light"></div>
+        <picture><source type="image/avif" srcset="assets/flow/palace-far-800.avif 800w, assets/flow/palace-far-1600.avif 1600w" sizes="60vh"><img class="g-vista" src="assets/flow/palace-far-800.webp" srcset="assets/flow/palace-far-800.webp 800w, assets/flow/palace-far-1600.webp 1600w" sizes="60vh" width="1600" height="477" alt=""></picture>
+        <div class="leaf l"><picture><source type="image/avif" srcset="assets/flow/door-leaf-360.avif 360w, assets/flow/door-leaf-720.avif 720w" sizes="(min-aspect-ratio:4/5) 25vh, 40vw"><img src="assets/flow/door-leaf-720.webp" srcset="assets/flow/door-leaf-360.webp 360w, assets/flow/door-leaf-720.webp 720w" sizes="(min-aspect-ratio:4/5) 25vh, 40vw" width="1000" height="2589" alt="" fetchpriority="high"></picture></div>
+        <div class="leaf r"><picture><source type="image/avif" srcset="assets/flow/door-leaf-360.avif 360w, assets/flow/door-leaf-720.avif 720w" sizes="(min-aspect-ratio:4/5) 25vh, 40vw"><img src="assets/flow/door-leaf-720.webp" srcset="assets/flow/door-leaf-360.webp 360w, assets/flow/door-leaf-720.webp 720w" sizes="(min-aspect-ratio:4/5) 25vh, 40vw" width="1000" height="2589" alt=""></picture></div>
+        <i class="g-seam"></i>
+      </div>
+      <picture><source type="image/avif" srcset="assets/flow/archframe-480.avif 480w, assets/flow/archframe-900.avif 900w, assets/flow/archframe-1530.avif 1530w" sizes="(min-aspect-ratio:4/5) 57vh, 100vw"><img class="g-arch" src="assets/flow/archframe-900.webp" srcset="assets/flow/archframe-480.webp 480w, assets/flow/archframe-900.webp 900w, assets/flow/archframe-1530.webp 1530w" sizes="(min-aspect-ratio:4/5) 57vh, 100vw" width="1530" height="2720" alt="" fetchpriority="high"></picture>
+      <div class="g-gar"></div>
+    </div>
+  </div>
+  <p class="g-names" aria-hidden="true"></p>
+  <button id="skipBtn" type="button">Skip intro</button>
   <p id="gateLoading">Opening the invitation…</p>
   <button id="openBtn" type="button" aria-disabled="true"><span class="ot">Tap to Open</span></button>
 </div>
@@ -945,14 +977,15 @@ html.mo:not(.nav-in) nav.rail :is(a.it,.mono,.city,.foot){opacity:0}
     <div class="art">
       <svg class="palace-body pal-hz" viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true"><path class="pl" d="M0 1H100"/></svg>
       <svg class="palace-body pal-domes" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path class="pl" d="M4 16A14 14 0 0 1 32 16M40 16A14 14 0 0 1 68 16M76 16A14 14 0 0 1 104 16M112 16A14 14 0 0 1 140 16M148 16A14 14 0 0 1 176 16M184 16A14 14 0 0 1 212 16M220 16A14 14 0 0 1 248 16M256 16A14 14 0 0 1 284 16"/></svg>
-      <svg class="palace-body pal-win" viewBox="0 0 432 39" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><defs><radialGradient id="wglow"><stop offset="0" stop-color="#F6C46A" stop-opacity=".5"/><stop offset="1" stop-color="#F6C46A" stop-opacity="0"/></radialGradient></defs><g class="win" style="--i:0"><circle class="wg" data-arrive="light" cx="16" cy="22" r="16"/><path class="pl" d="M6 30A10 10 0 0 1 26 30"/><path class="pl" d="M11 30A5 5 0 0 1 21 30"/></g><g class="win" style="--i:1"><circle class="wg" data-arrive="light" cx="52" cy="22" r="16"/><path class="pl" d="M42 30A10 10 0 0 1 62 30"/><path class="pl" d="M47 30A5 5 0 0 1 57 30"/></g><g class="win" style="--i:2"><circle class="wg" data-arrive="light" cx="88" cy="22" r="16"/><path class="pl" d="M78 30A10 10 0 0 1 98 30"/><path class="pl" d="M83 30A5 5 0 0 1 93 30"/></g><g class="win" style="--i:3"><circle class="wg" data-arrive="light" cx="124" cy="22" r="16"/><path class="pl" d="M114 30A10 10 0 0 1 134 30"/><path class="pl" d="M119 30A5 5 0 0 1 129 30"/></g><g class="win" style="--i:4"><circle class="wg" data-arrive="light" cx="160" cy="22" r="16"/><path class="pl" d="M150 30A10 10 0 0 1 170 30"/><path class="pl" d="M155 30A5 5 0 0 1 165 30"/></g><g class="win" style="--i:5"><circle class="wg" data-arrive="light" cx="196" cy="22" r="16"/><path class="pl" d="M186 30A10 10 0 0 1 206 30"/><path class="pl" d="M191 30A5 5 0 0 1 201 30"/></g><g class="win" style="--i:6"><circle class="wg" data-arrive="light" cx="232" cy="22" r="16"/><path class="pl" d="M222 30A10 10 0 0 1 242 30"/><path class="pl" d="M227 30A5 5 0 0 1 237 30"/></g><g class="win" style="--i:7"><circle class="wg" data-arrive="light" cx="268" cy="22" r="16"/><path class="pl" d="M258 30A10 10 0 0 1 278 30"/><path class="pl" d="M263 30A5 5 0 0 1 273 30"/></g><g class="win" style="--i:8"><circle class="wg" data-arrive="light" cx="304" cy="22" r="16"/><path class="pl" d="M294 30A10 10 0 0 1 314 30"/><path class="pl" d="M299 30A5 5 0 0 1 309 30"/></g><g class="win" style="--i:9"><circle class="wg" data-arrive="light" cx="340" cy="22" r="16"/><path class="pl" d="M330 30A10 10 0 0 1 350 30"/><path class="pl" d="M335 30A5 5 0 0 1 345 30"/></g><g class="win" style="--i:10"><circle class="wg" data-arrive="light" cx="376" cy="22" r="16"/><path class="pl" d="M366 30A10 10 0 0 1 386 30"/><path class="pl" d="M371 30A5 5 0 0 1 381 30"/></g><g class="win" style="--i:11"><circle class="wg" data-arrive="light" cx="412" cy="22" r="16"/><path class="pl" d="M402 30A10 10 0 0 1 422 30"/><path class="pl" d="M407 30A5 5 0 0 1 417 30"/></g></svg>
+      <div class="pal-win" aria-hidden="true"><svg class="win" viewBox="0 0 36 39" aria-hidden="true" style="--i:11"><circle class="wg" data-arrive="light" cx="16" cy="22" r="16"/><path class="pl" d="M6 30A10 10 0 0 1 26 30"/><path class="pl" d="M11 30A5 5 0 0 1 21 30"/></svg><svg class="win" viewBox="0 0 36 39" aria-hidden="true" style="--i:10"><circle class="wg" data-arrive="light" cx="16" cy="22" r="16"/><path class="pl" d="M6 30A10 10 0 0 1 26 30"/><path class="pl" d="M11 30A5 5 0 0 1 21 30"/></svg><svg class="win" viewBox="0 0 36 39" aria-hidden="true" style="--i:9"><circle class="wg" data-arrive="light" cx="16" cy="22" r="16"/><path class="pl" d="M6 30A10 10 0 0 1 26 30"/><path class="pl" d="M11 30A5 5 0 0 1 21 30"/></svg><svg class="win" viewBox="0 0 36 39" aria-hidden="true" style="--i:8"><circle class="wg" data-arrive="light" cx="16" cy="22" r="16"/><path class="pl" d="M6 30A10 10 0 0 1 26 30"/><path class="pl" d="M11 30A5 5 0 0 1 21 30"/></svg><svg class="win" viewBox="0 0 36 39" aria-hidden="true" style="--i:7"><circle class="wg" data-arrive="light" cx="16" cy="22" r="16"/><path class="pl" d="M6 30A10 10 0 0 1 26 30"/><path class="pl" d="M11 30A5 5 0 0 1 21 30"/></svg><svg class="win" viewBox="0 0 36 39" aria-hidden="true" style="--i:6"><circle class="wg" data-arrive="light" cx="16" cy="22" r="16"/><path class="pl" d="M6 30A10 10 0 0 1 26 30"/><path class="pl" d="M11 30A5 5 0 0 1 21 30"/></svg><svg class="win" viewBox="0 0 36 39" aria-hidden="true" style="--i:5"><circle class="wg" data-arrive="light" cx="16" cy="22" r="16"/><path class="pl" d="M6 30A10 10 0 0 1 26 30"/><path class="pl" d="M11 30A5 5 0 0 1 21 30"/></svg><svg class="win" viewBox="0 0 36 39" aria-hidden="true" style="--i:4"><circle class="wg" data-arrive="light" cx="16" cy="22" r="16"/><path class="pl" d="M6 30A10 10 0 0 1 26 30"/><path class="pl" d="M11 30A5 5 0 0 1 21 30"/></svg><svg class="win" viewBox="0 0 36 39" aria-hidden="true" style="--i:3"><circle class="wg" data-arrive="light" cx="16" cy="22" r="16"/><path class="pl" d="M6 30A10 10 0 0 1 26 30"/><path class="pl" d="M11 30A5 5 0 0 1 21 30"/></svg><svg class="win" viewBox="0 0 36 39" aria-hidden="true" style="--i:2"><circle class="wg" data-arrive="light" cx="16" cy="22" r="16"/><path class="pl" d="M6 30A10 10 0 0 1 26 30"/><path class="pl" d="M11 30A5 5 0 0 1 21 30"/></svg><svg class="win" viewBox="0 0 36 39" aria-hidden="true" style="--i:1"><circle class="wg" data-arrive="light" cx="16" cy="22" r="16"/><path class="pl" d="M6 30A10 10 0 0 1 26 30"/><path class="pl" d="M11 30A5 5 0 0 1 21 30"/></svg><svg class="win" viewBox="0 0 36 39" aria-hidden="true" style="--i:0"><circle class="wg" data-arrive="light" cx="16" cy="22" r="16"/><path class="pl" d="M6 30A10 10 0 0 1 26 30"/><path class="pl" d="M11 30A5 5 0 0 1 21 30"/></svg></div>
+      <span class="pal-beam" aria-hidden="true"></span>
       <div class="pal-twr" aria-hidden="true">
-        <svg class="palace-body dome" viewBox="0 0 44 64" preserveAspectRatio="xMidYMax meet"><path class="pl" d="M22 0V14M17 14H27M22 14C22 34 41 36 41 64M22 14C22 34 3 36 3 64M0 64H44"/></svg>
-        <svg class="palace-body body" viewBox="0 0 44 100" preserveAspectRatio="none"><path class="pl" d="M1 0V100M43 0V100M1 5H43M1 38H43M1 41H43"/></svg>
+        <svg class="palace-body dome" viewBox="-6 0 56 64" preserveAspectRatio="xMidYMax meet"><path class="pl" d="M22 0V14M17 14H27M22 14C22 34 41 36 41 64M22 14C22 34 3 36 3 64M-6 64H50M-4 64V53M-1 64V53M-5 53H0M-4 53Q-2.5 48 -1 53M45 64V53M48 64V53M44 53H49M45 53Q46.5 48 48 53"/></svg>
+        <div class="pbody"></div>
       </div>
       <div class="pal-twr t2" aria-hidden="true">
-        <svg class="palace-body dome" viewBox="0 0 44 64" preserveAspectRatio="xMidYMax meet"><path class="pl" d="M22 0V14M17 14H27M22 14C22 34 41 36 41 64M22 14C22 34 3 36 3 64M0 64H44"/></svg>
-        <svg class="palace-body body" viewBox="0 0 44 100" preserveAspectRatio="none"><path class="pl" d="M1 0V100M43 0V100M1 5H43M1 38H43M1 41H43"/></svg>
+        <svg class="palace-body dome" viewBox="-6 0 56 64" preserveAspectRatio="xMidYMax meet"><path class="pl" d="M22 0V14M17 14H27M22 14C22 34 41 36 41 64M22 14C22 34 3 36 3 64M-6 64H50M-4 64V53M-1 64V53M-5 53H0M-4 53Q-2.5 48 -1 53M45 64V53M48 64V53M44 53H49M45 53Q46.5 48 48 53"/></svg>
+        <div class="pbody"></div>
       </div>
       <picture><source type="image/avif" srcset="assets/flow/bloomcol-162.avif 162w, assets/flow/bloomcol-400.avif 400w" sizes="90px"><img class="a-bloom" src="assets/flow/bloomcol-400.webp" srcset="assets/flow/bloomcol-162.webp 162w, assets/flow/bloomcol-400.webp 400w" sizes="90px" width="400" height="1474" alt="" data-arrive="fade" loading="lazy" decoding="async"></picture>
       <picture><source type="image/avif" srcset="assets/flow/butterfly-a-72.avif 72w, assets/flow/butterfly-a-120.avif 120w" sizes="34px"><img class="a-bfly fa" src="assets/flow/butterfly-a-120.webp" srcset="assets/flow/butterfly-a-72.webp 72w, assets/flow/butterfly-a-120.webp 120w" sizes="34px" width="120" height="82" alt="" data-arrive="fade" loading="lazy" decoding="async"></picture>
@@ -1423,7 +1456,7 @@ function markReady() {   // the button appears at max(ready, 700 ms) (CORE.butto
   const t0 = performance.now(), wait = CORE.buttonAppearsAt(t0) - t0;
   setTimeout(() => {
     gateReady = true; gate.classList.add('ready'); openBtn.removeAttribute('aria-disabled');
-    if (pending) openGate(); else { try { openBtn.focus({ preventScroll: true }); } catch (e) {} }
+    if (pending) openGate(pending === 'q'); else { try { openBtn.focus({ preventScroll: true }); } catch (e) {} }
   }, Math.max(0, wait));
 }
 const fontLoads = (document.fonts && document.fonts.load) ? Promise.all([
@@ -1432,12 +1465,12 @@ const fontLoads = (document.fonts && document.fonts.load) ? Promise.all([
 ]).then(() => document.fonts.ready) : Promise.resolve();
 const heroDecodes = Promise.all($$('#hero img.cpl, #hero img.tree').map((i) => i.decode ? i.decode().catch(() => {}) : 0));
 Promise.race([Promise.all([fontLoads, heroDecodes]), new Promise((r) => setTimeout(r, 3500))]).then(markReady).catch(markReady);
-function openGate() {
+function openGate(quick) {
   if (gateOpened) return;
-  if (!gateReady) { pending = true; return; }   // a tap before ready: music already started inside the tap, the opening follows when ready arrives
+  if (!gateReady) { pending = quick ? 'q' : true; return; }   // a tap before ready: music already started inside the tap, the opening follows when ready arrives
   gateOpened = true;
   snapDraw();
-  root.classList.add('opened'); gate.classList.add('opening');
+  root.classList.add('opened'); if (quick) gate.classList.add('skip'); gate.classList.add('opening');
   if (MO && HAS_IO) arrive(hero); else GROUPS.forEach((g) => arrive(g, true));   // no IntersectionObserver (or no motion): every group is in its end state
   const finish = () => {
     gate.remove(); page.inert = false; root.classList.remove('locked');
@@ -1445,10 +1478,11 @@ function openGate() {
     buildArcade();
     if (location.hash.length > 1) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) jumpTo(t, false); }
   };
-  if (RM) { finish(); MUSIC.verse(); root.classList.add('nav-in'); } else { setTimeout(finish, 200); setTimeout(MUSIC.verse, 900); setTimeout(() => root.classList.add('nav-in'), 900); }
+  // the doors swing open (1.8 s) and we walk through them (to 2.4 s); Skip intro and reduced motion go straight in
+  if (RM || quick) { finish(); MUSIC.verse(); root.classList.add('nav-in'); } else { setTimeout(finish, 2350); setTimeout(MUSIC.verse, 900); setTimeout(() => root.classList.add('nav-in'), 2300); }
   setTimeout(() => { if (!hero.classList.contains('pinned')) $$('[data-arrive=wash]', hero).forEach((e) => e.classList.add('washed')); }, 1900);
 }
-gate.addEventListener('click', () => { MUSIC.gesture(); openGate(); });
+gate.addEventListener('click', (e) => { MUSIC.gesture(); openGate(!!(e.target.closest && e.target.closest('#skipBtn'))); });
 
 /* ===== NAVIGATION: chapter observer, bar label, rail tick, index sheet, jumps ===== */
 const chapters = $$('[data-bar]'), barLabel = $('#barLabel'), indexBtn = $('#indexBtn'), sheet = $('#indexSheet');
@@ -1594,8 +1628,24 @@ if (CONFIG.MAPS_URL) {
   $$('[data-maps]').forEach(a => { a.href = CONFIG.MAPS_URL; a.hidden = false; });
 }
 
+/* ===== Wedding window row: starts 16 px after the last glyph of the h3 and lights from the left (whole windows only) ===== */
+{
+  const wd = $('#ev-wedding'), h3 = $('.ev-t', wd), row = $('.pal-win', wd);
+  const fitWin = () => {
+    const rg = document.createRange(); rg.selectNodeContents(h3);
+    const q = rg.getBoundingClientRect(), w = wd.getBoundingClientRect();
+    if (!q.width) return;
+    wd.style.setProperty('--h3r', (q.right - w.left).toFixed(1) + 'px');
+    const wins = $$('.win', row), n = Math.max(0, Math.floor(row.clientWidth / (wins[0].getBoundingClientRect().width || 36)));
+    wins.forEach((e, j) => e.style.setProperty('--i', String(Math.max(0, n - 1 - j))));
+  };
+  fitWin(); addEventListener('resize', fitWin); addEventListener('load', fitWin);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWin);
+}
+
 })();
 
 </script>
+<!--@CINE_JS-->
 </body>
 </html>

@@ -1,0 +1,198 @@
+/* ===================================================================================
+   CINE: the cinematic layer. A palace doorway opening, living skies (sun rays, clouds,
+   birds, a hummingbird, butterflies, petals, motes; stars, a moon, shooting stars,
+   fireflies at night), depth parallax on scroll and pointer, and light passing over text.
+   Everything that moves exists only under html.mo (JS on, no reduced motion). Particles
+   are drawn on canvases that pause when off screen or when the tab is hidden.
+   Animated properties: transform / opacity, plus the individual translate / rotate /
+   scale properties so the parallax and sway never fight the arrival transforms.
+   =================================================================================== */
+
+/* ---------- THE DOORWAY (opening) ---------- */
+html.js #gate{overflow:hidden;contain:paint;background:radial-gradient(120% 70% at 50% 100%,#F6E2C8 0,#F3E4D2 45%,#EFE0CF 100%)}
+#gate .g-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;perspective:1600px;transform-origin:50% 62%}
+#gate .g-sky{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 70%,rgba(255,214,140,.55),rgba(255,214,140,0) 70%),linear-gradient(#F7EBDD,#F2DDC8 70%,#EDD3BC)}
+#gate .g-frame{position:absolute;left:50%;bottom:0;height:min(calc(100svh - 150px),calc(100vw * 1.7778));aspect-ratio:1530/2720;transform:translateX(-50%)}
+#gate .g-hole{position:absolute;left:11.4%;right:11.4%;top:13%;bottom:0;overflow:hidden;transform-style:preserve-3d;perspective:1300px}
+#gate .g-light{position:absolute;inset:-10%;background:radial-gradient(40% 55% at 50% 62%,#FFF6D8 0,#FFD98A 32%,#F2B85A 55%,rgba(242,184,90,0) 78%);opacity:.35}
+#gate .g-vista{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;opacity:0}
+#gate .leaf{position:absolute;bottom:0;top:0;width:50.4%;backface-visibility:hidden;will-change:transform}
+#gate .leaf img{display:block;width:100%;height:100%;object-fit:cover;object-position:100% 100%}
+#gate .leaf.l{left:-.2%;transform-origin:0 50%}
+#gate .leaf.r{right:-.2%;transform-origin:100% 50%}
+#gate .leaf.r img{transform:scaleX(-1)}
+#gate .leaf::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(60,35,10,0),rgba(60,35,10,.0) 70%,rgba(60,35,10,.28));opacity:.6;pointer-events:none}
+#gate .leaf.r::after{transform:scaleX(-1)}
+#gate .g-seam{position:absolute;left:50%;bottom:0;top:8%;width:3px;margin-left:-1.5px;background:linear-gradient(rgba(255,236,170,0),#FFE8A8 30%,#FFF4D0 60%,rgba(255,236,170,0));filter:blur(1px);opacity:.0}
+#gate .g-arch{position:absolute;inset:0;width:100%;height:100%;display:block}
+#gate .g-gar{position:absolute;top:3%;left:14%;right:14%;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+#gate .g-gar img{width:5.2%;height:auto;transform-origin:50% 0;filter:drop-shadow(0 6px 6px rgba(80,40,10,.15))}
+#gate .g-gar img:nth-child(odd){width:4%}
+#gate .g-side{position:absolute;bottom:0;width:min(24vw,320px);height:auto;display:none}
+#gate .g-side.l{left:2vw}#gate .g-side.r{right:2vw}
+#gate .g-peacock{position:absolute;bottom:2svh;width:min(14vw,190px);height:auto;display:none}
+@media (min-aspect-ratio:4/5){#gate .g-side{display:block}#gate .g-peacock{display:block;right:calc(50% - (100svh - 128px) * .2812 - min(14vw,190px) - 1vw)}}
+#gate .g-fx{position:absolute;inset:0;width:100%;height:100%}
+#gate .g-names{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 58px);text-align:center;font-family:var(--f-disp);font-style:italic;font-size:clamp(30px,8.6vw,58px);line-height:1.05;color:#7A5418;z-index:3;pointer-events:none;text-shadow:0 0 18px rgba(255,246,220,.95),0 0 4px rgba(255,246,220,.9)}
+html[lang=mr] #gate .g-names{font-family:var(--f-body);font-style:normal;font-size:clamp(30px,8.4vw,54px);line-height:1.25}
+#gate .g-names .amp{color:var(--foil);font-size:.6em;margin:0 .3em}
+#gate .g-names small{display:block;font-family:var(--f-body);font-style:italic;font-size:15px;letter-spacing:.06em;color:var(--ink);opacity:.8;margin-top:6px}
+#openBtn{z-index:4}
+html.js #openBtn{background:rgba(251,247,239,.9);border-radius:999px;box-shadow:0 0 0 1px rgba(184,137,59,.7),0 6px 26px rgba(122,84,24,.28),0 0 40px rgba(255,220,140,.55)}
+html.js #openBtn::after,html.js #openBtn::before{display:none}
+html.js #openBtn:focus-visible{box-shadow:0 0 0 3px var(--pool-deep),0 6px 26px rgba(122,84,24,.28)}
+#gateLoading{z-index:4}
+#skipBtn{position:absolute;top:calc(env(safe-area-inset-top) + 8px);right:8px;z-index:5;min-height:44px;min-width:44px;padding:0 14px;background:rgba(251,247,239,.72);border:1px solid rgba(184,137,59,.55);border-radius:999px;color:var(--ink);font:italic 14px/1 var(--f-body);cursor:pointer;opacity:0;transition:opacity 300ms linear}
+html[lang=mr] #skipBtn{font-size:15px;font-style:normal}
+#gate.ready #skipBtn{opacity:1}
+#gate.opening #skipBtn{opacity:0;pointer-events:none}
+#skipBtn:focus-visible{outline:3px solid var(--pool-deep);outline-offset:2px}
+@media (min-aspect-ratio:4/5){#gate .g-names{top:24px;font-size:clamp(34px,4.4vw,64px)}#gate .g-frame{height:calc(100svh - 128px)}}
+
+/* the doors open, the light floods out, and we walk through */
+html.mo #gate.ready .g-seam{opacity:.75;animation:cx-seam 2.6s ease-in-out infinite alternate}
+html.mo #gate.ready .g-light{animation:cx-breathe 3.2s ease-in-out infinite alternate}
+html.mo #gate .g-gar img{animation:cx-sway 4.6s ease-in-out infinite alternate}
+html.mo #gate .g-gar img:nth-child(2n){animation-duration:5.4s;animation-delay:-1.3s}
+html.mo #gate .g-gar img:nth-child(3n){animation-duration:3.9s;animation-delay:-2.1s}
+html.mo #gate.opening .leaf.l{transition:transform 1700ms cubic-bezier(.55,.06,.2,1) 120ms;transform:rotateY(-104deg)}
+html.mo #gate.opening .leaf.r{transition:transform 1700ms cubic-bezier(.55,.06,.2,1) 120ms;transform:rotateY(104deg)}
+html.mo #gate.opening .g-light{animation:none;transition:opacity 900ms ease-out 200ms;opacity:1}
+html.mo #gate.opening .g-vista{transition:opacity 900ms ease-out 500ms;opacity:1}
+html.mo #gate.opening .g-scene{transition:transform 1500ms cubic-bezier(.6,0,.3,1) 900ms,opacity 700ms linear 1650ms;transform:scale(2.6);opacity:0}
+html.mo #gate.opening .g-names{transition:opacity 500ms linear,transform 900ms ease-in;opacity:0;transform:translateY(-24px)}
+html.mo #gate.opening{transition:background-color 400ms linear 1900ms}
+html.mo #gate.skip *{transition:none!important;animation:none!important}
+
+/* ---------- SHARED AMBIENT PIECES ---------- */
+.cx-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.cx-fx.back{z-index:0}
+.cx-amb{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.cx-amb.front{z-index:3}
+#hero .cx-amb{z-index:0}
+#hero .cx-fx{z-index:2}
+#hero h1,#hero .bl,#hero .hero-sub,#hero .hero-date{z-index:3}
+.cx-rays{position:absolute;width:150vmax;height:150vmax;left:var(--rx,80%);top:var(--ry,-10%);margin:-75vmax 0 0 -75vmax;background:repeating-conic-gradient(from 0deg,rgba(255,236,190,.0) 0deg 7deg,rgba(255,236,190,.55) 9deg 11deg,rgba(255,236,190,0) 13deg 22deg);-webkit-mask-image:radial-gradient(circle,#000 0,rgba(0,0,0,.5) 22%,transparent 52%);mask-image:radial-gradient(circle,#000 0,rgba(0,0,0,.5) 22%,transparent 52%);opacity:.0;mix-blend-mode:soft-light}
+.cx-sun{position:absolute;left:var(--rx,80%);top:var(--ry,-10%);width:46vmin;height:46vmin;margin:-23vmin 0 0 -23vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,248,226,.95) 0,rgba(255,224,160,.55) 22%,rgba(255,206,130,0) 62%);opacity:.0}
+html.mo .cx-on .cx-rays{opacity:.55;animation:cx-spin 90s linear infinite}
+html.mo .cx-on .cx-sun{opacity:.9;animation:cx-breathe 7s ease-in-out infinite alternate}
+.cx-cloud{position:absolute;left:-30%;width:var(--cw,42vw);max-width:520px;aspect-ratio:3/1;top:var(--cy,8%);opacity:var(--co,.75);background:radial-gradient(closest-side at 30% 62%,rgba(255,255,255,.95),rgba(255,255,255,0)),radial-gradient(closest-side at 55% 45%,rgba(255,252,246,.95),rgba(255,252,246,0)),radial-gradient(closest-side at 78% 64%,rgba(255,248,240,.9),rgba(255,248,240,0));filter:blur(2px)}
+html.mo .cx-on .cx-cloud{animation:cx-drift var(--cd,120s) linear infinite;animation-delay:var(--cdl,0s)}
+.cx-bird{position:absolute;left:0;top:0;width:var(--bw,22px);height:calc(var(--bw,22px) * .5);color:var(--bc,#3B2E28);opacity:var(--bo,.7)}
+.cx-bird svg{width:100%;height:100%;overflow:visible}
+.cx-bird .wl,.cx-bird .wr{transform-box:fill-box;animation:cx-flap var(--fl,520ms) ease-in-out infinite alternate}
+.cx-bird .wl{transform-origin:100% 100%}.cx-bird .wr{transform-origin:0 100%;animation-name:cx-flapr}
+.cx-hb{position:absolute;left:0;top:0;width:var(--hw,64px);height:auto;filter:drop-shadow(0 4px 6px rgba(60,40,20,.15))}
+.cx-hb img{display:block;width:100%;height:auto;animation:cx-hover 260ms ease-in-out infinite alternate}
+.cx-bf{position:absolute;left:0;top:0;width:var(--fw,34px)}
+.cx-bf img{display:block;width:100%;height:auto;animation:cx-wing 240ms ease-in-out infinite alternate;transform-origin:50% 50%}
+.cx-shoot{position:absolute;width:140px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,247,220,.95));transform-origin:100% 50%;opacity:0;filter:drop-shadow(0 0 4px rgba(255,240,200,.9))}
+.cx-moon{position:absolute;right:7%;top:5%;width:58px;height:58px;border-radius:50%;box-shadow:inset -14px -6px 0 0 #F7EBC8,0 0 30px rgba(247,235,200,.55),0 0 90px rgba(247,235,200,.3);opacity:.95;rotate:-18deg}
+html.mo .cx-on .cx-moon{animation:cx-moon 6s ease-in-out infinite alternate}
+.cx-gar{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:0 3%;pointer-events:none;z-index:2}
+.cx-gar img{width:var(--gw,24px);height:auto;transform-origin:50% 0;filter:drop-shadow(0 6px 6px rgba(80,40,10,.12))}
+.cx-gar img:nth-child(odd){width:calc(var(--gw,24px) * .78)}
+html.mo .cx-on .cx-gar img{animation:cx-sway 4.8s ease-in-out infinite alternate}
+html.mo .cx-on .cx-gar img:nth-child(2n){animation-duration:5.6s;animation-delay:-1.7s}
+html.mo .cx-on .cx-gar img:nth-child(3n){animation-duration:4.1s;animation-delay:-2.6s}
+.cx-palace{position:absolute;left:-4%;bottom:19.6%;width:108%;height:auto;max-width:none;pointer-events:none;opacity:.5;-webkit-mask-image:linear-gradient(transparent,#000 35%);mask-image:linear-gradient(transparent,#000 35%)}
+
+@media (min-width:1024px){#hero .cx-palace{left:15%;width:70%;bottom:15.6%}}
+/* ---------- A VISTA BAND: the palace of the video, its garden, a peacock and a hummingbird ---------- */
+.cx-vista{position:relative;height:clamp(300px,82vw,720px);overflow:clip;background:linear-gradient(#FBF7EF 0,#F7EEDF 30%,#F3E2CB 70%,#EED6BB);margin-top:-1px}
+.cx-vista .hills{position:absolute;left:-5%;right:-5%;bottom:30%;height:34%;background:radial-gradient(60% 100% at 25% 100%,#B8C3A0 0,rgba(184,195,160,0) 70%),radial-gradient(70% 100% at 75% 100%,#AEBB98 0,rgba(174,187,152,0) 72%);opacity:.7;filter:blur(3px)}
+.cx-vista .pal{position:absolute;left:50%;bottom:6%;width:min(118vw,1100px);height:auto;max-width:none;margin-left:calc(min(118vw,1100px) / -2)}
+.cx-vista .cl{position:absolute;bottom:-6%;width:min(44vw,380px);height:auto;max-width:none}
+.cx-vista .cl.a{left:-8%}.cx-vista .cl.b{right:-6%;width:min(34vw,300px);bottom:-3%}
+.cx-vista .pk{position:absolute;right:9%;bottom:12%;width:min(22vw,200px);height:auto;max-width:none}
+.cx-vista .chh{position:absolute;left:6%;bottom:22%;width:min(15vw,150px);height:auto;max-width:none;opacity:.9}
+.cx-vista::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(rgba(251,247,239,0),var(--paper))}
+.cx-vista::before{content:"";position:absolute;left:0;right:0;top:0;height:14%;background:linear-gradient(var(--paper),rgba(251,247,239,0));z-index:1}
+@media (min-width:1024px){.cx-vista{height:min(72vh,720px)}}
+
+/* ---------- SWAY AND BREATH ON THE EXISTING ART (rotate/scale properties: independent of the arrival transforms) ---------- */
+html.mo .cx-on .a-chand{transform-origin:50% 0;animation:cx-sway 5.2s ease-in-out infinite alternate}
+html.mo .cx-on .a-chand.b{animation-duration:4.3s;animation-delay:-1.4s}
+html.mo .cx-on .a-basket{transform-origin:50% 0;animation:cx-sway 4.4s ease-in-out infinite alternate}
+html.mo .cx-on .a-basket.bb{animation-duration:5.1s;animation-delay:-2s}
+html.mo .cx-on .a-swag{animation:cx-swag 6.5s ease-in-out infinite alternate}
+html.mo .cx-on .a-swag.st{animation-duration:7.4s;animation-delay:-2s}
+html.mo .cx-on .a-swag.sg{animation-duration:5.8s;animation-delay:-3.1s}
+html.mo .cx-on .a-canopy,html.mo .cx-on .a-toran{transform-origin:50% 0;animation:cx-leaf 7s ease-in-out infinite alternate}
+html.mo .cx-on .a-drape{animation:cx-leaf 6s ease-in-out infinite alternate}
+html.mo .cx-on .a-umb{transform-origin:50% 100%;animation:cx-umb 5s ease-in-out infinite alternate}
+html.mo .cx-on .ltree{transform-origin:50% 100%;animation:cx-leaf 6.4s ease-in-out infinite alternate}
+html.mo .cx-on .ltree i{animation:cx-flicker 2.2s ease-in-out infinite alternate}
+html.mo .cx-on .ltree i:nth-of-type(2n){animation-duration:1.7s}
+html.mo .cx-on .a-bloom{transform-origin:50% 100%;animation:cx-leaf 5.6s ease-in-out infinite alternate}
+html.mo .cx-on .a-bfly{animation:cx-wing 260ms ease-in-out infinite alternate}
+html.mo .cx-on.ev-wedding .a-bfly.fb{animation-duration:300ms}
+html.mo .cx-on .lot{animation:cx-bob 4.5s ease-in-out infinite alternate}
+html.mo .cx-on .lot.l2{animation-duration:5.3s;animation-delay:-2s}
+html.mo .cx-on .shrub-sway,html.mo #hero.cx-on .tree{transform-origin:30% 100%;animation:cx-leaf 6.8s ease-in-out infinite alternate}
+html.mo #hero.cx-on .branch{animation:cx-branch 5.8s ease-in-out infinite alternate}
+html.mo .cx-vista.cx-on .cl{transform-origin:50% 100%;animation:cx-leaf 6s ease-in-out infinite alternate}
+html.mo .cx-vista.cx-on .cl.b{animation-duration:7.2s;animation-delay:-2s}
+html.mo .cx-vista.cx-on .pk{transform-origin:40% 100%;animation:cx-pk 9s ease-in-out infinite}
+html.mo .cx-on .stamp .num{animation:cx-numglow 4.5s ease-in-out infinite alternate}
+html.mo #ev-sangeet.cx-on .stamp .num{animation-name:cx-numglow-n}
+/* hover: ornaments answer the pointer */
+@media (hover:hover){
+  html.mo .ev:hover .a-chand{animation-duration:2.1s}
+  html.mo .ev:hover .a-basket{animation-duration:1.9s}
+  html.mo .btn,html.mo .ta{transition:box-shadow 260ms ease,translate 260ms ease}
+  html.mo .btn:hover,html.mo .ta:hover{translate:0 -2px;box-shadow:0 8px 22px rgba(122,84,24,.22),0 0 0 1px rgba(184,137,59,.6),0 0 28px rgba(255,214,140,.5)}
+}
+
+/* ---------- TEXT: light passes through the names and headings ---------- */
+.cx-ch,.cx-w{display:inline-block;white-space:pre}
+.cx-w{white-space:normal}
+html.mo .cx-split:not(.cx-in) .cx-w,html.mo .cx-split:not(.cx-in) .cx-ch{opacity:0}
+html.mo .cx-split.cx-in:not(.cx-done) .cx-w{animation:cx-word 1000ms cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 85ms + var(--d0,0ms))}
+html.mo .cx-split.cx-in:not(.cx-done) .cx-ch{animation:cx-letter 1100ms cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 55ms + var(--d0,0ms))}
+html.mo .cx-split.cx-done.cx-glint .cx-ch,html.mo .cx-split.cx-done.cx-glint .cx-w{animation:cx-glint 1400ms ease-in-out both;animation-delay:calc(var(--i) * 70ms)}
+html.mo .cx-split.cx-done.cx-glint.cx-night .cx-w,html.mo .cx-split.cx-done.cx-glint.cx-night .cx-ch{animation-name:cx-glint-n}
+.cx-flour{position:absolute;left:0;bottom:-14px;width:120px;height:14px;overflow:visible;pointer-events:none}
+.cx-flour path{fill:none;stroke:var(--foil);stroke-width:1.2;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:0}
+html.mo .cx-flour path{stroke-dashoffset:1;transition:stroke-dashoffset 1600ms cubic-bezier(.4,0,.2,1) 500ms}
+html.mo .cx-in .cx-flour path{stroke-dashoffset:0}
+.night .cx-flour path{stroke:#E6C985}
+html.mo #cdNum.cx-tick{animation:cx-tick 700ms ease-out}
+html.mo .cd-hms b.cx-tick{animation:cx-tick 600ms ease-out}
+
+/* ---------- KEYFRAMES ---------- */
+@keyframes cx-spin{to{transform:rotate(360deg)}}
+@keyframes cx-breathe{from{opacity:.55;scale:.96}to{opacity:1;scale:1.04}}
+@keyframes cx-seam{from{opacity:.35}to{opacity:.95}}
+@keyframes cx-drift{from{transform:translateX(0)}to{transform:translateX(170vw)}}
+@keyframes cx-sway{from{rotate:-2.2deg}to{rotate:2.2deg}}
+@keyframes cx-swag{from{scale:1 .97;rotate:-.35deg}to{scale:1 1.02;rotate:.35deg}}
+@keyframes cx-leaf{from{rotate:-.9deg}to{rotate:.9deg}}
+@keyframes cx-branch{from{rotate:-1.4deg;scale:1}to{rotate:1.2deg;scale:1.015}}
+@keyframes cx-umb{from{rotate:-2.5deg}to{rotate:2deg}}
+@keyframes cx-flicker{0%{opacity:.55;scale:.9}50%{opacity:1;scale:1.08}100%{opacity:.7;scale:.96}}
+@keyframes cx-wing{from{scale:1 1}to{scale:.35 1}}
+@keyframes cx-bob{from{translate:0 -2px;rotate:-1.5deg}to{translate:0 3px;rotate:1.5deg}}
+@keyframes cx-pk{0%,100%{rotate:0deg}40%{rotate:-1.2deg}55%{rotate:1deg}}
+@keyframes cx-flap{from{transform:rotate(-28deg)}to{transform:rotate(22deg)}}
+@keyframes cx-flapr{from{transform:rotate(28deg)}to{transform:rotate(-22deg)}}
+@keyframes cx-hover{from{translate:0 -2px}to{translate:0 2px}}
+@keyframes cx-moon{from{box-shadow:inset -14px -6px 0 0 #F7EBC8,0 0 24px rgba(247,235,200,.45),0 0 70px rgba(247,235,200,.22)}to{box-shadow:inset -14px -6px 0 0 #FBF2D6,0 0 36px rgba(247,235,200,.7),0 0 110px rgba(247,235,200,.38)}}
+@keyframes cx-word{from{opacity:0;transform:translateY(.45em);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes cx-letter{from{opacity:0;transform:translateY(.35em) scale(.92);filter:blur(8px)}60%{filter:blur(0)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes cx-glint{0%,100%{text-shadow:none}45%{text-shadow:0 0 1px rgba(255,236,180,.9),0 0 12px rgba(230,190,100,.85),0 0 26px rgba(255,214,140,.6);color:#9C6B1E}}
+@keyframes cx-glint-n{0%,100%{text-shadow:none}45%{text-shadow:0 0 2px #fff6d8,0 0 14px rgba(255,226,150,.95),0 0 30px rgba(255,214,140,.7);color:#FFF1C9}}
+@keyframes cx-numglow{from{text-shadow:0 0 0 rgba(230,190,100,0)}to{text-shadow:0 0 18px rgba(230,190,100,.45),0 0 2px rgba(184,137,59,.4)}}
+@keyframes cx-numglow-n{from{text-shadow:0 0 6px rgba(255,226,150,.25)}to{text-shadow:0 0 22px rgba(255,226,150,.75),0 0 3px rgba(255,240,200,.7)}}
+@keyframes cx-tick{0%{text-shadow:0 0 0 rgba(255,214,140,0)}30%{text-shadow:0 0 16px rgba(255,214,140,.9)}100%{text-shadow:0 0 0 rgba(255,214,140,0)}}
+
+/* reduced motion and low power: everything stands still in its end state */
+@media (prefers-reduced-motion:reduce){
+  .cx-fx,.cx-shoot,.cx-bird,.cx-hb,.cx-bf{display:none!important}
+  .cx-w,.cx-ch{opacity:1!important;animation:none!important}
+}
+html.lowfx .cx-rays,html.lowfx .cx-cloud:nth-child(n+3){display:none}
+
+#venue,#families{position:relative}
+#venue>*:not(.cx-fx):not(.cx-amb),#families>*:not(.cx-fx){position:relative;z-index:1}
+.cx-box{min-width:0}
