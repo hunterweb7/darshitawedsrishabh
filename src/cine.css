@@ -796,3 +796,32 @@ html.mo .sc-wedding.cx-on .sky .w-vista{animation:w-drift 22s ease-in-out infini
 .sc-wedding .sky .w-vista{inset:auto 0 0 0;height:auto;min-height:58%;-webkit-mask:linear-gradient(transparent 0,#000 16%);mask:linear-gradient(transparent 0,#000 16%)}
 .sc-wedding .sky::after{height:55%;background:radial-gradient(55% 75% at 50% 35%,rgba(252,244,240,.6),rgba(252,244,240,0) 80%)}
 html.mo .sc-wedding.cx-on .sky .w-vista{transform-origin:50% 100%}
+/* =================== MATA: divine light behind the Goddess; smaller on phones =================== */
+.sc-mata .f-durga{isolation:isolate}
+.sc-mata .f-durga::before,.sc-mata .f-durga::after{content:"";position:absolute;left:50%;top:34%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;z-index:-1}
+/* soft golden aura */
+.sc-mata .f-durga::before{width:150%;
+  background:radial-gradient(closest-side,rgba(255,250,228,.98) 0,rgba(255,232,160,.85) 22%,rgba(255,200,110,.45) 46%,rgba(255,180,120,.16) 66%,rgba(255,180,120,0) 100%)}
+/* rays turning slowly behind her */
+.sc-mata .f-durga::after{width:210%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,226,150,.55) 0deg 3deg,rgba(255,226,150,0) 3deg 12deg);
+  -webkit-mask:radial-gradient(closest-side,#000 12%,rgba(0,0,0,.55) 40%,transparent 72%);mask:radial-gradient(closest-side,#000 12%,rgba(0,0,0,.55) 40%,transparent 72%)}
+.sc-mata .f-durga .d-ring{position:absolute;left:50%;top:34%;width:78%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;z-index:-1;pointer-events:none;
+  border:2px solid rgba(214,168,72,.75);box-shadow:0 0 18px rgba(255,214,120,.8),inset 0 0 18px rgba(255,214,120,.6);
+  background:radial-gradient(closest-side,transparent 86%,rgba(214,168,72,.35) 88%,transparent 92%)}
+.sc-mata .f-durga img{filter:drop-shadow(0 0 14px rgba(255,214,120,.55)) drop-shadow(0 10px 14px rgba(80,30,30,.2))}
+@keyframes d-spin{to{rotate:360deg}}
+@keyframes d-pulse{from{opacity:.75;scale:.94}to{opacity:1;scale:1.06}}
+@keyframes d-ring{from{opacity:.55;scale:.97}to{opacity:1;scale:1.03}}
+html.mo .sc-mata.cx-on .f-durga::after{animation:d-spin 60s linear infinite}
+html.mo .sc-mata.cx-on .f-durga::before{animation:d-pulse 4s ease-in-out infinite alternate}
+html.mo .sc-mata.cx-on .f-durga .d-ring{animation:d-ring 3.2s ease-in-out infinite alternate}
+@media (max-width:699px){
+  .sc-mata .f-durga{width:min(58vw,300px);bottom:9%}
+  .sc-mata .f-durga::after{width:190%}
+}.sc-mata .f-durga::before{top:30%;width:135%;mix-blend-mode:normal;
+  background:radial-gradient(closest-side,#FFFDF0 0,rgba(255,244,196,.98) 18%,rgba(255,218,130,.85) 36%,rgba(255,190,110,.5) 56%,rgba(255,170,120,.18) 76%,rgba(255,170,120,0) 100%)}
+.sc-mata .f-durga::after{top:30%;width:230%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,214,120,.85) 0deg 2.5deg,rgba(255,214,120,0) 2.5deg 10deg);
+  -webkit-mask:radial-gradient(closest-side,#000 10%,rgba(0,0,0,.7) 35%,transparent 70%);mask:radial-gradient(closest-side,#000 10%,rgba(0,0,0,.7) 35%,transparent 70%)}
+.sc-mata .f-durga img{filter:drop-shadow(0 0 22px rgba(255,220,130,.85)) drop-shadow(0 10px 14px rgba(80,30,30,.2))}
