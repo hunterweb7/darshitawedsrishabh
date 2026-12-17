@@ -149,7 +149,7 @@
   function hummingbird(a, pts) {
     const W = a.clientWidth, H = a.clientHeight; if (!W) return;
     const d = document.createElement('div'); d.className = 'cx-hb'; d.style.setProperty('--hw', (innerWidth < 700 ? 54 : 74) + 'px');
-    d.innerHTML = '<img src="' + 'assets/flow/hbird-160.webp" srcset="' + 'assets/flow/hbird-160.webp 160w, ' + 'assets/flow/hbird-320.webp 320w" sizes="74px" width="160" height="196" alt="">'; a.append(d);
+    d.innerHTML = '<img src="' + 'assets/flow/hbird-160.webp" srcset="' + 'assets/flow/hbird-160.webp 160w, ' + 'assets/flow/hbird-320.webp 320w" sizes="74px" width="160" height="196" alt="" data-bleed>'; a.append(d);
     const fromR = Math.random() < .5, sx = fromR ? 1 : -1, P0 = [fromR ? W + 90 : -90, H * rnd(.15, .4)], p1 = pick(pts), p2 = pick(pts);
     const at = (x, y, s) => ({ transform: 'translate(' + (x * W).toFixed(0) + 'px,' + (y * H).toFixed(0) + 'px) scale(' + s + ',1)' });
     const k = [{ transform: 'translate(' + P0[0] + 'px,' + P0[1].toFixed(0) + 'px) scale(' + -sx + ',1)', offset: 0 },
@@ -221,7 +221,7 @@
   scene($('#ev-carnival'), { fx: ['orbs', 'confetti'], amb(a, s) { sun(a, '12%', '16%'); clouds(a, 3, [8, 30]); every(s, () => flock(a, { y: [.1, .35], bw: [14, 22], max: 6, dur: [14, 20], o: .55, c: '#3B3340' }), 4, 10); } });
   // WEDDING: the Godhuli hour: rose petals, low warm sun, homing birds, garlands
   const wed = $('#ev-wedding');
-  scene(wed, { fx: ['rose', 'motes'], amb(a, s) { sun(a, '78%', '30%'); clouds(a, 2, [8, 22], true); every(s, () => flock(a, { y: [.05, .25], bw: [12, 20], max: 7, dur: [16, 24], o: .6, c: '#3A2A2A' }), 3, 9); every(s, () => butterfly(a, pick(['butterfly-a', 'butterfly-b']), [.05, .95, .45, .9]), 3, 9); } });
+  scene(wed, { fx: ['rose', 'motes', 'fireflies'], amb(a, s) { every(s, () => flock(a, { y: [.05, .25], bw: [12, 20], max: 7, dur: [16, 24], o: .6, c: '#3A2A2A' }), 3, 9); every(s, () => butterfly(a, pick(['butterfly-a', 'butterfly-b']), [.05, .95, .45, .9]), 3, 9); } });
   scene($('#venue'), { fx: ['dust'], amb(a, s) { clouds(a, 2, [2, 12]); every(s, () => flock(a, { y: [.02, .14], bw: [10, 16], max: 5, dur: [16, 24], o: .4, c: '#4A3A30' }), 6, 14); } });
   scene($('#families'), { fx: ['gold'] });
   const foot = $('#footer');
@@ -299,7 +299,36 @@
   if (gate) {
     const sc = $('.g-scene', gate), gg = $('.g-gar', gate);
     if (gg && HAS.garland) { let h = ''; for (let i = 0; i < 7; i++) h += pic('garland', [108, 240], '40px', '', 240, 2575).replace(' loading="lazy"', ''); gg.innerHTML = h; }
-    if (sc) { gateField = new Field(sc, ['blossom', 'motes'], false); gateField.cv.classList.add('g-fx'); ro.observe(sc); kick(); }
+    if (sc) { gateField = new Field(sc, ['blossom', 'rose', 'motes'], false); gateField.cv.classList.add('g-fx'); ro.observe(sc); kick(); }
+    // the courtyard breathes with the pointer / the tilt of the phone: far palace a little, tree and urns more
+    const GL = [['.g-cam', -10, -6], ['.g-tree', 26, 10], ['.g-tree2', 22, 8], ['.g-urn.l', 34, 12], ['.g-urn.r', 34, 12], ['.g-plq', -6, -4], ['.g-rays', -14, -6]]
+      .map(([q, x, y]) => ({ el: $(q, gate), x, y })).filter((o) => o.el);
+    // where the palace gateway sits in each painting (fractions of the image); the camera flies into it on Open
+    const DOOR = { p: [.493, .655], w: [.497, .668] };
+    const cam = $('.g-cam', gate), bgi = $('.g-bg', gate);
+    const aimDoor = () => {
+      if (!cam || !bgi || !bgi.naturalWidth) return;
+      const W = cam.clientWidth, H = cam.clientHeight, iw = bgi.naturalWidth, ih = bgi.naturalHeight, k = Math.max(W / iw, H / ih);
+      const f = /gate-w/.test(bgi.currentSrc || bgi.src) ? DOOR.w : DOOR.p;
+      const x = (W - iw * k) * .5 + f[0] * iw * k, y = (H - ih * k) * 1 + f[1] * ih * k;   // object-position 50% 100%
+      cam.style.setProperty('--ox', x.toFixed(1) + 'px'); cam.style.setProperty('--oy', y.toFixed(1) + 'px');
+    };
+    if (bgi) { bgi.complete ? aimDoor() : bgi.addEventListener('load', aimDoor); addEventListener('resize', aimDoor, { passive: true }); }
+    let gx = 0, gy = 0;
+    const gstep = () => {
+      if (!gate.isConnected) return;
+      gx += (tmx - gx) * .06; gy += (tmy - gy) * .06;
+      GL.forEach((o) => { o.el.style.setProperty('--px', (gx * o.x).toFixed(2) + 'px'); o.el.style.setProperty('--py', (gy * o.y).toFixed(2) + 'px'); });
+      requestAnimationFrame(gstep);
+    };
+    requestAnimationFrame(gstep);
+    // butterflies and a hummingbird visit the courtyard while the guest reads the names
+    if (sc) {
+      const t1 = setInterval(() => { if (!gate.isConnected) return clearInterval(t1); butterfly(sc, Math.random() < .5 ? 'butterfly-a' : 'butterfly-b', [.05, .95, .45, .9]); }, 3800);
+      setTimeout(() => butterfly(sc, 'butterfly-a', [.1, .6, .5, .85]), 1600);
+      const t2 = setInterval(() => { if (!gate.isConnected) return clearInterval(t2); hummingbird(sc, [[.22, .3], [.7, .42], [.35, .2]]); }, 9000);
+      setTimeout(() => hummingbird(sc, [[.25, .32], [.68, .4], [.4, .22]]), 3200);
+    }
     new MutationObserver(() => {
       if (gate.classList.contains('opening') && !gate.classList.contains('skip') && gateField && !gateField.burstDone) {
         gateField.burstDone = true; const W = gateField.W, Hh = gateField.H;
@@ -346,8 +375,9 @@
   const gn = $('#gate .g-names');
   if (gn && NAMES[0]) {
     const t = document.createElement('span'); t.className = 't'; t.append(NAMES[0] + ' '); const am = document.createElement('span'); am.className = 'amp'; am.textContent = NAMES[1] || '&'; t.append(am, ' ' + NAMES[2]);
-    const sm = document.createElement('small'); sm.textContent = NAMES[3]; gn.append(t, sm);
-    split(t, MR ? 'w' : 'ch', 200); requestAnimationFrame(() => reveal(t)); setTimeout(() => glint(t), 3000);
+    gn.textContent = ''; gn.append(t); const sub = $('#gate .g-sub'); if (sub) sub.textContent = NAMES[3].trim();
+    split(t, MR ? 'w' : 'ch', 1500); requestAnimationFrame(() => reveal(t)); setTimeout(() => glint(t), 4300);
+    const gl = setInterval(() => { if (!gn.isConnected) return clearInterval(gl); glint(t); }, 6500);
   }
   // headings: word by word as they come into view, with one pass of light; event titles get a drawn flourish
   const HEADS = '.ev-h2, #events .ev-t, #venue .folio, #families .folio, #invite .c-name, #invite .c-bo, .v-place, .fam h3, .f-names > span, .f-bo, .cd-u';

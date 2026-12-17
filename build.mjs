@@ -297,8 +297,8 @@ ${ALT}
 <meta property="og:locale" content="${locale}">
 ${OG_IMG(img)}
 `;
-// Inline favicon (paper disc, foil ring, ink D·R) so browsers don't request a missing /favicon.ico.
-const ICON = '<link rel="icon" href="data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#FBF7EF" stroke="#B8893B" stroke-width="3"/><text x="32" y="42" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="26" fill="#22302A">D·R</text></svg>') + '">';
+// Favicons: plum medallion with a gold monogram, made by _tools/favicon.mjs
+const ICON = '<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">\n<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">\n<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n<link rel="manifest" href="/site.webmanifest">';
 const THEME_TAG = '<meta name="theme-color" content="#FBF7EF">';
 const THEME = ICON + "\n" + THEME_TAG;
 const addMeta = (h, m) => {
@@ -312,6 +312,9 @@ mkdirSync(new URL("./en/", OUT), { recursive: true });
 mkdirSync(new URL("./ma/", OUT), { recursive: true });
 writeFileSync(new URL("./en/index.html", OUT), addMeta(en, meta("/en/", "en_IN", "og-en.jpg")));
 writeFileSync(new URL("./ma/index.html", OUT), addMeta(mr, meta("/ma/", "mr_IN", "og-mr.jpg")));
+// icons live at the site root (assets/icons/* is copied there) so /favicon.ico also answers crawlers and WhatsApp
+for (const f of readdirSync(new URL("./assets/icons/", import.meta.url))) cpSync(new URL("./assets/icons/" + f, import.meta.url), new URL("./" + f, OUT));
+writeFileSync(new URL("./site.webmanifest", OUT), JSON.stringify({ name: "Darshita & Rishabh", short_name: "D & R", icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/icon-512.png", sizes: "512x512", type: "image/png" }], theme_color: "#6A1A39", background_color: "#FBF7EF", display: "browser" }));
 
 // Site files: only what the pages use (web images, previews, photos). Masters/raw/ref stay out.
 mkdirSync(new URL("./assets/flow/", OUT), { recursive: true });
