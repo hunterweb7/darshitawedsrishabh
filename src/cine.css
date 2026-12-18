@@ -854,3 +854,17 @@ html.mo #invite .arcade-hairline{top:0}
   html[lang=mr] #hero .hero-date{top:calc(116px + 1.4 * clamp(84px,7.6vw,128px) + 14px)}
   #invite{padding-top:56px!important}
 }
+/* =================== VENUE: both place cards the same shape; map pinned on the farm =================== */
+#venue .stop{display:flex!important;flex-direction:column;align-items:center}
+#venue .stop .v-line span,#venue .v-addr{font-size:17px!important}
+#venue .stop .v-line span:first-child{font-size:14px!important}
+html[lang=mr] #venue .stop .v-line span:first-child{font-size:16px!important}
+#venue .stop .ta{margin-top:auto!important}
+#venue .stop .v-addr,#venue .stop .v-line:last-of-type{margin-bottom:14px}
+@media (min-width:700px){
+  #venue .stops{grid-template-columns:1fr 1fr!important;align-items:stretch!important;max-width:1040px;margin-left:auto!important;margin-right:auto!important}
+  #venue .stops>.stop{height:auto!important;align-self:stretch!important}
+  #venue .stops>.map-card{grid-column:1/-1!important}
+}
+#venue .stop>.v-art{align-self:stretch;width:auto}
+#venue .stop>*:not(.v-art){max-width:100%}
