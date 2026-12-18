@@ -868,3 +868,55 @@ html[lang=mr] #venue .stop .v-line span:first-child{font-size:16px!important}
 }
 #venue .stop>.v-art{align-self:stretch;width:auto}
 #venue .stop>*:not(.v-art){max-width:100%}
+
+/* =================== LETTER: Ganesha centred in the medallion (top/left set by fitScenes) =================== */
+#invite .iv-med{translate:-50% 0!important}
+
+/* =================== CARNIVAL on tablets and desktop: the whole lounge in view, couple in proportion (as on phones) =================== */
+@media (min-width:700px){
+  .sc-carnival .lounge{width:min(92%,980px)}
+  .sc-carnival .f-cc{width:min(38%,380px)!important}
+  .sc-carnival .umb{width:min(14%,150px)}
+}
+
+/* =================== COUNTDOWN: festive decor and an opening animation =================== */
+#countdown.cx-grand{position:relative;overflow:clip;padding-top:calc(min(100vw - var(--rail), 760px) * .3 + 28px);padding-bottom:calc(64px + clamp(40px,10vw,68px))}
+#countdown .cd-deco{position:absolute;inset:0;z-index:2;pointer-events:none}
+#countdown .cd-deco img{display:block;max-width:none;height:auto}
+#countdown .cd-toran{position:absolute;top:-6px;left:50%;width:min(100%,760px);translate:-50% 0;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+#countdown .cd-lamp{position:absolute;bottom:0;display:none}
+#countdown .cd-lamp img{height:min(62vh,560px);width:auto}
+#countdown .cd-lamp::before{content:"";position:absolute;left:50%;top:6%;width:220%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,130,.55),rgba(255,190,90,.18) 45%,rgba(255,190,90,0))}
+#countdown .cd-lamp.l{left:4%}#countdown .cd-lamp.r{right:4%}
+#countdown .cd-lotus{position:absolute;bottom:-4px;width:clamp(90px,22vw,210px);opacity:.95}
+#countdown .cd-lotus.l{left:0}#countdown .cd-lotus.r{right:0;scale:-1 1}
+#countdown .cd-diyas{position:absolute;left:50%;bottom:14px;translate:-50% 0;display:flex;gap:clamp(4px,2vw,22px);align-items:flex-end}
+#countdown .cd-diya{position:relative;width:clamp(34px,8.4vw,64px)}
+#countdown .cd-diya img{width:100%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+#countdown .cd-diya i{position:absolute;left:1%;top:-4%;width:22%;aspect-ratio:1/1.7;translate:0 -60%;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 72%,#FFFBE0 0,#FFD45A 34%,#FF8A1C 70%,rgba(255,120,20,0) 100%);box-shadow:0 0 16px 6px rgba(255,190,80,.42);transform-origin:50% 100%}
+@media (min-width:700px){#countdown .cd-lamp{display:block}#countdown .cd-diyas{gap:clamp(10px,2.4vw,30px)}}
+.cx-med::before{content:"";position:absolute;inset:-34%;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,rgba(255,220,140,.22) 0deg 2.5deg,rgba(255,220,140,0) 2.5deg 12deg);
+  -webkit-mask:radial-gradient(closest-side,#000 30%,rgba(0,0,0,.5) 55%,transparent 72%);mask:radial-gradient(closest-side,#000 30%,rgba(0,0,0,.5) 55%,transparent 72%)}
+@keyframes cd-flame{0%{scale:1 1;opacity:1}30%{scale:.9 1.1}55%{scale:1.06 .94;opacity:.9}80%{scale:.95 1.06}100%{scale:1 1;opacity:1}}
+@keyframes cd-sway{from{rotate:-1.2deg}to{rotate:1.2deg}}
+html.mo #countdown.cx-on .cx-med::before{animation:cx-spin 90s linear infinite reverse}
+html.mo #countdown.cx-on .cd-diya i{animation:cd-flame 1.6s ease-in-out infinite}
+html.mo #countdown.cx-on .cd-diya:nth-child(2n) i{animation-duration:1.9s;animation-delay:-.6s}
+html.mo #countdown.cx-on .cd-toran{transform-origin:50% 0;animation:cd-sway 5s ease-in-out infinite alternate}
+/* the opening: everything waits until the page first comes into view (.cx-in) */
+html.mo #countdown :is(.cd-toran,.cd-lamp,.cd-lotus,.cd-diya,.cd-diya i,.cx-med,.cx-ring,.cd-txt>*){transition:opacity 900ms ease,transform 1200ms cubic-bezier(.2,.8,.2,1);transition-delay:var(--dl,0ms)}
+html.mo #countdown:not(.cx-in) .cd-toran{opacity:0;transform:translateY(-70%)}
+html.mo #countdown:not(.cx-in) .cd-lamp{opacity:0;transform:translateY(40%)}
+html.mo #countdown:not(.cx-in) .cd-lotus{opacity:0;transform:translateY(50%)}
+html.mo #countdown:not(.cx-in) .cx-med{opacity:0;transform:scale(.55) rotate(-60deg)}
+html.mo #countdown:not(.cx-in) .cx-ring{opacity:0;transform:translateY(40px) scale(.8)}
+html.mo #countdown:not(.cx-in) .cd-txt>*{opacity:0;transform:translateY(24px)}
+html.mo #countdown:not(.cx-in) .cd-diya{opacity:0;transform:translateY(20px)}
+html.mo #countdown:not(.cx-in) .cd-diya i{opacity:0;transform:scale(0)}
+#countdown .cd-toran{--dl:0ms}#countdown .cd-lamp{--dl:250ms}#countdown .cd-lotus{--dl:350ms}#countdown .cx-med{--dl:300ms}
+#countdown .cx-ring:nth-child(1){--dl:900ms}#countdown .cx-ring:nth-child(2){--dl:1050ms}#countdown .cx-ring:nth-child(3){--dl:1200ms}
+#countdown .cd-txt>*:nth-child(1){--dl:1400ms}#countdown .cd-txt>*:nth-child(2){--dl:1500ms}#countdown .cd-txt>*:nth-child(3){--dl:1550ms}#countdown .cd-txt>*:nth-child(4){--dl:1600ms}#countdown .cd-txt>*:nth-child(5){--dl:1650ms}#countdown .cd-txt>*:nth-child(6){--dl:1700ms}#countdown .cd-txt>*:nth-child(7){--dl:1800ms}
+#countdown .cd-diya{--dl:calc(600ms + var(--i) * 90ms)}
+#countdown .cd-diya i{--dl:calc(1700ms + var(--i) * 160ms)}
+@media (min-width:700px){.sc-carnival .lounge{width:min(116%,1200px)}.sc-carnival .f-cc{width:min(29%,320px)!important}}

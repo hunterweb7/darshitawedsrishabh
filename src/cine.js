@@ -258,6 +258,9 @@
      highest piece behind the text column starts just below the last line. Vertical positions use offsetTop (ignores the
      parallax transforms); horizontal overlap uses the drawn boxes. */
   const fitScenes = () => {
+    // the Letter: the round medallion always sits exactly behind the Ganesha, on every screen
+    { const g = $('#invite .gan'), m = $('#invite .iv-med');
+      if (g && m && g.offsetHeight) { m.style.top = (g.offsetTop + g.offsetHeight / 2 - m.offsetHeight / 2).toFixed(1) + 'px'; m.style.left = (g.offsetLeft + g.offsetWidth / 2).toFixed(1) + 'px'; } }
     $$('.sc').forEach((sc) => {
       const card = $('.card', sc), stage = $('.stage', sc); if (!card || !stage) return;
       sc.style.removeProperty('--tp'); sc.style.removeProperty('--stm');
@@ -295,6 +298,7 @@
   fitScenes(); addEventListener('resize', () => { if (innerWidth === fitW && Math.abs(innerHeight - fitH) < 160) return; fitW = innerWidth; fitH = innerHeight; fitSoon(); }, { passive: true }); addEventListener('load', fitSoon);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSoon);
   $$('.sc .sky .w-vista').forEach((v) => v.addEventListener('load', fitSoon));
+  $$('#invite .gan, #invite .iv-med').forEach((v) => v.addEventListener('load', fitSoon));
 
   /* =================== VISIBILITY + THE LOOP =================== */
   const io = new IntersectionObserver((es) => es.forEach((en) => { const s = en.target.__cx; if (!s) return; s.on = en.isIntersecting; en.target.classList.toggle('cx-on', s.on); (s.cfg.cls || []).forEach(() => {}); if (s.on) { s.timers.forEach((t) => { if (!t.next) t.next = performance.now() + rnd(t.a * 300, t.a * 1000); }); kick(); } }), { rootMargin: '10% 0px' });
@@ -465,15 +469,31 @@
       '<div class="cx-cd" aria-hidden="true"><div class="cx-med"><div class="halo2"></div>' + pic('medallion', [400, 800], 'min(78vw,400px)', '', 800, 800).replace(' loading="lazy"', '') +
       '<svg class="prog" viewBox="0 0 100 100"><circle class="pr" cx="50" cy="50" r="48" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><div class="core"><b class="d">0</b><span class="dl">' + dl + '</span></div></div>' +
       '<div class="cx-rings">' + ring('h', 0) + ring('m', 1) + ring('s', 2) + '</div></div>');
+    // decor: marigold toran across the top, standing lamps at the sides, lotuses and a row of diyas along the bottom
+    const diyas = Array.from({ length: 7 }, (_, k) => '<span class="cd-diya" style="--i:' + k + '">' + pic('diya', [96, 160], '72px', '', 160, 120) + '<i></i></span>').join('');
+    cd.insertAdjacentHTML('afterbegin', '<div class="cd-deco" aria-hidden="true">' + pic('toran-field', [420, 760, 1440], 'min(100vw,760px)', 'cd-toran', 1440, 468) +
+      '<span class="cd-lamp l">' + pic('lantern', [80, 160], '90px', '', 160, 992) + '</span><span class="cd-lamp r">' + pic('lantern', [80, 160], '90px', '', 160, 992) + '</span>' +
+      pic('lotus', [160, 320], '24vw', 'cd-lotus l', 320, 226) + pic('lotus', [160, 320], '24vw', 'cd-lotus r', 320, 226) + '<div class="cd-diyas">' + diyas + '</div></div>');
+    let counting = false, daysNow = 0;
     const D = $('.cx-med .d', cd), DP = $('.cx-med .pr', cd), R = $$('.cx-ring', cd).map((r) => ({ b: $('b', r), p: $('.pr', r) }));
     const pad = (n) => String(n).padStart(2, '0');
     const loc = (s) => MR ? s.replace(/\d/g, (d) => '०१२३४५६७८९'[d]) : s;
     const tick = () => {
       const ms = Math.max(0, TARGET - Date.now()), s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
-      D.textContent = loc(String(d)); DP.style.strokeDashoffset = (100 - Math.min(100, (60 - Math.min(60, d)) / 60 * 100)).toFixed(2);
+      if (!counting) D.textContent = loc(String(d)); daysNow = d; DP.style.strokeDashoffset = (100 - Math.min(100, (60 - Math.min(60, d)) / 60 * 100)).toFixed(2);
       [[h, 24], [m, 60], [sec, 60]].forEach(([v, n], i) => { const t = loc(pad(v)); if (R[i].b.textContent !== t) { R[i].b.textContent = t; R[i].b.classList.remove('cx-tick'); void R[i].b.offsetWidth; R[i].b.classList.add('cx-tick'); } R[i].p.style.strokeDashoffset = (100 - v / n * 100).toFixed(2); });
     };
     tick(); setInterval(tick, 1000);
+    // intro, once, when the page first comes into view: the toran drops, the medallion turns in, the rings rise, the days count up, the diyas light one by one
+    if (root.classList.contains('mo') && 'IntersectionObserver' in window) {
+      const io2 = new IntersectionObserver((es) => {
+        if (!es[0].isIntersecting) return; io2.disconnect(); cd.classList.add('cx-in');
+        counting = true; const t1 = performance.now(), to = daysNow;
+        const up = (now) => { const k = Math.min(1, (now - t1 - 500) / 1500), e = k <= 0 ? 0 : 1 - Math.pow(1 - k, 3); D.textContent = loc(String(Math.round(to * e))); if (k < 1) requestAnimationFrame(up); else { counting = false; tick(); } };
+        D.textContent = loc('0'); requestAnimationFrame(up);
+      }, { threshold: .3 });
+      io2.observe(cd);
+    } else cd.classList.add('cx-in');
   }
 
   kick();
