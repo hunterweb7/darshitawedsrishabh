@@ -134,7 +134,7 @@ const MR = [
   ['<span class="lb-on">Music on</span><span class="lb-off">Music off</span>', '<span class="lb-on">संगीत सुरू</span><span class="lb-off">संगीत बंद</span>'],   // [T]
   ['data-bar="Darshita &amp; Rishabh"', 'data-bar="दर्शिता · रिषभ"'],   // [T]
   ['data-bar="Letter"', 'data-bar="निमंत्रण"'],   // [T]
-  ['data-bar="Countdown"', 'data-bar="उलटी गणती"'],   // [T] (existing pair words)
+  ['data-bar="Countdown"', 'data-bar="मंगलप्रतीक्षा"'],   // [T] (existing pair words)
   ['data-bar="Wedding Events"', 'data-bar="वैवाहिक कार्यक्रम"'],   // [T] (the eventsTitle words without the marks)
   ['data-bar="27 · Mata Pujan"', 'data-bar="२७ · मातापुजन"'],   // [T]
   ['data-bar="28 · Mehndi"', 'data-bar="२८ · मेहंदी"'],   // [T]
@@ -181,7 +181,7 @@ const MR = [
   ['<p class="c-bo">With Best Wishes and Blessings</p>', '<p class="c-bo">पिपरे परिवारातर्फे सस्नेह निमंत्रण</p>'],
 
   // countdown
-  ['<h2 class="sr" id="cdH">Countdown</h2>', '<h2 class="sr" id="cdH">उलटी गणती</h2>'],   // [T]
+  ['<h2 class="sr" id="cdH">Countdown</h2>', '<h2 class="sr" id="cdH">मंगलप्रतीक्षा</h2>'],   // [T]
   ['data-today="Today"', 'data-today="आज"'],   // new EN, [T]
   ['Just Married<span class="sun"', 'शुभविवाह संपन्न<span class="sun"'],   // [T]
   ['<p class="cd-u" id="cdU">days until the Godhuli hour</p>', '<p class="cd-u" id="cdU">गोरज मुहूर्तापर्यंत दिवस</p>'],   // new EN, [T]
@@ -312,6 +312,52 @@ mkdirSync(new URL("./en/", OUT), { recursive: true });
 mkdirSync(new URL("./ma/", OUT), { recursive: true });
 writeFileSync(new URL("./en/index.html", OUT), addMeta(en, meta("/en/", "en_IN", "og-en.jpg")));
 writeFileSync(new URL("./ma/index.html", OUT), addMeta(mr, meta("/ma/", "mr_IN", "og-mr.jpg")));
+
+/* ---------- second link: Mata Pujan + Wedding only (/wedding/en/, /wedding/ma/) ----------
+   Same pages with the Mehndi, Sangeet and Carnival chapters, their menu entries, date-strip days and venue
+   lines taken out. Works on the built English and Marathi HTML through ids and positions, not wording. */
+const V = "/wedding";
+const vFail = (m) => { console.error("wedding-only link: " + m); process.exit(1); };
+function weddingOnly(h) {
+  // the 30th: menus pointed at the Carnival chapter (shared with the Wedding); point them at the Wedding and drop "Carnival" from the label
+  let n = 0;
+  h = h.replace(/(<a\b[^>]*?)data-nav="ev-carnival ev-wedding" href="#ev-carnival"(><b>[^<]*<\/b><span>)([^<]*)(<\/span>)/g, (m, a, b, label, c) => {
+    const p = label.split(" · "); if (p.length !== 3) vFail("unexpected 30th label: " + label); n++;
+    return `${a}data-nav="ev-wedding" href="#ev-wedding"${b}${p[0]} · ${p[2]}${c}`;
+  });
+  if (n !== 2) vFail("expected the 30th in the rail and the chapter sheet, found " + n);
+  if (h.split('href="#ev-carnival"').length !== 2) vFail("expected one more #ev-carnival link (the date strip)");
+  h = h.replace('href="#ev-carnival"', 'href="#ev-wedding"');
+  for (const k of ["mehndi", "sangeet", "carnival"]) {
+    const a = h.indexOf(`<article class="sc sc-${k}`); if (a < 0) vFail("no " + k + " chapter");
+    const e = h.indexOf("</article>", a); h = h.slice(0, a) + h.slice(e + "</article>".length);
+    const re = new RegExp(`<a\\b[^>]*href="#ev-${k}"[^>]*>(?:(?!</a>)[\\s\\S])*</a>\\s*`, "g");
+    if (k !== "carnival" && (h.match(re) || []).length !== 3) vFail("expected 3 menu links to " + k);
+    h = h.replace(re, "");
+  }
+  // venue cards: Gadchiroli keeps Mata Pujan (drops Mehndi, its 2nd line); Nagpur keeps the Wedding (drops its first two lines)
+  const parts = h.split('<div class="stop">'); if (parts.length !== 3) vFail("expected two venue cards");
+  const dropLines = (s, idx) => { let i = -1; return s.replace(/<p class="v-line">[\s\S]*?<\/p>\s*/g, (m) => (++i, idx.includes(i) ? "" : m)); };
+  parts[1] = dropLines(parts[1], [1]); parts[2] = dropLines(parts[2], [0, 1]);
+  h = parts.join('<div class="stop">');
+  // the DETAILS comment lists every function; leave it out of this link
+  h = h.replace(/<!--[\s\S]*?-->/g, (m) => (/Mehndi|Sangeet|Carnival/i.test(m) ? "" : m));
+  // two days in the date strip
+  h = h.replace("</head>", '<style id="wedding-only">.strip,.cities{grid-template-columns:repeat(2,minmax(64px,1fr))!important}.cities .c1,.cities .c2{grid-column:auto!important}.stripw{max-width:220px}</style>\n</head>');
+  // pages sit one folder deeper
+  h = h.split("../assets/").join("../../assets/");
+  // nothing of the three left on the page (styles and scripts aside)
+  const body = h.replace(/<(style|script)\b[\s\S]*?<\/\1>/g, "");
+  for (const bad of ['id="ev-mehndi"', 'id="ev-sangeet"', 'id="ev-carnival"', "#ev-mehndi", "#ev-sangeet", "#ev-carnival", "Mehndi", "Sangeet", "Carnival", "मेहंदी", "संगित", "हळदी"])
+    if (body.includes(bad)) vFail("still contains " + bad);
+  return h;
+}
+const vMeta = (path, locale, img) => meta(path, locale, img).replace(ALT, `<link rel="alternate" hreflang="en" href="${SITE}${V}/en/">
+<link rel="alternate" hreflang="mr" href="${SITE}${V}/ma/">`);
+mkdirSync(new URL("." + V + "/en/", OUT), { recursive: true });
+mkdirSync(new URL("." + V + "/ma/", OUT), { recursive: true });
+writeFileSync(new URL("." + V + "/en/index.html", OUT), addMeta(weddingOnly(en), vMeta(V + "/en/", "en_IN", "og-en.jpg")));
+writeFileSync(new URL("." + V + "/ma/index.html", OUT), addMeta(weddingOnly(mr), vMeta(V + "/ma/", "mr_IN", "og-mr.jpg")));
 // icons live at the site root (assets/icons/* is copied there) so /favicon.ico also answers crawlers and WhatsApp
 for (const f of readdirSync(new URL("./assets/icons/", import.meta.url))) cpSync(new URL("./assets/icons/" + f, import.meta.url), new URL("./" + f, OUT));
 writeFileSync(new URL("./site.webmanifest", OUT), JSON.stringify({ name: "Darshita & Rishabh", short_name: "D & R", icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/icon-512.png", sizes: "512x512", type: "image/png" }], theme_color: "#6A1A39", background_color: "#FBF7EF", display: "browser" }));
@@ -362,6 +408,32 @@ ${meta("/", "en_IN", "og-en.jpg")}${THEME}
 <style>${PLAIN_CSS}</style>
 </head>
 <body><p><a href="/en/">English</a> <a href="/ma/" lang="mr">मराठी</a></p></body>
+</html>
+`);
+
+// /wedding/: the same language choice, into the Mata Pujan + Wedding link
+writeFileSync(new URL("." + V + "/index.html", OUT), `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${ROOT_TITLE}</title>
+<meta name="description" content="${ROOT_DESC}">
+<meta property="og:title" content="${ROOT_TITLE}">
+<meta property="og:description" content="${ROOT_DESC}">
+${vMeta(V + "/", "en_IN", "og-en.jpg")}${THEME}
+<script>
+  (function () {
+    var l = null;
+    try { l = localStorage.getItem('dr-lang'); } catch (e) {}
+    if (!l) l = /^mr\\b/i.test(navigator.language || '') ? 'mr' : 'en';
+    var d = l === 'mr' ? 'ma' : 'en';
+    location.replace(location.protocol === 'file:' ? d + '/index.html' : '${V}/' + d + '/');
+  })();
+</script>
+<style>${PLAIN_CSS}</style>
+</head>
+<body><p><a href="${V}/en/">English</a> <a href="${V}/ma/" lang="mr">मराठी</a></p></body>
 </html>
 `);
 
