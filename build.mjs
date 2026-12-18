@@ -168,12 +168,12 @@ const MR = [
   ['<h2 class="sr" id="inviteH">Invitation</h2>', '<h2 class="sr" id="inviteH">निमंत्रण</h2>'],   // new EN, [T]
   ['<p class="c-bless">|| Shree Ganeshay Namah ||</p>', '<p class="c-bless">।।&nbsp;श्री गणेशाय नमः&nbsp;।।</p>'],
   ['<p class="c-req">With the divine blessings of Lord Ganesha, we cordially invite you to grace the auspicious wedding ceremony of</p>', '<p class="c-req">सस्नेह निमंत्रण</p>'],
-  ['<h3 class="c-name">Darshita</h3><p class="p-deg">(M.B.A)</p>', '<h3 class="c-name">चि.सौ.कां. दर्शिता (M.B.A)</h3>'],
+  ['<h3 class="c-name">Darshita</h3><p class="p-deg">(M.B.A)</p>', '<h3 class="c-name">चि.सौ.कां. दर्शिता</h3><p class="p-deg">(M.B.A)</p>'],
   ['<p class="p-par">D/O. Yogita &amp; Pramod Pipare</p>', '<p class="p-par">सौ. योगिता व श्री. प्रमोदराव शंकरराव पिपरे यांची कन्या<br>रा. ता.जि. गडचिरोली</p>'],
   ['alt="Illustrated portrait of Darshita"', 'alt="दर्शिता यांचे चित्र"'],   // [T]
   ['<figcaption class="p-label">Bride</figcaption>', '<figcaption class="p-label">।।&nbsp;वधू&nbsp;।।</figcaption>'],
   ['<p class="c-with">WITH</p>', `<p class="c-with">${S}</p>`],
-  ['<h3 class="c-name">Rishabh</h3><p class="p-deg">(B.E)</p>', '<h3 class="c-name">चि. दामोधर उर्फ रिषभ (B.E)</h3>'],
+  ['<h3 class="c-name">Rishabh</h3><p class="p-deg">(B.E)</p>', '<h3 class="c-name">चि. दामोधर उर्फ रिषभ</h3><p class="p-deg">(B.E)</p>'],
   ['<p class="p-par">S/o. Vaishali &amp; Padmakar Kohale</p>', '<p class="p-par">सौ.वैशाली व श्री. पद्माकर केशवराव कोहळे यांचे द्वितीय चिरंजीव<br>मु. जुनी म्हाडा कॉलनी, वर्धा, ता.जि. वर्धा.</p>'],
   ['alt="Illustrated portrait of Rishabh"', 'alt="रिषभ यांचे चित्र"'],   // [T]
   ['<figcaption class="p-label">Groom</figcaption>', '<figcaption class="p-label">।।&nbsp;वर&nbsp;।।</figcaption>'],
