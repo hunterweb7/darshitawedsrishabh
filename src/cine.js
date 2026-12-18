@@ -506,3 +506,18 @@
 
   kick();
 })();
+
+/* map-fit: Google's embed paints its map only at the size the frame had when it loaded.
+   Load it once the frame is near view and laid out, and reload it when its size changes. */
+(() => {
+  const f = document.querySelector('#mapCard iframe'); if (!f) return;
+  const box = f.parentElement, url = f.dataset.src || f.src; let w0 = 0, h0 = 0, tm = 0;
+  const load = () => { const r = box.getBoundingClientRect(); if (r.width < 50 || r.height < 50) return; w0 = r.width; h0 = r.height; f.src = url; };
+  if (!('IntersectionObserver' in window)) { load(); return; }
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting) && !w0) { load(); if (w0) io.disconnect(); } }, { rootMargin: '600px 0px' });
+  io.observe(box);
+  if ('ResizeObserver' in window) new ResizeObserver(() => {
+    if (!w0) return; clearTimeout(tm);
+    tm = setTimeout(() => { const r = box.getBoundingClientRect(); if (Math.abs(r.width - w0) > 24 || Math.abs(r.height - h0) > 24) { w0 = r.width; h0 = r.height; f.src = 'about:blank'; requestAnimationFrame(() => { f.src = url; }); } }, 350);
+  }).observe(box);
+})();
