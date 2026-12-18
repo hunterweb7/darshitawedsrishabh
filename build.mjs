@@ -87,8 +87,8 @@ const EVENTS = {
     mr: ["evSangeet", "।।&nbsp;संगित कार्यक्रम&nbsp;।।", "", "मंगळवार", "दि. २९/१२/२०२६ ला", "सायं. ७.०० वाजता.", "स्थळ:", "छत्तरपुर फार्म, नागपूर.", "", "2026-12-29T19:00+05:30", false, "२९"],
   },
   carnival: {
-    en: ["evCarnival", "Carnival", "Sunshine, laughter, and the glow of love!", "Wednesday", EN_DATE(30, "December", false), "8:00 AM", "Venue", "Chhattarpur Farm, Nagpur", "", "2026-12-30T08:00+05:30", false],
-    mr: ["evCarnival", "।।&nbsp;हळदी (Carniwal) कार्यक्रम&nbsp;।।", "", "बुधवार", "दि. ३०/१२/२०२६ ला", "सकाळी ८.०० वाजता.", "स्थळ:", "छत्तरपुर फार्म, नागपूर.", "", "2026-12-30T08:00+05:30", false, "३०"],
+    en: ["evCarnival", "Carnival", "Sunshine, laughter, and the glow of love!", "Wednesday", EN_DATE(30, "December", false), "9:00 AM", "Venue", "Chhattarpur Farm, Nagpur", "", "2026-12-30T09:00+05:30", false],
+    mr: ["evCarnival", "।।&nbsp;हळदी (Carniwal) कार्यक्रम&nbsp;।।", "", "बुधवार", "दि. ३०/१२/२०२६ ला", "सकाळी ९.०० वाजता.", "स्थळ:", "छत्तरपुर फार्म, नागपूर.", "", "2026-12-30T09:00+05:30", false, "३०"],
   },
   wedding: {
     en: ["evWedding", "Wedding", "Tying the knot with love and blessings.", "Wednesday", EN_DATE(30, "December", true), "5:35 PM", "Venue", "Chhattarpur Farm,<br>Nagpur–Bhandara–Jabalpur<br>Outer Ring Road,<br>Nagpur, Maharashtra", "Swaruchi Bhoj: right after the wedding", "2026-12-30T17:35+05:30", false],
