@@ -301,6 +301,19 @@ ${OG_IMG(img)}
 const ICON = '<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">\n<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">\n<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n<link rel="manifest" href="/site.webmanifest">';
 const THEME_TAG = '<meta name="theme-color" content="#FBF7EF">';
 const THEME = ICON + "\n" + THEME_TAG;
+/* Link-preview text for each link (WhatsApp shows og:title, og:description and the image). */
+const OGT = {
+  allEn: ["Darshita &amp; Rishabh · Wedding Celebrations · दर्शिता 卐 रिषभ", "27 to 30 December 2026 · Mata Pujan and Mehndi in Gadchiroli. Sangeet &amp; Sufi night, Carnival and the Wedding (Wednesday, 30 December · 5:35 PM) at Chhattarpur Farm, Nagpur"],
+  allMr: ["दर्शिता 卐 रिषभ · शुभविवाह · Darshita &amp; Rishabh", "दि. २७ ते ३० डिसेंबर २०२६ · मातापुजन व मेहंदी : गडचिरोली. संगित कार्यक्रम, हळदी व शुभविवाह (बुधवार दि. ३०/१२/२०२६, सायं. ५.३५ वा.) : छत्तरपुर फार्म, नागपूर"],
+  wedEn: ["Darshita &amp; Rishabh · Wedding Invitation · दर्शिता 卐 रिषभ", "Mata Pujan: Sunday, 27 December 2026 · 3:30 PM · Gadchiroli. Wedding: Wednesday, 30 December 2026 · 5:35 PM · Chhattarpur Farm, Nagpur"],
+  wedMr: ["दर्शिता 卐 रिषभ · शुभविवाह · Darshita &amp; Rishabh", "मातापुजन : रविवार दि. २७/१२/२०२६, दुपारी ३.३० वा. · गडचिरोली. शुभविवाह : बुधवार दि. ३०/१२/२०२६, सायं. ५.३५ वा. (गोरज मुहूर्तावर) · छत्तरपुर फार्म, नागपूर"],
+};
+const setHead = (h, [t, d]) => {
+  const subs = [[/<title>[^<]*<\/title>/, `<title>${t}</title>`], [/<meta name="description" content="[^"]*">/, `<meta name="description" content="${d}">`],
+    [/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${t}">`], [/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${d}">`]];
+  for (const [re, v] of subs) { if (!re.test(h)) { console.error("head tag missing: " + re); process.exit(1); } h = h.replace(re, () => v); }
+  return h;
+};
 const addMeta = (h, m) => {
   if (h.split(THEME_TAG).length !== 2) { console.error("theme-color meta must appear exactly once"); process.exit(1); }
   return h.replace(THEME_TAG, () => m + THEME);
@@ -310,8 +323,8 @@ const addMeta = (h, m) => {
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(new URL("./en/", OUT), { recursive: true });
 mkdirSync(new URL("./ma/", OUT), { recursive: true });
-writeFileSync(new URL("./en/index.html", OUT), addMeta(en, meta("/en/", "en_IN", "og-en.jpg")));
-writeFileSync(new URL("./ma/index.html", OUT), addMeta(mr, meta("/ma/", "mr_IN", "og-mr.jpg")));
+writeFileSync(new URL("./en/index.html", OUT), addMeta(setHead(en, OGT.allEn), meta("/en/", "en_IN", "og-en.jpg")));
+writeFileSync(new URL("./ma/index.html", OUT), addMeta(setHead(mr, OGT.allMr), meta("/ma/", "mr_IN", "og-mr.jpg")));
 
 /* ---------- second link: Mata Pujan + Wedding only (/wedding/en/, /wedding/ma/) ----------
    Same pages with the Mehndi, Sangeet and Carnival chapters, their menu entries, date-strip days and venue
@@ -356,8 +369,8 @@ const vMeta = (path, locale, img) => meta(path, locale, img).replace(ALT, `<link
 <link rel="alternate" hreflang="mr" href="${SITE}${V}/ma/">`);
 mkdirSync(new URL("." + V + "/en/", OUT), { recursive: true });
 mkdirSync(new URL("." + V + "/ma/", OUT), { recursive: true });
-writeFileSync(new URL("." + V + "/en/index.html", OUT), addMeta(weddingOnly(en), vMeta(V + "/en/", "en_IN", "og-en.jpg")));
-writeFileSync(new URL("." + V + "/ma/index.html", OUT), addMeta(weddingOnly(mr), vMeta(V + "/ma/", "mr_IN", "og-mr.jpg")));
+writeFileSync(new URL("." + V + "/en/index.html", OUT), addMeta(setHead(weddingOnly(en), OGT.wedEn), vMeta(V + "/en/", "en_IN", "og-wedding-en.jpg")));
+writeFileSync(new URL("." + V + "/ma/index.html", OUT), addMeta(setHead(weddingOnly(mr), OGT.wedMr), vMeta(V + "/ma/", "mr_IN", "og-wedding-mr.jpg")));
 // icons live at the site root (assets/icons/* is copied there) so /favicon.ico also answers crawlers and WhatsApp
 for (const f of readdirSync(new URL("./assets/icons/", import.meta.url))) cpSync(new URL("./assets/icons/" + f, import.meta.url), new URL("./" + f, OUT));
 writeFileSync(new URL("./site.webmanifest", OUT), JSON.stringify({ name: "Darshita & Rishabh", short_name: "D & R", icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/icon-512.png", sizes: "512x512", type: "image/png" }], theme_color: "#6A1A39", background_color: "#FBF7EF", display: "browser" }));
@@ -375,7 +388,7 @@ for (const f of ["song.mp3"]) {
   if (existsSync(src)) cpSync(src, new URL("./assets/audio/" + f, OUT)); else console.warn("WARNING: assets/audio/" + f + " missing");
 }
 // Link previews are made from the built site by _tools/og.mjs, so on the very first build they don't exist yet.
-for (const f of ["og-en.jpg", "og-mr.jpg"]) {
+for (const f of ["og-en.jpg", "og-mr.jpg", "og-wedding-en.jpg", "og-wedding-mr.jpg"]) {
   const src = new URL("./assets/" + f, import.meta.url);
   if (existsSync(src)) cpSync(src, new URL("./assets/" + f, OUT)); else console.warn("WARNING: assets/" + f + " missing: run _tools/og.mjs, then build again");
 }
@@ -391,10 +404,10 @@ writeFileSync(new URL("./index.html", OUT), `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${ROOT_TITLE}</title>
-<meta name="description" content="${ROOT_DESC}">
-<meta property="og:title" content="${ROOT_TITLE}">
-<meta property="og:description" content="${ROOT_DESC}">
+<title>${OGT.allEn[0]}</title>
+<meta name="description" content="${OGT.allEn[1]}">
+<meta property="og:title" content="${OGT.allEn[0]}">
+<meta property="og:description" content="${OGT.allEn[1]}">
 ${meta("/", "en_IN", "og-en.jpg")}${THEME}
 <script>
   (function () {
@@ -417,11 +430,11 @@ writeFileSync(new URL("." + V + "/index.html", OUT), `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${ROOT_TITLE}</title>
-<meta name="description" content="${ROOT_DESC}">
-<meta property="og:title" content="${ROOT_TITLE}">
-<meta property="og:description" content="${ROOT_DESC}">
-${vMeta(V + "/", "en_IN", "og-en.jpg")}${THEME}
+<title>${OGT.wedEn[0]}</title>
+<meta name="description" content="${OGT.wedEn[1]}">
+<meta property="og:title" content="${OGT.wedEn[0]}">
+<meta property="og:description" content="${OGT.wedEn[1]}">
+${vMeta(V + "/", "en_IN", "og-wedding-en.jpg")}${THEME}
 <script>
   (function () {
     var l = null;
