@@ -239,6 +239,14 @@
   $$('.sc [data-d], #hero [data-d], #invite [data-d]').forEach((el) => plx.push({ el, d: parseFloat(el.dataset.d), host: el.closest('article, #hero, #invite'), x: 0, y: 0 }));
   $$('.sc .cx-amb').forEach((el) => plx.push({ el, d: -.24, host: el.closest('article'), x: 0, y: 0 }));
   DEPTH.forEach(([sel, d]) => $$(sel).forEach((el) => { const host = el.closest('#hero, .cx-vista, article, section, footer, #invite') || el.parentElement; plx.push({ el, d, host, x: 0, y: 0 }); }));
+  // a figure standing behind a front ground (hedge, petals) moves exactly with that ground, so scrolling never shows its hidden hem
+  // front grounds (hedges, flower beds, shrubs) stand on the floor: they do not drift when scrolling, so nothing behind them peeks out
+  plx.forEach((p) => { if (p.el.matches('.hedge-f, .beds-f, .shrub, .h-hedge')) p.d = 0; });
+  const follow = (fig, ground) => { if (!fig || !ground) return; const g = plx.find((p) => p.el === ground); if (!g) return;
+    for (let i = plx.length - 1; i >= 0; i--) if (plx[i].el === fig || fig.contains(plx[i].el)) plx.splice(i, 1);
+    plx.push({ el: fig, d: g.d, host: g.host, x: 0, y: 0 }); };
+  $$('.sc').forEach((sc) => { const g = $('.stage .hedge-f', sc); if (g) $$('.stage > .fig', sc).forEach((f) => follow(f, g)); });
+  if (hero) { const hh = $('.h-hedge', hero); follow($('.cpl', hero), hh); const pt = $('.petals', hero); if (hh && pt) follow(pt, hh); }
   let mx = 0, my = 0, tmx = 0, tmy = 0;
   if (FINE) addEventListener('pointermove', (e) => { tmx = e.clientX / innerWidth * 2 - 1; tmy = e.clientY / innerHeight * 2 - 1; }, { passive: true });
   // phones: tilting the phone moves the layers (iOS asks permission inside the Tap to Open tap)
