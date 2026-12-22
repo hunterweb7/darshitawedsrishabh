@@ -237,7 +237,7 @@ const MR = [
   ['<p class="f-venue">Chhattarpur Farm<br>Nagpur–Bhandara–Jabalpur Outer Ring Road, Nagpur</p>', '<p class="f-venue">छत्तरपुर फार्म,<br>नागपूर-भंडारा जबलपुर आउटर रिंग रोड, नागपूर.</p>'],
   ['https://wa.me/919422153833?text=Hi%2C%20I%20will%20attend%20the%20wedding%20of%20Darshita%20and%20Rishabh.', 'https://wa.me/919422153833?text=' + encodeURIComponent('नमस्कार, मी दर्शिता व रिषभ यांच्या शुभविवाहाला उपस्थित राहीन.')],   // [T]
   ['<svg aria-hidden="true"><use href="#i-chat"/></svg>RSVP on WhatsApp</a>', '<svg aria-hidden="true"><use href="#i-chat"/></svg>व्हॉट्सॲपवर कळवा</a>'],   // [T]
-  ['<p class="f-rsvp">RSVP: 9422153833 (Shri Pramod Shankarrao Pipare)</p>', '<p class="f-rsvp">संपर्क: ९४२२१५३८३३ (श्री. प्रमोद शंकरराव पिपरे)</p>'],   // "संपर्क:" [T]
+  ['<p class="f-rsvp">RSVP: 9422153833 (Shri Pramod Shankarrao Pipare)<br>9158153890 (Anurag Pipare)</p>', '<p class="f-rsvp">संपर्क: ९४२२१५३८३३ (श्री. प्रमोद शंकरराव पिपरे)<br>९१५८१५३८९० (अनुराग पिपरे)</p>'],   // "संपर्क:" [T]
   ['data-status="A diya is floating on the pool"', 'data-status="तलावावर दिवा तरंगत आहे"'],   // new EN, [T]
   ['>Float a diya</button>', '>शुभेच्छा दिवा सोडा</button>'],   // new EN, [T]
   ['<p class="f-reg">With Regards: The Pipare Family</p>', '<p class="f-reg">ही विनंती ‘पिपरे’ परिवाराची....!</p>'],
