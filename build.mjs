@@ -235,7 +235,7 @@ const MR = [
   ['<span>Darshita <span class="amp">&amp;</span> Rishabh</span>', `<span>दर्शिता <span class="amp">${S}</span> रिषभ</span>`],
   ['<p class="f-date">Wednesday · 30 December 2026 · 5:35 PM</p>', '<p class="f-date">बुधवार दि. ३०/१२/२०२६ ला · सायं. ५.३५ वा. (गोरज मुहूर्तावर)</p>'],
   ['<p class="f-venue">Chhattarpur Farm<br>Nagpur–Bhandara–Jabalpur Outer Ring Road, Nagpur</p>', '<p class="f-venue">छत्तरपुर फार्म,<br>नागपूर-भंडारा जबलपुर आउटर रिंग रोड, नागपूर.</p>'],
-  ['https://wa.me/919422153833?text=Hi%2C%20I%20will%20attend%20the%20wedding%20of%20Darshita%20and%20Rishabh.', 'https://wa.me/919422153833?text=' + encodeURIComponent('नमस्कार, मी दर्शिता व रिषभ यांच्या शुभविवाहाला उपस्थित राहीन.')],   // [T]
+  ['https://wa.me/919158153890?text=Hi%2C%20I%20will%20attend%20the%20wedding%20of%20Darshita%20and%20Rishabh.', 'https://wa.me/919158153890?text=' + encodeURIComponent('नमस्कार, मी दर्शिता व रिषभ यांच्या शुभविवाहाला उपस्थित राहीन.')],   // [T]
   ['<svg aria-hidden="true"><use href="#i-chat"/></svg>RSVP on WhatsApp</a>', '<svg aria-hidden="true"><use href="#i-chat"/></svg>व्हॉट्सॲपवर कळवा</a>'],   // [T]
   ['<p class="f-rsvp">RSVP: 9422153833 (Shri Pramod Shankarrao Pipare)<br>9158153890 (Anurag Pipare)</p>', '<p class="f-rsvp">संपर्क: ९४२२१५३८३३ (श्री. प्रमोद शंकरराव पिपरे)<br>९१५८१५३८९० (अनुराग पिपरे)</p>'],   // "संपर्क:" [T]
   ['data-status="A diya is floating on the pool"', 'data-status="तलावावर दिवा तरंगत आहे"'],   // new EN, [T]
@@ -274,7 +274,7 @@ const en = fixPaths(T);
 const mr = fixPaths(applyAll(T, MR));
 
 // The English page must still contain every English line exactly as typed.
-for (const must of ["Darshita", "Rishabh", "D/O. Yogita &amp; Pramod Pipare", "S/o. Vaishali &amp; Padmakar Kohale", "Chhattarpur Farm", "5:35 PM", "30 December 2026", "919422153833"]) {
+for (const must of ["Darshita", "Rishabh", "D/O. Yogita &amp; Pramod Pipare", "S/o. Vaishali &amp; Padmakar Kohale", "Chhattarpur Farm", "5:35 PM", "30 December 2026", "919158153890"]) {
   if (!en.includes(must)) { console.error("English check failed:", must); process.exit(1); }
 }
 
